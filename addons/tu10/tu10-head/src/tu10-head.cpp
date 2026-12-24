@@ -2729,6 +2729,7 @@ void Tu10Head::writeRadioState()
     train["speed_limit_kmh"]  = klub_v_dop;
     train["epk_trips_count"]  = trip_epk_trips;
     train["overspeed_count"]  = trip_overspeed_count;
+    train["approach_overspeed_count"] = trip_approach_overspeed_count;
     train["trip_completed"]   = trip_completed;
     train["dsp_cleared"]      = trip_dsp_cleared || radio_dsp_cleared;
     train["coordinate_m"]     = klubRailwayCoord();

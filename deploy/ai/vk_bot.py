@@ -404,6 +404,41 @@ def drop_stale_updates(updates, started_at):
     return fresh
 
 
+def _clip_text(value, max_len):
+    """Сжать пробелы и ограничить длину строки для сообщения ВК."""
+    text = " ".join(str(value or "").split())
+    if len(text) <= max_len:
+        return text
+    return text[:max_len - 1].rstrip() + "…"
+
+
+def _brief_items(items, limit=2, max_len=280):
+    """Вернуть до limit коротких пунктов списка для сообщения ВК."""
+    if not isinstance(items, list):
+        return []
+    result = []
+    for item in items:
+        text = _clip_text(item, max_len)
+        if not text:
+            continue
+        result.append(text)
+        if len(result) >= limit:
+            break
+    return result
+
+
+def _trip_report(data, trip):
+    """Полный отчёт last_trip, если он относится именно к этому рейсу."""
+    report = data.get("last_trip")
+    if not isinstance(report, dict):
+        return {}
+    report_time = str(report.get("saved_at") or "")
+    trip_time = trip_timestamp(trip)
+    if report_time and trip_time and report_time == trip_time:
+        return report
+    return {}
+
+
 def notify_trip(access_token, state, data):
     user_id = state.get("linked_vk_id")
     trips = data.get("trips") if isinstance(data.get("trips"), list) else []
@@ -420,6 +455,17 @@ def notify_trip(access_token, state, data):
     text = ("Рейс завершён. Оценка: %s (%s). Изменение опыта: %+d EXP.\nТекущий опыт: %d EXP" %
             (trip.get("grade", "—"), trip.get("grade_title", "—"),
              int(trip.get("exp_delta", 0) or 0), int(data.get("exp", 0) or 0)))
+    report = _trip_report(data, trip)
+    if report:
+        summary = _clip_text(report.get("summary"), 600)
+        if summary:
+            text += "\n\nРезюме инструктора: " + summary
+        strengths = _brief_items(report.get("strengths"), limit=2)
+        if strengths:
+            text += "\n\nСильные стороны:\n" + "\n".join("— " + item for item in strengths)
+        warnings = _brief_items(report.get("warnings"), limit=2)
+        if warnings:
+            text += "\n\nЗамечания:\n" + "\n".join("— " + item for item in warnings)
     try:
         send(access_token, user_id, text)
         state["last_notified_trip_id"] = current_trip_id

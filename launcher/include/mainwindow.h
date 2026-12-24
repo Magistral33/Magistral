@@ -341,6 +341,10 @@ private:
     bool readVkLinkState(QJsonObject &state) const;
     bool writeVkLinkState(const QJsonObject &state) const;
     bool startVkBot() const;
+    /// Автоматически запустить VK-бота, если профиль привязан и есть токен
+    void ensureVkBotStarted();
+    /// VK-бот уже запускался в этой сессии лаунчера
+    bool vkBotAutoStartTried = false;
     QString vkObservedLink;
 
     QWidget *authOverlay = nullptr;

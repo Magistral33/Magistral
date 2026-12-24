@@ -4209,6 +4209,37 @@ QString MainWindow::vkLinkStatePath() const
     return instructorAIDir() + QStringLiteral("/vk_link_state.json");
 }
 
+static QString vkTokenFilePath(const QString &ai_dir)
+{
+    const QString override_path = qEnvironmentVariable("VK_TOKEN_FILE").trimmed();
+    if (!override_path.isEmpty())
+        return override_path;
+    const QString appdata = qEnvironmentVariable("APPDATA").trimmed();
+    if (!appdata.isEmpty())
+        return QDir(appdata).filePath(QStringLiteral("MAGISTRAL/vk_token.txt"));
+    return QDir(ai_dir).filePath(QStringLiteral("vk_token.txt"));
+}
+
+void MainWindow::ensureVkBotStarted()
+{
+    if (vkBotAutoStartTried)
+        return;
+
+    QJsonObject state;
+    if (!readVkLinkState(state))
+        return;
+    if (!state.value(QStringLiteral("linked")).toBool(false))
+        return;
+
+    const QString ai = instructorAIDir();
+    const QString token_path = vkTokenFilePath(ai);
+    if (token_path.isEmpty() || !QFileInfo(token_path).isFile())
+        return;
+
+    vkBotAutoStartTried = true;
+    startVkBot();
+}
+
 bool MainWindow::readVkLinkState(QJsonObject &state) const
 {
     QFile file(vkLinkStatePath());
@@ -4374,6 +4405,7 @@ void MainWindow::syncVkLinkState()
     const bool changed = vkLastLinkedKnown && linked != vkLastLinked;
     vkLastLinked = linked;
     vkLastLinkedKnown = true;
+    ensureVkBotStarted();
 
     if (linked)
     {
@@ -4416,7 +4448,8 @@ void MainWindow::startVkBotAndCreateCode()
     state.remove(QStringLiteral("vk_name"));
     state.remove(QStringLiteral("pending_code"));
     writeVkLinkState(state);
-    startVkBot();
+    if (startVkBot())
+        vkBotAutoStartTried = true;
     refreshVkLink();
     QDesktopServices::openUrl(QUrl(QStringLiteral("https://vk.me/magistral_project")));
 }
