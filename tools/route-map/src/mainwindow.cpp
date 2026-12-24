@@ -19,6 +19,8 @@
 #include    <styles.h>
 #include    <filesystem.h>
 
+#include    "magistral-brand.h"
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
@@ -26,6 +28,12 @@ MainWindow::MainWindow(route_map_command_line_t &cmd_line, QWidget *parent): QMa
     , ui(new Ui::MainWindow)
 {
     this->setWindowTitle(tr("route-map"));
+
+#ifdef Q_OS_WIN
+    // Единый брендинг MAGISTRAL: заголовок и иконка окна
+    this->setWindowTitle(QString::fromWCharArray(MAGISTRAL_ROUTE_MAP_TITLE));
+    this->setWindowIcon(QIcon(":/images/MAGISTRAL_logo.ico"));
+#endif
 
     ui->setupUi(this);
 
@@ -423,7 +431,8 @@ void MainWindow::slotGetVehicleInfoData(QByteArray &data)
 void MainWindow::slotGetTopologyData(QByteArray &topology_data)
 {
     topology->deserialize(topology_data);
-    this->setWindowTitle(topology->getRouteName());
+    // Единый брендинг: "MAGISTRAL - <название маршрута>"
+    this->setWindowTitle(QString::fromUtf8(MAGISTRAL_WINDOW_PREFIX_UTF8) + topology->getRouteName());
 
     updateStations();
     map->slotStationAtCenter(0);

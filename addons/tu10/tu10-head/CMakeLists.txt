@@ -14,7 +14,7 @@ set (LIBRARY_OUTPUT_PATH "../../../../modules/tu10")
 set (CMAKE_SHARED_MODULE_PREFIX "")
 
 # Ищем зависимости Qt6
-find_package(Qt6 COMPONENTS Xml REQUIRED)
+find_package(Qt6 COMPONENTS Xml Network Concurrent REQUIRED)
 
 # Пути к заголовкам и сорцам
 file (GLOB INCLUDES "./include/*.h")
@@ -32,6 +32,8 @@ target_include_directories (${TARGET} PRIVATE ../../../common-headers)
 
 # Компонуемся с библиотеками
 target_link_libraries (${TARGET} Qt6::Xml)
+target_link_libraries (${TARGET} Qt6::Network)
+target_link_libraries (${TARGET} Qt6::Concurrent)
 target_link_libraries (${TARGET} CfgReader)
 target_link_libraries (${TARGET} physics)
 target_link_libraries (${TARGET} vehicle)

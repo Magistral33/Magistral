@@ -10,6 +10,7 @@
 #include <vsg/core/Visitor.h>
 
 #include <string>
+#include <set>
 
 class ProcAnimation;
 
@@ -52,6 +53,8 @@ public:
 private:
     vsg::ref_ptr<ProcAnimation> create_animation(const std::string& name, vsg::Group& group);
 
+    vsg::ref_ptr<ProcAnimation> create_animation_for_matrix(const std::string& name, vsg::MatrixTransform& mt);
+
     vsg::ref_ptr<ProcAnimation> create_animation(const std::string& name, vsg::Light& light);
 
     vsg::ref_ptr<ProcAnimation> create_visible_animation(const char* type, CfgReader& cfg, vsg::Group* group_ptr);
@@ -70,6 +73,7 @@ private:
     std::string animations_dir;
     vsg::ref_ptr<animations_t> animations;
     std::vector<DeferredAnimation> deferred_animations;
+    std::set<std::string> wrapped_names;
 };
 
 #endif // FIND_CUSTOM_ANIMATIONS_VISITOR_H

@@ -2,4 +2,7 @@
     <qresource prefix="/translations">
         <file>translations/route-map.ru_RU.qm</file>
     </qresource>
+    <qresource prefix="/images">
+        <file>MAGISTRAL_logo.ico</file>
+    </qresource>
 </RCC>

@@ -43,6 +43,13 @@ void VehicleExterior::step(float t, float dt)
 //------------------------------------------------------------------------------
 void VehicleExterior::step(float t, float dt, std::vector<float>* server_signals)
 {
+    // Сохраняем копию сигналов для подсказок органов управления
+    // (например, названия текущей позиции крана машиниста 395)
+    if (server_signals != nullptr)
+    {
+        last_signals = *server_signals;
+    }
+
     for (const auto& animated_pagedLOD : animated_nodes)
     {
         if (animated_pagedLOD->children[0].node)
@@ -375,7 +382,7 @@ bool VehicleExterior::load_io_controller_module(const std::string &cfg_path, Cfg
         QString module_name = "";
         cfg.getString(secNode, "IOControllerModule", module_name);
 
-        // ���������� ������ ��� IOController (������������ � ��� �����)
+        // ���������� ������ ��� IOController (������������ � ��� �����)
         if (module_name.isEmpty())
         {
             secNode = cfg.getNextSection();

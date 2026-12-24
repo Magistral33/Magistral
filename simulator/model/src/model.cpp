@@ -139,6 +139,7 @@ bool Model::init(const simulator_command_line_t &command_line)
     }
 
     route_info.route_dir_name = init_data.route_dir_name;
+    route_info.scenario_name = command_line.scenario.value;
     tcp_server->setRouteInfo(route_info.serialize());
     Journal::instance()->info("Ready route info for server");
 
@@ -933,7 +934,7 @@ void Model::initTopology(const init_data_t &init_data)
     else
     {
         Journal::instance()->error("FAILED TOPOLOGY LOAD!!!");
-        exit(0);
+        exit(2);    // ненулевой код: лаунчер должен увидеть аварийный запуск
     }
 }
 
@@ -1322,6 +1323,7 @@ void Model::controlStep()
             if (cab_id >= 0)
             {
                 vehicles[id]->resetKeyboardControl(cab_id);
+                vehicles[id]->resetRawKeyboardControl(cab_id);
             }
 
             vehicles[id]->setNeedDebugMsg(false);
@@ -1341,7 +1343,16 @@ void Model::controlStep()
         if (id < vehicles.size())
         {
             std::uint16_t cab_id = c.vehicle_control_by_keyboard.controlled_cabine_idx;
+            // Буквенный keyBase - для кнопок кабины; VK-коды из того же
+            // сообщения - для тангенты рации независимо от раскладки.
             vehicles[id]->setKeyboardControl(cab_id, c.vehicle_control_by_keyboard.pressed_keys);
+
+            Vehicle::raw_keys_mask_t raw_mask = 0;
+            for (const std::uint16_t vk : c.vehicle_control_by_keyboard.pressed_keys)
+            {
+                raw_mask |= Vehicle::rawMask(vk);   // vk >= 64 -> 0, см. rawMask
+            }
+            vehicles[id]->setRawKeyboardControl(cab_id, raw_mask);
 
             if (c.vehicle_control_by_keyboard.need_debug_msg)
             {
@@ -1527,7 +1538,10 @@ void Model::slotResetVehicleControlByKeyboard(int client_id)
         {
             int cab_id = controlled_clients[client_id].prev_cab_controlled;
             if (cab_id >= 0)
+            {
                 vehicles[id]->resetKeyboardControl(cab_id);
+                vehicles[id]->resetRawKeyboardControl(cab_id);
+            }
 
             if (controlled_clients[client_id].vehicle_control_by_keyboard.need_debug_msg)
                 vehicles[id]->setNeedDebugMsg(false);

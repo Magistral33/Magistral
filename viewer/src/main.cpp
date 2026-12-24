@@ -2,10 +2,18 @@
 #include "Logger.h"
 #include "RouteViewer.h"
 
+#include "magistral-brand.h"
+#include "magistral-brand-win.h"
+
 #include <vsg/core/Exception.h>
 #include <vsgXchange/all.h>
 
 #include <QApplication>
+
+#ifdef _WIN32
+// Иконка окна VSG (общая функция vsg для WinAPI)
+#    include <vsg/platform/win32/win32_icon_helpers.h>
+#endif
 
 #include <cstdio>
 #include <cstdlib>
@@ -31,6 +39,18 @@ int main(int argc, char* argv[])
 {
     try
     {
+#ifdef _WIN32
+        // Все окна комплекса MAGISTRAL — в одну группу на панели задач.
+        // Вызывается до создания окон (в том числе до QApplication и окна VSG).
+        // Все окна комплекса MAGISTRAL — в одну группу на панели задач Windows.
+        // Вызывается до создания окон (в том числе до QApplication и окна VSG).
+        setMagistralAppUserModelId();
+
+        // Иконка на панели задач задаётся до первого окна и держится даже пока
+        // окно VSG ещё не создано (загрузка моделей в фоне).
+        vsg::setNotificationIcon(MAGISTRAL_ICON_ID);
+#endif
+
         setup_crash_handler("../logs/viewer-crash.log");
 
         vsgXchange::init();

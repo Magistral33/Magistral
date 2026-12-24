@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+
+	<Vehicle>
+		<EmptyMass>132000</EmptyMass>
+		<PayloadMass>1000</PayloadMass>
+		<Length>16.49</Length>
+		<WheelDiameter>1.25</WheelDiameter>
+		<MainResist>loco-resist</MainResist>
+		<WheelRailFriction>loco-AC</WheelRailFriction>
+		<NumAxis>6</NumAxis>
+		<WheelInertia>100.0</WheelInertia>
+		<SoundDir>ep1m</SoundDir>
+		<AnimationsConfigDir>ep1m</AnimationsConfigDir>
+
+		<ReductorCoeff>3.38</ReductorCoeff>
+
+		<isRegistratorOn>0</isRegistratorOn>
+
+		<CustomModulesDir>ep1m</CustomModulesDir>
+
+		<AutopilotModule>ep1m-autopilot</AutopilotModule>
+		<AutopilotConfig>ep1m-autopilot</AutopilotConfig>
+	</Vehicle>
+
+	<Cabine>
+		<DriverPos>0.6 -5.6 3.6</DriverPos>
+		<DriverDir>180.0</DriverDir>
+	</Cabine>
+
+	<Model>
+		<ModelName>tu10/tu10.gltf</ModelName>
+		<AnimationsConfigDir>tu10</AnimationsConfigDir>
+	</Model>
+
+</Config>

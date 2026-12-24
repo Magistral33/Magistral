@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Vehicle>
+        <EmptyMass>18000</EmptyMass>
+        <PayloadMass>2000</PayloadMass>
+        <Length>16.49</Length>
+        <WheelDiameter>0.6</WheelDiameter>
+        <NumAxis>2</NumAxis>
+        <WheelInertia>30.0</WheelInertia>
+        <SoundDir>tu10</SoundDir>
+        <AnimationsConfigDir>tu10</AnimationsConfigDir>
+        <MainResist>loco-resist</MainResist>
+        <WheelRailFriction>loco-AC</WheelRailFriction>
+        <CustomModulesDir>tu10</CustomModulesDir>
+    </Vehicle>
+    <Cabine>
+        <!-- Глаза машиниста. Кабина с органами управления (CAB1_*) в модели
+             расположена у конца +Y: после пересчёта glTF Y-up -> Z-up
+             (x, -z, y) кружки/рукоятки оказываются на y = +6.6..+7.1.
+             Поэтому камера стоит на y = +5.6 и смотрит вперёд (+Y). -->
+        <DriverPos>1.02 6.68 3.70</DriverPos>
+        <DriverDir>0.0</DriverDir>
+        <IOControllerModule>vl60-iocontroller</IOControllerModule>
+        <IOControllerConfig>tu10-cabine1</IOControllerConfig>
+    </Cabine>
+    <Model>
+        <ModelName>tu10/tu10.gltf</ModelName>
+        <AnimationsConfigDir>tu10</AnimationsConfigDir>
+    </Model>
+</Config>

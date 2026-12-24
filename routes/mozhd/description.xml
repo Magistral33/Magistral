@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Route>
+        <Title>МОЖД — Малое кольцо МЖД</Title>
+        <Description>Малое кольцо Московской железной дороги. Демонстрационный маршрут для ТУ10М. База: experimental-polygon_v2.0.</Description>
+        <Latitude>55.75</Latitude>
+        <Longitude>37.62</Longitude>
+    </Route>
+</Config>

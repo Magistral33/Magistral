@@ -38,6 +38,8 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 if (WIN32)
     add_executable (${TARGET} WIN32 ${SOURCES} ${INCLUDES} ${UI_HEADERS} ${TS_FILES} ${RESOURCES})
+    # .rc с иконкой приложения/окна IDI_ICON1
+    target_sources (${TARGET} PRIVATE resources/route-map.rc)
 else()
     add_executable (${TARGET} ${SOURCES} ${INCLUDES} ${UI_HEADERS} ${TS_FILES} ${RESOURCES})
 endif()

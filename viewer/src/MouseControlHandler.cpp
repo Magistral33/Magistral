@@ -7,6 +7,7 @@
 
 #include    <algorithm>
 #include    <cstdlib>
+#include    <cmath>
 
 //------------------------------------------------------------------------------
 // Отладочная печать нажатий и разбора пика.
@@ -38,6 +39,96 @@ MouseControlHandler::MouseControlHandler(vsg::ref_ptr<vsg::Camera> camera,
 void MouseControlHandler::apply(vsg::FrameEvent &frameEvent)
 {
     (void) frameEvent;
+
+    // Всплывающая подпись у органов управления (при наведении курсора).
+    // Раз в кадр определяем, на что наведён курсор, и заполняем ControlTooltip.
+    ControlTooltip &tip = getControlTooltip();
+
+    if (!_pointer_valid)
+    {
+        tip.is_active = false;
+        return;
+    }
+
+    io_control_input_t input;
+    IOController *io_controller = nullptr;
+
+    if (!pickControl(static_cast<int>(_pointer_x),
+                     static_cast<int>(_pointer_y),
+                     io_controller,
+                     input) ||
+        input.id == 0 || io_controller == nullptr)
+    {
+        tip.is_active = false;
+        return;
+    }
+
+    tip.is_active = true;
+    tip.x = _pointer_x;
+    tip.y = _pointer_y;
+    tip.title = input.name;
+    tip.description = input.description;
+
+    // Кран машиниста усл. №395 (ID 102): показываем текущую позицию рукоятки.
+    // Позиция приходит аналоговым сигналом FS_KRAN_MAIN (индекс 9) = pos/6.
+    VehicleExterior *vehicle = _vehicles_handler->getCurrentVehicle();
+    if (input.id == 102 && vehicle != nullptr)
+    {
+        static const char *kran395_names[7] = {
+            "I (Зарядка/отпуск)",
+            "II (Поездное)",
+            "III (Перекрыша без питания)",
+            "IV (Перекрыша с питанием)",
+            "VА (Служебное малым темпом)",
+            "V (Служебное торможение)",
+            "VI (Экстренное)"
+        };
+
+        const int sig_idx = 9;   // FS_KRAN_MAIN
+        if (sig_idx < static_cast<int>(vehicle->last_signals.size()))
+        {
+            int pos = static_cast<int>(vehicle->last_signals[sig_idx] * 6.0f + 0.5f);
+            if (pos < 0) pos = 0;
+            if (pos > 6) pos = 6;
+            tip.title = QString::fromUtf8("Кран №395: %1")
+                            .arg(QString::fromUtf8(kran395_names[pos]));
+        }
+    }
+
+    // Кран вспомогательного тормоза усл. №254 (ID 103): показываем текущую ступень.
+    // Позиция приходит сигналом FS_KRAN_LOCO (индекс 10) = getHandlePosition() 0..1.
+    // Ступени kvt254: 0/0.325/0.5/0.752/1.0 -> номера 0..4.
+    if (input.id == 103 && vehicle != nullptr)
+    {
+        static const char *kran254_names[5] = {
+            "I (Отпускная)",
+            "II (Поездная 1,3)",
+            "III (Торможение 2,0)",
+            "IV (Торможение 3,0)",
+            "V (Торможение 4,0)"
+        };
+
+        const int sig_idx = 10;   // FS_KRAN_LOCO
+        if (sig_idx < static_cast<int>(vehicle->last_signals.size()))
+        {
+            static const float steps254[5] = {0.0f, 0.325f, 0.5f, 0.752f, 1.0f};
+            const float hp = vehicle->last_signals[sig_idx];
+
+            int pos = 0;
+            float best = 1.0e9f;
+            for (int i = 0; i < 5; ++i)
+            {
+                const float d = std::abs(hp - steps254[i]);
+                if (d < best)
+                {
+                    best = d;
+                    pos = i;
+                }
+            }
+            tip.title = QString::fromUtf8("Кран №254: %1")
+                            .arg(QString::fromUtf8(kran254_names[pos]));
+        }
+    }
 }
 
 //------------------------------------------------------------------------------

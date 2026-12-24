@@ -1006,6 +1006,14 @@ signals_data_t *Topology::getSignalsData()
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
+Trajectory* Topology::getTrajectory(const QString& traj_name) const
+{
+    return traj_list.value(traj_name, nullptr);
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
 QString Topology::getRouteName() const
 {
     return route_name;

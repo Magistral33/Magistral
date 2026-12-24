@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+	<!-- Кран машиниста 395: 7 положений (I, II, III, IV, Va, V, VI).
+	     сигнал 9 = FS_KRAN_MAIN: Param = номер положения / 6.
+	     Поворот рукоятки: от I к VI угол растёт (-37 ... +88). -->
+	<AnalogRotation>
+		<SignalID>9</SignalID>
+		<Duration>10.0</Duration>
+		<Axis>0.0 1.0 0.0</Axis>
+	</AnalogRotation>
+
+	<KeyPoint>
+		<Param>0.0</Param>
+		<Value>-37.0</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>0.1667</Param>
+		<Value>0.0</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>0.3333</Param>
+		<Value>22.0</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>0.5</Param>
+		<Value>40.0</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>0.6667</Param>
+		<Value>55.0</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>0.8333</Param>
+		<Value>70.0</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>1.0</Param>
+		<Value>88.0</Value>
+	</KeyPoint>
+
+</Config>

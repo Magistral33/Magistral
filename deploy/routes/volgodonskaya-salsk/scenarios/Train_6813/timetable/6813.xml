@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+
+	<Station>
+		<Name>Воглодонская</Name>
+		<DepartureTime>07:08</DepartureTime>
+		<TargetTraj>track_vol_p1</TargetTraj>
+		<TargetCoord>490.0</TargetCoord>		
+		<RemovalTraj>route1_0142_2369</RemovalTraj>
+		<IsRightPlatform>1</IsRightPlatform>
+		<IsVisible>1</IsVisible>
+	</Station>
+
+	<Station>
+		<Name>Саловский</Name>
+		<ArrivalTime>07:25</ArrivalTime>			
+		<DepartureTime>07:25</DepartureTime>
+		<TargetTraj>track_sal_p1</TargetTraj>
+		<TargetCoord>490</TargetCoord>
+		<ApproachTraj>route1_0150_2510</ApproachTraj>
+		<RemovalTraj>route1_0155_2579</RemovalTraj>
+		<IsVisible>1</IsVisible>
+	</Station>
+
+	<Station>
+		<Name>Кутейниковская</Name>
+		<ArrivalTime>07:47</ArrivalTime>			
+		<DepartureTime>07:47</DepartureTime>
+		<TargetTraj>track_kut_p1</TargetTraj>
+		<TargetCoord>425</TargetCoord>
+		<ApproachTraj>route1_0167_2926</ApproachTraj>
+		<RemovalTraj>route1_0174_2992</RemovalTraj>
+		<IsVisible>1</IsVisible>
+	</Station>
+
+	<Station>
+		<Name>Куберле</Name>
+		<ArrivalTime>08:14</ArrivalTime>			
+		<DepartureTime>08:15</DepartureTime>
+		<TargetTraj>track_kub_51-p2</TargetTraj>
+		<TargetCoord>100</TargetCoord>
+		<ApproachTraj>route1_0189_3297</ApproachTraj>
+		<RemovalTraj>route1_0198_3496</RemovalTraj>
+		<IsLeftPlatform>1</IsLeftPlatform>
+		<IsVisible>1</IsVisible>
+	</Station>
+
+	<Station>
+		<Name>Двойная</Name>
+		<ArrivalTime>08:32</ArrivalTime>			
+		<DepartureTime>08:33</DepartureTime>
+		<TargetTraj>track_dv_p1</TargetTraj>
+		<TargetCoord>910</TargetCoord>
+		<ApproachTraj>route1_0210_3909</ApproachTraj>
+		<RemovalTraj>route1_0215_4119</RemovalTraj>
+		<IsLeftPlatform>1</IsLeftPlatform>
+		<IsVisible>1</IsVisible>
+	</Station>
+
+	<Station>
+		<Name>Ельмут</Name>
+		<ArrivalTime>08:51</ArrivalTime>			
+		<DepartureTime>08:52</DepartureTime>
+		<TargetTraj>track_elmt_p1</TargetTraj>
+		<TargetCoord>515</TargetCoord>
+		<ApproachTraj>route1_0224_4566</ApproachTraj>
+		<RemovalTraj>route1_0231_4745</RemovalTraj>
+		<IsRightPlatform>1</IsRightPlatform>
+		<IsVisible>1</IsVisible>
+	</Station>
+
+	<Station>
+		<Name>Пролетарская</Name>
+		<ArrivalTime>09:10</ArrivalTime>			
+		<DepartureTime>09:11</DepartureTime>
+		<TargetTraj>track_prol_p4</TargetTraj>
+		<TargetCoord>985</TargetCoord>
+		<ApproachTraj>route1_0239_5064</ApproachTraj>
+		<RemovalTraj>route1_0244_5183</RemovalTraj>
+		<IsLeftPlatform>1</IsLeftPlatform>
+		<IsVisible>1</IsVisible>
+	</Station>
+
+	<Station>
+		<Name>Маныч</Name>
+		<ArrivalTime>09:18</ArrivalTime>			
+		<DepartureTime>09:19</DepartureTime>
+		<TargetTraj>route1_0250_5389</TargetTraj>
+		<TargetCoord>412</TargetCoord>		
+		<IsRightPlatform>1</IsRightPlatform>
+		<IsVisible>1</IsVisible>
+	</Station>
+
+	<Station>
+		<Name>Шаблиевская</Name>
+		<ArrivalTime>09:30</ArrivalTime>			
+		<DepartureTime>09:31</DepartureTime>
+		<TargetTraj>track_shab_p4</TargetTraj>
+		<TargetCoord>430</TargetCoord>
+		<ApproachTraj>route1_0253_5496</ApproachTraj>
+		<RemovalTraj>route1_0258_5615</RemovalTraj>
+		<IsLeftPlatform>1</IsLeftPlatform>
+		<IsVisible>1</IsVisible>
+	</Station>
+
+	<Station>
+		<Name>Сальск</Name>
+		<ArrivalTime>09:42</ArrivalTime>			
+		<TargetTraj>track_salsk_p1a-76</TargetTraj>
+		<TargetCoord>475</TargetCoord>
+		<ApproachTraj>route1_0259_5631</ApproachTraj>
+		<IsRightPlatform>1</IsRightPlatform>
+		<IsVisible>1</IsVisible>
+	</Station>
+
+</Config>

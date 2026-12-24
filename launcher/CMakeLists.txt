@@ -21,6 +21,8 @@ find_package(Qt6 COMPONENTS Xml REQUIRED)
 find_package(Qt6 COMPONENTS Gui REQUIRED)
 find_package(Qt6 COMPONENTS Widgets REQUIRED)
 find_package(Qt6 COMPONENTS Pdf REQUIRED)
+# Автообновление лаунчера с GitHub (QNetworkAccessManager)
+find_package(Qt6 COMPONENTS Network REQUIRED)
 
 find_package(Qt6 REQUIRED COMPONENTS Core LinguistTools)
 
@@ -40,6 +42,8 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 # Компиляция приложения
 if (WIN32)
     add_executable (${TARGET} WIN32 ${SOURCES_CPP} ${SOURCES_C} ${INCLUDES} ${UI_HEADERS} ${TS_FILES} ${RESOURCES})
+    # .rc с иконкой приложения/окна IDI_ICON1
+    target_sources (${TARGET} PRIVATE resources/launcher.rc)
 else()
     add_executable (${TARGET} ${SOURCES_CPP} ${SOURCES_C} ${INCLUDES} ${UI_HEADERS} ${TS_FILES} ${RESOURCES})
 endif()
@@ -49,11 +53,20 @@ target_include_directories (${TARGET} PRIVATE ./include/)
 target_include_directories (${TARGET} PRIVATE ../common-headers)
 target_include_directories (${TARGET} PRIVATE ../CfgEditor/include)
 
+# ресурсы Windows компилируются windres: путь к общим заголовкам
+# (magistral-resource.h из ../common-headers)
+if (WIN32)
+    set_source_files_properties (resources/launcher.rc PROPERTIES
+        INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/../common-headers"
+    )
+endif()
+
 # Компонуемся с библиотеками Qt6
 target_link_libraries (${TARGET} Qt6::Xml)
 target_link_libraries (${TARGET} Qt6::Gui)
 target_link_libraries (${TARGET} Qt6::Widgets)
 target_link_libraries (${TARGET} Qt6::Pdf)
+target_link_libraries (${TARGET} Qt6::Network)
 
 # и со своими не забываем
 target_link_libraries (${TARGET} system)

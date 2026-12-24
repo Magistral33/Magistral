@@ -25,22 +25,27 @@ void DeleteObjects::execute()
         object->deselect();
 
         context_.static_objects_mutex.lock();
-        context_.static_objects.erase(std::find(context_.static_objects.begin(),
-            context_.static_objects.end(), object));
-
+        auto it1 = std::find(context_.static_objects.begin(),
+            context_.static_objects.end(), object);
+        if (it1 != context_.static_objects.end())
+        {
+            context_.static_objects.erase(it1);
+        }
         context_.static_objects_mutex.unlock();
-        --context_.static_objects_count;
-        --context_.total_static_objects_count;
+
+        if (context_.static_objects_count > 0) --context_.static_objects_count;
+        if (context_.total_static_objects_count > 0) --context_.total_static_objects_count;
 
         const auto route = context_.route;
 
-        route->children.erase(
-            std::find_if(route->children.begin(), route->children.end(),
-                [object](const vsg::Switch::Child& child) {
-                    return child.node == object;
-                }
-            )
-        );
+        auto it2 = std::find_if(route->children.begin(), route->children.end(),
+            [object](const vsg::Switch::Child& child) {
+                return child.node == object;
+            });
+        if (it2 != route->children.end())
+        {
+            route->children.erase(it2);
+        }
     }
 
     context_.compile_infos.emplace_back(CompileInfo{nullptr, context_.route});

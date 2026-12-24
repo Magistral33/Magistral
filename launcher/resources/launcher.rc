@@ -1,0 +1,14 @@
+//------------------------------------------------------------------------------
+//
+//      MAGISTRAL launcher resources (Windows)
+//
+//------------------------------------------------------------------------------
+/*!
+ * \file
+ * \brief Ресурсы Windows для лаунчера: иконка приложения (IDI_ICON1).
+ */
+
+#include <windows.h>
+#include "magistral-resource.h"
+
+IDI_ICON1 ICON "images/MAGISTRAL_logo.ico"

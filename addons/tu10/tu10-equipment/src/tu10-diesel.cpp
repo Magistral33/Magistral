@@ -58,12 +58,20 @@ void Tu10Diesel::ode_system(const state_vector_t &Y,
     Q_UNUSED(t)
     double omega = Y[IDX_OMEGA];
 
-    // J * dω/dt = M_diesel - M_load
-    // Пока нагрузка не подключена (нет гидропередачи) — считаем её нулевой
-    double M_diesel = dieselTorque(omega);
-    double M_load   = 0.0;
+    // Регулятор ЭСУД: обороты выводятся на заданные (target_omega) с
+    // постоянной времени, а не разгоняются моментом до omega_max.
+    double target = 0.0;
+    if (is_running) {
+        target = target_omega;
+    } else if (cranking) {
+        // Прокрутка стартером ~150 об/мин
+        target = omega_min * 0.25;
+    }
+    if (target < 0.0)        target = 0.0;
+    if (target > omega_max)  target = omega_max;
 
-    dYdt[IDX_OMEGA] = (M_diesel - M_load) / J;
+    const double tau = is_running ? 0.80 : 0.12;
+    dYdt[IDX_OMEGA] = (target - omega) / tau;
 }
 
 //------------------------------------------------------------------------------
@@ -86,8 +94,10 @@ void Tu10Diesel::postStep(state_vector_t &Y, double t)
 
     // Ограничения по угловой скорости
     if (is_running) {
-        if (omega < omega_min) {
-            Y[IDX_OMEGA] = omega_min;
+        // Плавный выход на холостой ход: ограничение снизу только после
+        // раскрутки (иначе дизель "подхватывает" скачком).
+        if (omega < omega_min * 0.4) {
+            Y[IDX_OMEGA] = omega_min * 0.4;
         }
         if (omega > omega_max) {
             Y[IDX_OMEGA] = omega_max;
@@ -104,22 +114,40 @@ void Tu10Diesel::stepKeysControl(double t, double dt)
 {
     Q_UNUSED(t)
 
-    // Логика пуска/останова
-    if (start_command && !is_running) {
-        start_timer += dt;
-        if (start_timer >= start_time) {
-            is_running = true;
-            start_timer = 0.0;
-            y[IDX_OMEGA] = omega_min;
-            Journal::instance()->info("Tu10Diesel: engine started");
-        }
-    } else if (!start_command) {
-        start_timer = 0.0;
-    }
-
+    // Останов дизеля: кнопка/клавиша "Стоп". После остановки обороты
+    // плавно падают до нуля (в ode_system цель становится 0).
     if (stop_command && is_running) {
         is_running = false;
+        cranking = false;
+        start_timer = 0.0;
         Journal::instance()->info("Tu10Diesel: engine stopped");
+    }
+
+    // Пуск дизеля: достаточно нажать "Старт" один раз - дальше идёт
+    // автоматическая прокрутка заданное start_time, клавишу держать не нужно.
+    if (!is_running) {
+        if (start_command) {
+            cranking = true;
+        }
+        if (cranking) {
+            start_timer += dt;
+            if (start_timer >= start_time) {
+                is_running = true;
+                cranking = false;
+                start_timer = 0.0;
+
+                // Дизель "схватил" на прокрутке: обороты продолжаются
+                // с текущего значения и плавно выходят на холостой ход
+                // (не подскакивают сразу к omega_min).
+                const double crank_omega = y[IDX_OMEGA];
+                if (crank_omega < omega_min * 0.5)
+                {
+                    y[IDX_OMEGA] = omega_min * 0.5;
+                }
+
+                Journal::instance()->info("Tu10Diesel: engine started");
+            }
+        }
     }
 }
 

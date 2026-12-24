@@ -36,6 +36,7 @@
 #include <vsg/core/Array.h>
 #include <vsg/core/ConstVisitor.h>
 #include <vsg/io/Options.h>
+#include <vsg/io/convert_utf.h>
 #include <vsg/io/read.h>
 #include <vsg/lighting/AmbientLight.h>
 #include <vsg/lighting/DirectionalLight.h>
@@ -67,6 +68,8 @@
 
 #include <InputRouteHandler.h>
 
+#include "magistral-brand.h"
+
 #include <QApplication>
 
 #include <chrono>
@@ -76,7 +79,188 @@
 
 #include <AltSoundLocker.h>
 
+// Полный тип vsgWin32::Win32_Window — нужен для dynamic_cast и приведения к HWND
+#include <vsg/platform/win32/Win32_Window.h>
+
+#include "magistral-window-style.h"
+
 #include <iostream>
+
+#include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QProcess>
+#include <QStandardPaths>
+#include <QStringList>
+
+#ifdef _WIN32
+#    ifndef WIN32_LEAN_AND_MEAN
+#        define WIN32_LEAN_AND_MEAN
+#    endif
+#    ifndef NOMINMAX
+#        define NOMINMAX
+#    endif
+#    include <windows.h>
+#endif
+
+//------------------------------------------------------------------------------
+// Сервис ДСП (deploy\ai\radio_dsp.py). Viewer запускает его повторно только
+// как резерв, если лаунчер не успел: команда и режим те же.
+//------------------------------------------------------------------------------
+namespace
+{
+bool radio_pid_alive(const QString& pid_path)
+{
+#ifdef _WIN32
+    QFile f(pid_path);
+    if (!f.open(QIODevice::ReadOnly))
+    {
+        return false;
+    }
+    const QString text = QString::fromUtf8(f.readAll()).trimmed();
+    f.close();
+
+    bool ok = false;
+    const DWORD pid = static_cast<DWORD>(text.toULongLong(&ok));
+    if (!ok || pid == 0)
+    {
+        return false;
+    }
+
+    HANDLE proc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (proc == nullptr)
+    {
+        return false;
+    }
+    DWORD code = 0;
+    const bool alive = GetExitCodeProcess(proc, &code) && code == STILL_ACTIVE;
+    CloseHandle(proc);
+    return alive;
+#else
+    (void)pid_path;
+    return false;
+#endif
+}
+
+/// Каталог deploy\ai: вверх от рабочего каталога и от exe viewer
+QString radio_ai_dir()
+{
+    const QStringList starts = { QDir::currentPath(),
+                                 QCoreApplication::applicationDirPath(),
+                                 QString::fromStdString(
+                                     FileSystem::getInstance().getRouteRootDir()) };
+    for (const QString& start : starts)
+    {
+        QDir dir(start);
+        for (int level = 0; level < 6; ++level)
+        {
+            if (QFileInfo::exists(dir.absoluteFilePath(QStringLiteral("ai/radio_dsp.py"))))
+            {
+                return QDir::cleanPath(dir.absoluteFilePath(QStringLiteral("ai")));
+            }
+            if (!dir.cdUp())
+            {
+                break;
+            }
+        }
+    }
+    return QDir(QCoreApplication::applicationDirPath())
+        .absoluteFilePath(QStringLiteral("../ai"));
+}
+
+QString radio_python()
+{
+    const QByteArray override_path = qgetenv("RADIO_PYTHON");
+    if (!override_path.isEmpty())
+    {
+        return QString::fromLocal8Bit(override_path);
+    }
+
+    const QString ai_dir = radio_ai_dir();
+
+    // Автономная поставка: сначала встроенный Python deploy\python\pythonw.exe
+    // (затем python.exe), и только потом кэш и системные пути.
+    const QString portable_dir = QDir::cleanPath(
+        QDir(ai_dir).absoluteFilePath(QStringLiteral("../python")));
+    const QStringList portable_candidates = {
+        QDir(portable_dir).absoluteFilePath(QStringLiteral("pythonw.exe")),
+        QDir(portable_dir).absoluteFilePath(QStringLiteral("python.exe")),
+    };
+    for (const QString& candidate : portable_candidates)
+    {
+        if (QFileInfo::exists(candidate))
+        {
+            return candidate;
+        }
+    }
+
+    const QString cache_path = ai_dir + QStringLiteral("/radio_python.txt");
+    QFile cache(cache_path);
+    if (cache.open(QIODevice::ReadOnly))
+    {
+        const QString cached = QString::fromUtf8(cache.readAll()).trimmed();
+        cache.close();
+        if (!cached.isEmpty() && QFileInfo::exists(cached))
+        {
+            return cached;
+        }
+    }
+
+    QStringList candidates;
+    candidates << QDir(ai_dir).absoluteFilePath(QStringLiteral(".venv/Scripts/python.exe"))
+               << QDir(ai_dir).absoluteFilePath(QStringLiteral("venv/Scripts/python.exe"));
+
+    const QString local = QString::fromLocal8Bit(qgetenv("LOCALAPPDATA"));
+    const QString profile = QString::fromLocal8Bit(qgetenv("USERPROFILE"));
+    const QString pf = QString::fromLocal8Bit(qgetenv("ProgramFiles"));
+    const QString pf86 = QString::fromLocal8Bit(qgetenv("ProgramFiles(x86)"));
+    const QStringList versions = { QStringLiteral("3.14"), QStringLiteral("3.13"),
+                                   QStringLiteral("3.12"), QStringLiteral("3.11"),
+                                   QStringLiteral("3.10") };
+    for (const QString& root : { local, profile + QStringLiteral("/AppData/Local"), pf, pf86 })
+    {
+        if (root.isEmpty())
+        {
+            continue;
+        }
+        for (const QString& v : versions)
+        {
+            QString short_v = v;
+            short_v.remove(QLatin1Char('.'));
+            candidates << QDir(root).absoluteFilePath(
+                              QStringLiteral("Python/pythoncore-%1-64/python.exe").arg(v))
+                       << QDir(root).absoluteFilePath(
+                              QStringLiteral("Programs/Python/Python%1/python.exe").arg(short_v));
+        }
+    }
+
+    const QStringList path_candidates = { QStringLiteral("python"), QStringLiteral("python3") };
+    for (const QString& name : path_candidates)
+    {
+        const QString found = QStandardPaths::findExecutable(name);
+        if (!found.isEmpty())
+        {
+            candidates << found;
+        }
+    }
+
+    for (const QString& candidate : candidates)
+    {
+        if (QFileInfo::exists(candidate))
+        {
+            QFile f(cache_path);
+            if (f.open(QIODevice::WriteOnly | QIODevice::Truncate))
+            {
+                f.write(candidate.toUtf8());
+                f.close();
+            }
+            return candidate;
+        }
+    }
+    return QStringLiteral("python");
+}
+} // namespace
 
 //------------------------------------------------------------------------------
 //
@@ -241,7 +425,75 @@ void RouteViewer::initialize(int argc, char* argv[])
 
     initTcpClient();
 
+    // Резерв: если сервис ДСП ещё не поднят лаунчером, запускаем его здесь
+    ensureRadioService();
+
     LOG_INFO("Viewer is initialized succesfully");
+}
+
+//------------------------------------------------------------------------------
+// Повторный запуск сервиса ДСП при старте кабины, если он не активен.
+// Тихий фон (CREATE_NO_WINDOW), рабочий каталог deploy\ai; статус - в
+// deploy\ai\radio_ctl.log.
+//------------------------------------------------------------------------------
+void RouteViewer::ensureRadioService()
+{
+#ifdef _WIN32
+    const QString ai_dir = radio_ai_dir();
+    const QString pid_path = ai_dir + QStringLiteral("/radio_dsp.pid");
+
+    auto log_line = [&ai_dir](const QString& text)
+    {
+        QFile f(ai_dir + QStringLiteral("/radio_ctl.log"));
+        if (f.open(QIODevice::WriteOnly | QIODevice::Append))
+        {
+            f.write(QStringLiteral("%1 viewer: %2\n")
+                        .arg(QDateTime::currentDateTime().toString(Qt::ISODate), text)
+                        .toUtf8());
+            f.close();
+        }
+    };
+
+    if (radio_pid_alive(pid_path))
+    {
+        LOG_INFO("Radio DSP service already running (pid file alive)");
+        log_line(QStringLiteral("service already running (pid file alive)"));
+        return;
+    }
+
+    const QString script = ai_dir + QStringLiteral("/radio_dsp.py");
+    if (!QFileInfo::exists(script))
+    {
+        LOG_WARN("Radio DSP service script not found: %s", script.toUtf8().constData());
+        log_line(QStringLiteral("service script not found: %1").arg(script));
+        return;
+    }
+
+    // Сервис стартует в фоне: viewer не ждёт его инициализации (модели TTS
+    // и Whisper загружаются сам сервис). Пустое окружение - отдельная сессия.
+    const QString python = radio_python();
+    const QStringList args = QStringList() << QStringLiteral("-u") << script;
+
+    QProcess process;
+    process.setProgram(python);
+    process.setArguments(args);
+    process.setWorkingDirectory(ai_dir);
+    process.setCreateProcessArgumentsModifier(
+        [](QProcess::CreateProcessArguments* cpa)
+        {
+            cpa->flags |= CREATE_NO_WINDOW;
+            cpa->startupInfo->dwFlags |= STARTF_USESHOWWINDOW;
+            cpa->startupInfo->wShowWindow = SW_HIDE;
+        });
+    process.startDetached();
+
+    LOG_INFO("Radio DSP service started by viewer: %s %s", python.toUtf8().constData(),
+             script.toUtf8().constData());
+    log_line(QStringLiteral("start by viewer: python %1 -u %2 (startDetached)")
+                 .arg(python, script));
+#else
+    LOG_INFO("Radio DSP service start skipped (not Windows)");
+#endif
 }
 
 //------------------------------------------------------------------------------
@@ -251,7 +503,7 @@ int RouteViewer::run()
 {
     // Обрабатываем события сетевой подсистемы, дожидаемся загрузки и
     // инициализации все объектов
-    constexpr int MAX_WAIT_ITERATIONS = 600; // ~60s at 100ms per iteration
+    constexpr int MAX_WAIT_ITERATIONS = 200; // ~20s at 100ms per iteration
     int wait_count = 0;
     while (!is_ready)
     {
@@ -283,6 +535,13 @@ int RouteViewer::run()
 
     // Экран загрузки переключается по времени, готовность сцены не нужна
     const auto loading_started_at = clock::now();
+
+    // Запоминаем момент старта экрана загрузки, чтобы полоса прогресса
+    // равномерно заполнялась ровно за 10 секунд от реального старта загрузки.
+    GUIparams->loading_started_at_sec =
+        std::chrono::duration_cast<std::chrono::duration<double>>(
+            loading_started_at.time_since_epoch()).count();
+    GUIparams->session_loading_started_at_sec = GUIparams->loading_started_at_sec;
 
     // Для периодического вывода FPS в журнал
     const auto fps_log_started_at = clock::now();
@@ -566,7 +825,12 @@ vsg::ref_ptr<vsg::WindowTraits> RouteViewer::createWindowTraits(const std::strin
     // traits->swapchainPreferences.imageCount = 3;
     traits->screenNum = settings.screen_number;
     traits->fullscreen = settings.fullscreen;
-    traits->windowTitle = title;
+    // Заголовок окна viewer — только латиница. Кириллицу нельзя передавать
+    // через VSG: окно создаётся через CreateWindowExA, и UTF-8 перекодируется
+    // по системной ANSI-кодовой странице, что даёт "кракозябры".
+    // Точный заголовок и иконка ставятся напрямую WinAPI после создания окна
+    // (см. applyMagistralWindowStyle в initWindow).
+    traits->windowTitle = "MAGISTRAL";
     traits->decoration = settings.window_decoration;
     traits->samples = samples_bit_flag(settings.samples);
 
@@ -663,6 +927,16 @@ void RouteViewer::initWindow(bool try_screenNum_exception)
         window->setPhysicalDevice(physDev);
 
         lockAltSound(window.get());
+
+#ifdef _WIN32
+        // Заголовок и иконка окна — напрямую WinAPI на нативное окно VSG
+        // (HWND получаем так же, как в AltSoundLocker).
+        if (auto win32window = dynamic_cast<vsgWin32::Win32_Window*>(window.get()))
+        {
+            HWND hWnd = *win32window;
+            applyMagistralWindowStyle(hWnd, MAGISTRAL_VIEWER_TITLE_W, MAGISTRAL_ICON_ID);
+        }
+#endif
     }
     catch (const vsg::Exception& exception)
     {
@@ -675,6 +949,14 @@ void RouteViewer::initWindow(bool try_screenNum_exception)
             {
                 window = vsg::Window::create(windowTraits);
                 lockAltSound(window.get());
+
+#ifdef _WIN32
+                if (auto win32window = dynamic_cast<vsgWin32::Win32_Window*>(window.get()))
+                {
+                    HWND hWnd = *win32window;
+                    applyMagistralWindowStyle(hWnd, MAGISTRAL_VIEWER_TITLE_W, MAGISTRAL_ICON_ID);
+                }
+#endif
             }
             catch (const vsg::Exception& e2)
             {
@@ -1183,6 +1465,7 @@ void RouteViewer::slotGetRouteInfoData(QByteArray &data)
     simulator_route_info_t route_info;
     route_info.deserialize(data);
     settings.route_dir_name = route_info.route_dir_name.toStdString();
+    GUIparams->scenario_name = route_info.scenario_name;
     LOG_INFO("Get route directory name: %s", settings.route_dir_name.c_str());
 
     loadRoute();

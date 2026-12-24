@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
@@ -27,8 +27,8 @@
     <property name="leftMargin">
      <number>0</number>
     </property>
-    <property name="topMargin">
-     <number>0</number>
+<property name="topMargin">
+ <number>0</number>
     </property>
     <property name="rightMargin">
      <number>0</number>
@@ -41,13 +41,13 @@
       <property name="minimumSize">
        <size>
         <width>0</width>
-        <height>78</height>
+        <height>68</height>
        </size>
       </property>
       <property name="maximumSize">
        <size>
         <width>16777215</width>
-        <height>78</height>
+        <height>68</height>
        </size>
       </property>
       <layout class="QHBoxLayout" name="headerLayout">
@@ -474,1745 +474,975 @@
         </item>
        </layout>
       </widget>
-      <widget class="QWidget" name="tab_remote_server">
-       <attribute name="title">
-        <string>Сетевая игра</string>
-       </attribute>
-       <layout class="QVBoxLayout" name="remoteLayout">
-        <property name="spacing">
-         <number>12</number>
-        </property>
-        <property name="leftMargin">
-         <number>18</number>
-        </property>
-        <property name="topMargin">
-         <number>18</number>
-        </property>
-        <property name="rightMargin">
-         <number>18</number>
-        </property>
-        <property name="bottomMargin">
-         <number>18</number>
-        </property>
-        <item>
-         <spacer name="remoteTopSpacer">
-          <property name="orientation">
-           <enum>Qt::Vertical</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>20</width>
-            <height>40</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="remoteRow">
-          <property name="spacing">
-           <number>12</number>
-          </property>
-          <item>
-           <spacer name="remoteLeftSpacer">
-            <property name="orientation">
-             <enum>Qt::Horizontal</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>40</width>
-              <height>20</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-          <item>
-           <widget class="QGroupBox" name="groupBox">
-            <property name="minimumSize">
-             <size>
-              <width>720</width>
-              <height>0</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>820</width>
-              <height>16777215</height>
-             </size>
-            </property>
-            <property name="title">
-             <string>Network connections settings</string>
-            </property>
-            <layout class="QVBoxLayout" name="networkLayout">
-             <property name="spacing">
-              <number>10</number>
-             </property>
-             <property name="leftMargin">
-              <number>20</number>
-             </property>
-             <property name="topMargin">
-              <number>24</number>
-             </property>
-             <property name="rightMargin">
-              <number>20</number>
-             </property>
-             <property name="bottomMargin">
-              <number>20</number>
-             </property>
-             <item>
-              <widget class="QLabel" name="label_3">
-               <property name="text">
-                <string>Saved servers</string>
-               </property>
-               <property name="role" stdset="0">
-                <string>caption</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QComboBox" name="cbSavedServers"/>
-             </item>
-             <item>
-              <widget class="QLabel" name="label_21">
-               <property name="text">
-                <string>Server name</string>
-               </property>
-               <property name="role" stdset="0">
-                <string>caption</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <layout class="QHBoxLayout" name="serverNameLayout">
-               <property name="spacing">
-                <number>8</number>
-               </property>
-               <item>
-                <widget class="QLineEdit" name="leServerName">
-                 <property name="minimumSize">
-                  <size>
-                   <width>400</width>
-                   <height>0</height>
-                  </size>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QPushButton" name="pbSaveServer">
-                 <property name="minimumSize">
-                  <size>
-                   <width>140</width>
-                   <height>34</height>
-                  </size>
-                 </property>
-                 <property name="text">
-                  <string>Save server</string>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </item>
-             <item>
-              <widget class="QLabel" name="label_20">
-               <property name="text">
-                <string>IP address and port</string>
-               </property>
-               <property name="role" stdset="0">
-                <string>caption</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <layout class="QHBoxLayout" name="ipLayout">
-               <property name="spacing">
-                <number>6</number>
-               </property>
-               <item>
-                <widget class="QSpinBox" name="sbIPv4_1">
-                 <property name="maximum">
-                  <number>255</number>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLabel" name="label_16">
-                 <property name="text">
-                  <string>.</string>
-                 </property>
-                 <property name="role" stdset="0">
-                  <string>dot</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QSpinBox" name="sbIPv4_2">
-                 <property name="maximum">
-                  <number>255</number>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLabel" name="label_17">
-                 <property name="text">
-                  <string>.</string>
-                 </property>
-                 <property name="role" stdset="0">
-                  <string>dot</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QSpinBox" name="sbIPv4_3">
-                 <property name="maximum">
-                  <number>255</number>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLabel" name="label_18">
-                 <property name="text">
-                  <string>.</string>
-                 </property>
-                 <property name="role" stdset="0">
-                  <string>dot</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QSpinBox" name="sbIPv4_4">
-                 <property name="maximum">
-                  <number>255</number>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLabel" name="label_19">
-                 <property name="text">
-                  <string>:</string>
-                 </property>
-                 <property name="role" stdset="0">
-                  <string>dot</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QSpinBox" name="sbIPv4_port">
-                 <property name="minimumSize">
-                  <size>
-                   <width>90</width>
-                   <height>0</height>
-                  </size>
-                 </property>
-                 <property name="maximum">
-                  <number>65535</number>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <spacer name="ipSpacer">
-                 <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
-                 </property>
-                 <property name="sizeHint" stdset="0">
-                  <size>
-                   <width>40</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                </spacer>
-               </item>
-              </layout>
-             </item>
-             <item>
-              <spacer name="networkSpacer">
-               <property name="orientation">
-                <enum>Qt::Vertical</enum>
-               </property>
-               <property name="sizeHint" stdset="0">
-                <size>
-                 <width>20</width>
-                 <height>20</height>
-                </size>
-               </property>
-              </spacer>
-             </item>
-             <item>
-              <layout class="QHBoxLayout" name="connectButtonsLayout">
-               <property name="spacing">
-                <number>10</number>
-               </property>
-               <item>
-                <widget class="QPushButton" name="pbConnectViewer">
-                 <property name="minimumSize">
-                  <size>
-                   <width>170</width>
-                   <height>40</height>
-                  </size>
-                 </property>
-                 <property name="text">
-                  <string>Start viewer</string>
-                 </property>
-                 <property name="primary" stdset="0">
-                  <bool>true</bool>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QPushButton" name="pbConnectMap">
-                 <property name="minimumSize">
-                  <size>
-                   <width>170</width>
-                   <height>40</height>
-                  </size>
-                 </property>
-                 <property name="text">
-                  <string>Start map</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <spacer name="connectSpacer">
-                 <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
-                 </property>
-                 <property name="sizeHint" stdset="0">
-                  <size>
-                   <width>40</width>
-                   <height>20</height>
-                  </size>
-                 </property>
-                </spacer>
-               </item>
-              </layout>
-             </item>
-            </layout>
-           </widget>
-          </item>
-          <item>
-           <spacer name="remoteRightSpacer">
-            <property name="orientation">
-             <enum>Qt::Horizontal</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>40</width>
-              <height>20</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <spacer name="remoteBottomSpacer">
-          <property name="orientation">
-           <enum>Qt::Vertical</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>20</width>
-            <height>40</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-       </layout>
-      </widget>
+      <widget class="QWidget" name="tab_profile">
+<attribute name="title">
+<string>Профиль</string>
+</attribute>
+<property name="styleSheet">
+<string notr="true">QWidget#tab_profile{background-color:#0E1014;}QScrollArea#profileScroll{background:transparent;border:none;}QScrollArea#profileScroll QWidget#qt_scrollarea_viewport{background:transparent;border:none;}QWidget#profileScrollContent{background:transparent;border:none;}QFrame#profileJournalCard,QFrame#frmProfileJournalBody{background:transparent;border:none;}QFrame#profileCandidateCard,QFrame#profileGradeCard{background-color:#161A20;border:1px solid #262C36;border-radius:10px;}QLabel[brandRole="caption"]{color:#98A2B3;font-size:13px;}QLabel[brandRole="value"]{color:#E6E9EF;font-size:15px;}QLabel[brandRole="title"]{color:#E6E9EF;font-size:18px;font-weight:bold;}QLabel#lblProfileCandidateCaption,QLabel#lblProfileJournalCaption{color:#C9D1DC;font-size:16px;font-weight:bold;letter-spacing:1px;}QLabel#lblProfileRank{color:#E2231A;font-size:22px;font-weight:600;}QLabel#lblProfileRankRole{color:#98A2B3;font-size:13px;}QLabel#lblRankEmblem{color:#E2231A;background-color:#0E1014;border:2px solid #E2231A;border-radius:14px;font-size:15px;font-weight:bold;}QLabel#lblProfileJournalHint{color:#98A2B3;font-size:13px;}QPushButton#pbProfileSiteBanner{background-color:#12161C;border:1px solid #262C36;border-radius:10px;padding:0px;}QPushButton#pbProfileSiteBanner:hover{background-color:#161A20;border:1px solid #3A414C;}QPushButton#pbProfileSiteBanner:pressed{background-color:#0E1014;}QFrame#frmProfileKpi1,QFrame#frmProfileKpi2,QFrame#frmProfileKpi3,QFrame#frmProfileKpi4{background-color:#161A20;border:1px solid #262C36;border-radius:10px;}QListWidget#lwProfileJournal{background:transparent;border:none;outline:0;padding:0px;margin:0px;}QListWidget#lwProfileJournal QWidget#qt_scrollarea_viewport{background:transparent;border:none;}QListWidget#lwProfileJournal::item{background:transparent;border:none;padding:0px;margin:0px;border-radius:0px;}QPushButton#tripCard{background-color:#161920;border:1px solid #262B36;border-radius:10px;min-height:72px;padding:0px;color:#E6E9EF;text-align:left;outline:none;}QPushButton#tripCard:hover{background-color:#1E222C;border:1px solid #384050;}QPushButton#tripCard:pressed{background-color:#1A1F28;border:1px solid #384050;}QPushButton#tripCard:focus{background-color:#161920;border:1px solid #262B36;outline:none;}QPushButton#tripCard QLabel{background:transparent;border:none;}QFrame#frmProfileInvite{background-color:#12161C;border:1px dashed #3A414C;border-radius:12px;}QLabel#lblProfileInviteTitle{color:#E6E9EF;font-size:18px;font-weight:bold;}QLabel#lblProfileInviteText{color:#C9D1DC;font-size:13px;}QPushButton#pbProfileLaunchTrip{background-color:#E2231A;color:#FFFFFF;border:0;border-radius:8px;padding:12px 26px;font-size:14px;font-weight:bold;}QPushButton#pbProfileLaunchTrip:hover{background-color:#F23A31;}QPushButton#pbProfileLaunchTrip:pressed{background-color:#B71B14;}</string>
+</property>
+<layout class="QVBoxLayout" name="profilePageLayout">
+<property name="spacing">
+<number>0</number>
+</property>
+<property name="leftMargin">
+<number>0</number>
+</property>
+         <property name="topMargin">
+           <number>0</number>
+</property>
+<property name="rightMargin">
+<number>0</number>
+</property>
+<property name="bottomMargin">
+<number>0</number>
+</property>
+<item>
+<widget class="QScrollArea" name="profileScroll">
+<property name="frameShape">
+<enum>QFrame::NoFrame</enum>
+</property>
+<property name="widgetResizable">
+<bool>true</bool>
+</property>
+<property name="horizontalScrollBarPolicy">
+<enum>Qt::ScrollBarAlwaysOff</enum>
+</property>
+<widget class="QWidget" name="profileScrollContent">
+<layout class="QVBoxLayout" name="profileLayout">
+<property name="spacing">
+<number>16</number>
+</property>
+<property name="leftMargin">
+<number>18</number>
+</property>
+<property name="topMargin">
+<number>12</number>
+</property>
+<property name="rightMargin">
+<number>18</number>
+</property>
+<property name="bottomMargin">
+<number>8</number>
+</property>
+<item>
+<layout class="QHBoxLayout" name="profileTopRow" stretch="1,1">
+<property name="spacing">
+<number>12</number>
+</property>
+<property name="sizeConstraint">
+<enum>QLayout::SetMinimumSize</enum>
+</property>
+<item>
+<widget class="QFrame" name="profileCandidateCard">
+<property name="minimumSize">
+<size>
+<width>340</width>
+<height>0</height>
+</size>
+</property>
+<property name="sizePolicy">
+<sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+<horstretch>1</horstretch>
+<verstretch>1</verstretch>
+</sizepolicy>
+</property>
+<property name="frameShape">
+<enum>QFrame::StyledPanel</enum>
+</property>
+<layout class="QVBoxLayout" name="candidateLayout">
+<property name="spacing">
+<number>6</number>
+</property>
+<property name="leftMargin">
+<number>16</number>
+</property>
+<property name="topMargin">
+<number>8</number>
+</property>
+<property name="rightMargin">
+<number>16</number>
+</property>
+<property name="bottomMargin">
+<number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="lblProfileCandidateCaption">
+<property name="text">
+<string>УДОСТОВЕРЕНИЕ МАШИНИСТА</string>
+</property>
+<property name="brandRole" stdset="0">
+<string>caption</string>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="profileRankRow">
+<property name="spacing">
+<number>14</number>
+</property>
+<item>
+<widget class="QLabel" name="lblRankEmblem">
+<property name="minimumSize">
+<size>
+<width>62</width>
+<height>62</height>
+</size>
+</property>
+<property name="maximumSize">
+<size>
+<width>62</width>
+<height>62</height>
+</size>
+</property>
+<property name="text">
+<string>СТ</string>
+</property>
+<property name="alignment">
+<set>Qt::AlignCenter</set>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QVBoxLayout" name="profileRankTitleLayout">
+<property name="spacing">
+<number>2</number>
+</property>
+<item>
+<widget class="QLabel" name="lblProfileRank">
+<property name="text">
+<string>Стажёр</string>
+</property>
+<property name="wordWrap">
+<bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblProfileRankRole">
+<property name="text">
+<string>Текущее звание</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="lblProfileCareerCaption">
+<property name="text">
+<string>ЛЕСТНИЦА КАРЬЕРЫ</string>
+</property>
+<property name="brandRole" stdset="0">
+<string>caption</string>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QVBoxLayout" name="profileRankLadderLayout">
+<property name="spacing">
+<number>0</number>
+</property>
+<item>
+<widget class="QLabel" name="lblRankStep0Marker">
+<property name="minimumSize">
+<size>
+<width>20</width>
+<height>20</height>
+</size>
+</property>
+<property name="maximumSize">
+<size>
+<width>20</width>
+<height>20</height>
+</size>
+</property>
+<property name="alignment">
+<set>Qt::AlignCenter</set>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QVBoxLayout" name="rankStep0Layout">
+<property name="spacing">
+<number>0</number>
+</property>
+<item>
+<widget class="QLabel" name="lblRankStep0Name">
+<property name="styleSheet">
+<string notr="true">color:#E6E9EF;font-size:13px;font-weight:600;</string>
+</property>
+<property name="text">
+<string>Стажёр</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblRankStep0Req">
+<property name="styleSheet">
+<string notr="true">color:#98A2B3;font-size:11px;</string>
+</property>
+<property name="text">
+<string>Старт обучения · первые рейсы</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QFrame" name="frmRankConnector1">
+<property name="minimumSize">
+<size>
+<width>2</width>
+<height>10</height>
+</size>
+</property>
+<property name="maximumSize">
+<size>
+<width>2</width>
+<height>10</height>
+</size>
+</property>
+<property name="frameShape">
+<enum>QFrame::NoFrame</enum>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblRankStep1Marker">
+<property name="minimumSize">
+<size>
+<width>20</width>
+<height>20</height>
+</size>
+</property>
+<property name="maximumSize">
+<size>
+<width>20</width>
+<height>20</height>
+</size>
+</property>
+<property name="alignment">
+<set>Qt::AlignCenter</set>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QVBoxLayout" name="rankStep1Layout">
+<property name="spacing">
+<number>0</number>
+</property>
+<item>
+<widget class="QLabel" name="lblRankStep1Name">
+<property name="styleSheet">
+<string notr="true">color:#E6E9EF;font-size:13px;font-weight:600;</string>
+</property>
+<property name="text">
+<string>Машинист 3 класса</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblRankStep1Req">
+<property name="styleSheet">
+<string notr="true">color:#98A2B3;font-size:11px;</string>
+</property>
+<property name="text">
+<string>3 рейса · накат 5 км · балл ≥ 4.0</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QFrame" name="frmRankConnector2">
+<property name="minimumSize">
+<size>
+<width>2</width>
+<height>10</height>
+</size>
+</property>
+<property name="maximumSize">
+<size>
+<width>2</width>
+<height>10</height>
+</size>
+</property>
+<property name="frameShape">
+<enum>QFrame::NoFrame</enum>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblRankStep2Marker">
+<property name="minimumSize">
+<size>
+<width>20</width>
+<height>20</height>
+</size>
+</property>
+<property name="maximumSize">
+<size>
+<width>20</width>
+<height>20</height>
+</size>
+</property>
+<property name="alignment">
+<set>Qt::AlignCenter</set>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QVBoxLayout" name="rankStep2Layout">
+<property name="spacing">
+<number>0</number>
+</property>
+<item>
+<widget class="QLabel" name="lblRankStep2Name">
+<property name="styleSheet">
+<string notr="true">color:#E6E9EF;font-size:13px;font-weight:600;</string>
+</property>
+<property name="text">
+<string>Машинист 3 класса</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblRankStep2Req">
+<property name="styleSheet">
+<string notr="true">color:#98A2B3;font-size:11px;</string>
+</property>
+<property name="text">
+<string>8 рейсов · накат 20 км · балл ≥ 4.2</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QFrame" name="frmRankConnector3">
+<property name="minimumSize">
+<size>
+<width>2</width>
+<height>10</height>
+</size>
+</property>
+<property name="maximumSize">
+<size>
+<width>2</width>
+<height>10</height>
+</size>
+</property>
+<property name="frameShape">
+<enum>QFrame::NoFrame</enum>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblRankStep3Marker">
+<property name="minimumSize">
+<size>
+<width>20</width>
+<height>20</height>
+</size>
+</property>
+<property name="maximumSize">
+<size>
+<width>20</width>
+<height>20</height>
+</size>
+</property>
+<property name="alignment">
+<set>Qt::AlignCenter</set>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QVBoxLayout" name="rankStep3Layout">
+<property name="spacing">
+<number>0</number>
+</property>
+<item>
+<widget class="QLabel" name="lblRankStep3Name">
+<property name="styleSheet">
+<string notr="true">color:#E6E9EF;font-size:13px;font-weight:600;</string>
+</property>
+<property name="text">
+<string>Машинист 1 класса</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblRankStep3Req">
+<property name="styleSheet">
+<string notr="true">color:#98A2B3;font-size:11px;</string>
+</property>
+<property name="text">
+<string>20 рейсов · накат 50 км · балл ≥ 4.6</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+</layout>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QFrame" name="profileGradeCard">
+<property name="sizePolicy">
+<sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+<horstretch>1</horstretch>
+<verstretch>1</verstretch>
+</sizepolicy>
+</property>
+<property name="frameShape">
+<enum>QFrame::StyledPanel</enum>
+</property>
+<layout class="QVBoxLayout" name="gradeLayout">
+<property name="spacing">
+<number>0</number>
+</property>
+<property name="leftMargin">
+<number>0</number>
+</property>
+         <property name="topMargin">
+          <number>14</number>
+</property>
+<property name="rightMargin">
+<number>0</number>
+</property>
+<property name="bottomMargin">
+<number>0</number>
+</property>
+<item>
+<widget class="QPushButton" name="pbProfileSiteBanner">
+<property name="sizePolicy">
+<sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+<horstretch>1</horstretch>
+<verstretch>1</verstretch>
+</sizepolicy>
+</property>
+<property name="minimumSize">
+<size>
+<width>0</width>
+<height>280</height>
+</size>
+</property>
+<property name="cursor">
+<cursorShape>PointingHandCursor</cursorShape>
+</property>
+<property name="focusPolicy">
+<enum>Qt::NoFocus</enum>
+</property>
+<property name="text">
+<string/>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="profileKpiRow">
+<property name="spacing">
+<number>12</number>
+</property>
+<item>
+<widget class="QFrame" name="frmProfileKpi1">
+<property name="sizePolicy">
+<sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+<horstretch>1</horstretch>
+<verstretch>0</verstretch>
+</sizepolicy>
+</property>
+<property name="minimumSize">
+<size>
+<width>0</width>
+<height>76</height>
+</size>
+</property>
+<property name="frameShape">
+<enum>QFrame::NoFrame</enum>
+</property>
+<layout class="QVBoxLayout" name="kpiLayout1">
+<property name="spacing">
+<number>2</number>
+</property>
+<property name="leftMargin">
+<number>16</number>
+</property>
+<property name="topMargin">
+<number>10</number>
+</property>
+<property name="rightMargin">
+<number>16</number>
+</property>
+<property name="bottomMargin">
+<number>10</number>
+</property>
+<item>
+<widget class="QLabel" name="lblProfileKpiCaptionDistance">
+<property name="text">
+<string></string>
+</property>
+<property name="brandRole" stdset="0">
+<string>caption</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblProfileKpiValueDistance">
+<property name="styleSheet">
+<string notr="true">color:#FFFFFF;font-size:26px;font-weight:bold;</string>
+</property>
+<property name="text">
+<string>—</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QFrame" name="frmProfileKpi2">
+<property name="sizePolicy">
+<sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+<horstretch>1</horstretch>
+<verstretch>0</verstretch>
+</sizepolicy>
+</property>
+<property name="minimumSize">
+<size>
+<width>0</width>
+<height>76</height>
+</size>
+</property>
+<property name="frameShape">
+<enum>QFrame::NoFrame</enum>
+</property>
+<layout class="QVBoxLayout" name="kpiLayout2">
+<property name="spacing">
+<number>2</number>
+</property>
+<property name="leftMargin">
+<number>16</number>
+</property>
+<property name="topMargin">
+<number>10</number>
+</property>
+<property name="rightMargin">
+<number>16</number>
+</property>
+<property name="bottomMargin">
+<number>10</number>
+</property>
+<item>
+<widget class="QLabel" name="lblProfileKpiCaptionTrips">
+<property name="text">
+<string></string>
+</property>
+<property name="brandRole" stdset="0">
+<string>caption</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblProfileKpiValueTrips">
+<property name="styleSheet">
+<string notr="true">color:#FFFFFF;font-size:26px;font-weight:bold;</string>
+</property>
+<property name="text">
+<string>—</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QFrame" name="frmProfileKpi3">
+<property name="sizePolicy">
+<sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+<horstretch>1</horstretch>
+<verstretch>0</verstretch>
+</sizepolicy>
+</property>
+<property name="minimumSize">
+<size>
+<width>0</width>
+<height>76</height>
+</size>
+</property>
+<property name="frameShape">
+<enum>QFrame::NoFrame</enum>
+</property>
+<layout class="QVBoxLayout" name="kpiLayout3">
+<property name="spacing">
+<number>2</number>
+</property>
+<property name="leftMargin">
+<number>16</number>
+</property>
+<property name="topMargin">
+<number>10</number>
+</property>
+<property name="rightMargin">
+<number>16</number>
+</property>
+<property name="bottomMargin">
+<number>10</number>
+</property>
+<item>
+<widget class="QLabel" name="lblProfileKpiCaptionGrade">
+<property name="text">
+<string></string>
+</property>
+<property name="brandRole" stdset="0">
+<string>caption</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblProfileKpiValueGrade">
+<property name="styleSheet">
+<string notr="true">color:#FFFFFF;font-size:26px;font-weight:bold;</string>
+</property>
+<property name="text">
+<string>—</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QFrame" name="frmProfileKpi4">
+<property name="sizePolicy">
+<sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+<horstretch>1</horstretch>
+<verstretch>0</verstretch>
+</sizepolicy>
+</property>
+<property name="minimumSize">
+<size>
+<width>0</width>
+<height>76</height>
+</size>
+</property>
+<property name="frameShape">
+<enum>QFrame::NoFrame</enum>
+</property>
+<layout class="QVBoxLayout" name="kpiLayout4">
+<property name="spacing">
+<number>2</number>
+</property>
+<property name="leftMargin">
+<number>16</number>
+</property>
+<property name="topMargin">
+<number>10</number>
+</property>
+<property name="rightMargin">
+<number>16</number>
+</property>
+<property name="bottomMargin">
+<number>10</number>
+</property>
+<item>
+<widget class="QLabel" name="lblProfileKpiCaptionEpk">
+<property name="text">
+<string></string>
+</property>
+<property name="brandRole" stdset="0">
+<string>caption</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblProfileKpiValueEpk">
+<property name="styleSheet">
+<string notr="true">color:#FFFFFF;font-size:26px;font-weight:bold;</string>
+</property>
+<property name="text">
+<string>—</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QFrame" name="profileJournalCard">
+<property name="sizePolicy">
+<sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+<horstretch>0</horstretch>
+<verstretch>0</verstretch>
+</sizepolicy>
+</property>
+<property name="frameShape">
+<enum>QFrame::StyledPanel</enum>
+</property>
+<layout class="QVBoxLayout" name="journalLayout">
+<property name="spacing">
+<number>8</number>
+</property>
+<property name="leftMargin">
+<number>16</number>
+</property>
+<property name="topMargin">
+<number>12</number>
+</property>
+<property name="rightMargin">
+<number>16</number>
+</property>
+<property name="bottomMargin">
+<number>0</number>
+</property>
+<item>
+<layout class="QHBoxLayout" name="profileJournalHeaderLayout" stretch="0,1">
+<property name="spacing">
+<number>10</number>
+</property>
+<item>
+<widget class="QLabel" name="lblProfileJournalCaption">
+<property name="text">
+<string>ИСТОРИЯ ВЫЕЗДОВ</string>
+</property>
+<property name="brandRole" stdset="0">
+<string>caption</string>
+</property>
+</widget>
+</item>
+<item>
+<spacer name="profileJournalHeaderSpacer">
+<property name="orientation">
+<enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint" stdset="0">
+<size>
+<width>20</width>
+<height>10</height>
+</size>
+</property>
+</spacer>
+</item>
+<item>
+<widget class="QLabel" name="lblProfileJournalHint">
+<property name="styleSheet">
+<string notr="true">color:#98A2B3;font-size:11px;</string>
+</property>
+<property name="text">
+<string>Клик по карточке открывает полный разбор рейса</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QFrame" name="frmProfileJournalBody">
+<property name="minimumSize">
+<size>
+<width>0</width>
+<height>176</height>
+</size>
+</property>
+<property name="sizePolicy">
+<sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+<horstretch>1</horstretch>
+<verstretch>1</verstretch>
+</sizepolicy>
+</property>
+<property name="frameShape">
+<enum>QFrame::NoFrame</enum>
+</property>
+<layout class="QStackedLayout" name="profileJournalStack">
+<item>
+<widget class="QListWidget" name="lwProfileJournal">
+<property name="frameShape">
+<enum>QFrame::NoFrame</enum>
+</property>
+<property name="selectionMode">
+<enum>QAbstractItemView::NoSelection</enum>
+</property>
+<property name="horizontalScrollBarPolicy">
+<enum>Qt::ScrollBarAlwaysOff</enum>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QFrame" name="frmProfileInvite">
+<property name="frameShape">
+<enum>QFrame::StyledPanel</enum>
+</property>
+<layout class="QVBoxLayout" name="profileInviteLayout">
+<property name="spacing">
+<number>10</number>
+</property>
+<property name="leftMargin">
+<number>24</number>
+</property>
+<property name="topMargin">
+<number>16</number>
+</property>
+<property name="rightMargin">
+<number>24</number>
+</property>
+<property name="bottomMargin">
+<number>16</number>
+</property>
+<item>
+<spacer name="profileInviteTopSpacer">
+<property name="orientation">
+<enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint" stdset="0">
+<size>
+<width>20</width>
+<height>4</height>
+</size>
+</property>
+</spacer>
+</item>
+<item>
+<widget class="QLabel" name="lblProfileInviteTitle">
+<property name="text">
+<string>Готовы к первому выезду?</string>
+</property>
+<property name="alignment">
+<set>Qt::AlignCenter</set>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="lblProfileInviteText">
+<property name="wordWrap">
+<bool>true</bool>
+</property>
+<property name="text">
+<string>В «Одиночной игре» вас ждёт демонстрационный рейс на ТУ10-001: подготовьте локомотив, настройте КЛУБ-У и доложите ДСП — ИИ-инструктор разберёт поездку и заполнит историю выездов.</string>
+</property>
+<property name="alignment">
+<set>Qt::AlignCenter</set>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="profileInviteButtonRow">
+<property name="spacing">
+<number>10</number>
+</property>
+<item>
+<spacer name="profileInviteLeftSpacer">
+<property name="orientation">
+<enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint" stdset="0">
+<size>
+<width>40</width>
+<height>20</height>
+</size>
+</property>
+</spacer>
+</item>
+<item>
+<widget class="QPushButton" name="pbProfileLaunchTrip">
+<property name="minimumSize">
+<size>
+<width>0</width>
+<height>44</height>
+</size>
+</property>
+<property name="maximumSize">
+<size>
+<width>16777215</width>
+<height>44</height>
+</size>
+</property>
+<property name="cursor">
+<cursorShape>PointingHandCursor</cursorShape>
+</property>
+<property name="text">
+<string>Перейти к запуску рейса →</string>
+</property>
+</widget>
+</item>
+<item>
+<spacer name="profileInviteRightSpacer">
+<property name="orientation">
+<enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint" stdset="0">
+<size>
+<width>40</width>
+<height>20</height>
+</size>
+</property>
+</spacer>
+</item>
+</layout>
+</item>
+<item>
+<spacer name="profileInviteBottomSpacer">
+<property name="orientation">
+<enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint" stdset="0">
+<size>
+<width>20</width>
+<height>4</height>
+</size>
+</property>
+</spacer>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+</widget>
+</item>
+</layout>
+</widget>
 <widget class="QWidget" name="tab_settings">
        <attribute name="title">
         <string>Настройки</string>
        </attribute>
-       <layout class="QVBoxLayout" name="settingsLayout">
+       <!-- Содержимое страницы создаёт GraphSettingsWindow
+            (forms/graphsettingswindow.ui): одна страница на русском. -->
+        <layout class="QVBoxLayout" name="settingsPageLayout">
         <property name="spacing">
-         <number>14</number>
+         <number>0</number>
         </property>
         <property name="leftMargin">
-         <number>18</number>
+         <number>0</number>
         </property>
-        <property name="topMargin">
-         <number>18</number>
+         <property name="topMargin">
+          <number>14</number>
         </property>
         <property name="rightMargin">
-         <number>18</number>
+         <number>0</number>
         </property>
         <property name="bottomMargin">
-         <number>18</number>
+         <number>0</number>
         </property>
-        <item>
-         <layout class="QHBoxLayout" name="settingsColumns" stretch="1,1,1">
-          <property name="spacing">
-           <number>14</number>
-          </property>
-          <item>
-           <layout class="QVBoxLayout" name="settingsColumn1">
-            <property name="spacing">
-             <number>14</number>
-            </property>
-                        <item>
-             <widget class="QGroupBox" name="groupBox_2">
-              <property name="title">
-               <string>Настройки окна</string>
-              </property>
-              <layout class="QVBoxLayout" name="windowLayout">
-               <property name="spacing">
-                <number>10</number>
-               </property>
-               <property name="topMargin">
-                <number>26</number>
-               </property>
-               <item>
-                <layout class="QHBoxLayout" name="windowSizeLayout">
-                 <property name="spacing">
-                  <number>8</number>
-                 </property>
-                 <item>
-                  <widget class="QLabel" name="label_size">
-                   <property name="text">
-                    <string>Ширина и высота</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <spacer name="windowSizeSpacer">
-                   <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>40</width>
-                     <height>20</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                 <item>
-                  <widget class="QSpinBox" name="sbWindowWidth">
-                   <property name="minimumSize">
-                    <size>
-                     <width>90</width>
-                     <height>0</height>
-                    </size>
-                   </property>
-                   <property name="maximum">
-                    <number>10000</number>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QSpinBox" name="sbWindowHeight">
-                   <property name="minimumSize">
-                    <size>
-                     <width>90</width>
-                     <height>0</height>
-                    </size>
-                   </property>
-                   <property name="maximum">
-                    <number>10000</number>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-               <item>
-                <widget class="QCheckBox" name="cbFullScreenMode">
-                 <property name="text">
-                  <string>Полноэкранный режим</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QCheckBox" name="cbWindowDecoration">
-                 <property name="text">
-                  <string>Рамка окна</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <layout class="QHBoxLayout" name="displayNumLayout">
-                 <property name="spacing">
-                  <number>8</number>
-                 </property>
-                 <item>
-                  <widget class="QLabel" name="label_display">
-                   <property name="text">
-                    <string>Номер монитора</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <spacer name="displayNumSpacer">
-                   <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>40</width>
-                     <height>20</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                 <item>
-                  <widget class="QSpinBox" name="sbDisplayNumber">
-                   <property name="maximum">
-                    <number>8</number>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-              </layout>
-             </widget>
-            </item>
-           
-            <item>
-             <spacer name="settingsColumn1Spacer">
-              <property name="orientation">
-               <enum>Qt::Vertical</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>20</width>
-                <height>20</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
-</layout>
-          </item>
-          <item>
-           <layout class="QVBoxLayout" name="settingsColumn2">
-            <property name="spacing">
-             <number>14</number>
-            </property>
-            <item>
-             <widget class="QGroupBox" name="groupBox_4">
-              <property name="title">
-               <string>Сглаживание</string>
-              </property>
-              <layout class="QVBoxLayout" name="msaaLayout">
-               <property name="spacing">
-                <number>8</number>
-               </property>
-               <property name="topMargin">
-                <number>26</number>
-               </property>
-               <item>
-                <layout class="QHBoxLayout" name="msaaTitleLayout">
-                 <item>
-                  <widget class="QLabel" name="label_msaa">
-                   <property name="text">
-                    <string>MSAA</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <spacer name="msaaSpacer">
-                   <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>20</width>
-                     <height>20</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                 <item>
-                  <widget class="QLabel" name="lMSAA">
-                   <property name="text">
-                    <string>2x</string>
-                   </property>
-                   <property name="alignment">
-                    <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-               <item>
-                <widget class="QSlider" name="hsMSAA">
-                 <property name="maximum">
-                  <number>3</number>
-                 </property>
-                 <property name="value">
-                  <number>1</number>
-                 </property>
-                 <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <widget class="QGroupBox" name="groupBox_5">
-              <property name="title">
-               <string>Частота кадров</string>
-              </property>
-              <layout class="QVBoxLayout" name="fpsLayout">
-               <property name="spacing">
-                <number>10</number>
-               </property>
-               <property name="topMargin">
-                <number>26</number>
-               </property>
-               <item>
-                <widget class="QCheckBox" name="cbLimitFPS">
-                 <property name="text">
-                  <string>Ограничить частоту кадров</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <layout class="QHBoxLayout" name="maxFPSLayout">
-                 <property name="spacing">
-                  <number>8</number>
-                 </property>
-                 <item>
-                  <widget class="QLabel" name="label_fps">
-                   <property name="text">
-                    <string>Предел FPS</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <spacer name="maxFPSSpacer">
-                   <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>40</width>
-                     <height>20</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                 <item>
-                  <widget class="QSpinBox" name="sbMaxFPS">
-                   <property name="maximum">
-                    <number>1000</number>
-                   </property>
-                   <property name="singleStep">
-                    <number>10</number>
-                   </property>
-                   <property name="value">
-                    <number>60</number>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-              </layout>
-             </widget>
-            </item>
-            <item>
-             <widget class="QGroupBox" name="groupBox_3">
-              <property name="title">
-               <string>Настройки обзора</string>
-              </property>
-              <layout class="QVBoxLayout" name="viewLayout">
-               <property name="spacing">
-                <number>8</number>
-               </property>
-               <property name="topMargin">
-                <number>26</number>
-               </property>
-               <item>
-                <layout class="QHBoxLayout" name="viewDistLayout">
-                 <item>
-                  <widget class="QLabel" name="label_viewdist">
-                   <property name="text">
-                    <string>Дальность обзора, м</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <spacer name="viewDistSpacer">
-                   <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>20</width>
-                     <height>20</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                 <item>
-                  <widget class="QSpinBox" name="sbViewDistance">
-                   <property name="minimumSize">
-                    <size>
-                     <width>110</width>
-                     <height>0</height>
-                    </size>
-                   </property>
-                   <property name="alignment">
-                    <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                   </property>
-                   <property name="maximum">
-                    <number>100000</number>
-                   </property>
-                   <property name="singleStep">
-                    <number>100</number>
-                   </property>
-                   <property name="value">
-                    <number>2000</number>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-              </layout>
-             </widget>
-            </item>
-           
-            <item>
-             <spacer name="settingsColumn2Spacer">
-              <property name="orientation">
-               <enum>Qt::Vertical</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>20</width>
-                <height>20</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
-</layout>
-          </item>
-          <item>
-           <layout class="QVBoxLayout" name="settingsColumn3">
-            <property name="spacing">
-             <number>14</number>
-            </property>
-            <item>
-             <widget class="QGroupBox" name="groupBox_6">
-              <property name="title">
-               <string>Тени</string>
-              </property>
-              <layout class="QVBoxLayout" name="shadowsLayout">
-               <property name="spacing">
-                <number>10</number>
-               </property>
-               <property name="topMargin">
-                <number>26</number>
-               </property>
-               <item>
-                <widget class="QCheckBox" name="cbShowShadows">
-                 <property name="text">
-                  <string>Отображать тени</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLabel" name="label_shq">
-                 <property name="text">
-                  <string>Качество теней</string>
-                 </property>
-                 <property name="role" stdset="0">
-                  <string>caption</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QComboBox" name="cbSwadowsQuality">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QLabel" name="label_shmap">
-                 <property name="text">
-                  <string>Разрешение карты теней</string>
-                 </property>
-                 <property name="role" stdset="0">
-                  <string>caption</string>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <widget class="QComboBox" name="cbShadowsMap">
-                 <property name="enabled">
-                  <bool>false</bool>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <layout class="QHBoxLayout" name="cascadesLayout">
-                 <item>
-                  <widget class="QLabel" name="label_cascades">
-                   <property name="text">
-                    <string>Каскады теней</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <spacer name="cascadesSpacer">
-                   <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>20</width>
-                     <height>20</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                 <item>
-                  <widget class="QLabel" name="lShadowsCascades">
-                   <property name="text">
-                    <string>1</string>
-                   </property>
-                   <property name="alignment">
-                    <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-               <item>
-                <widget class="QSlider" name="hsShadowsCascades">
-                 <property name="enabled">
-                  <bool>false</bool>
-                 </property>
-                 <property name="minimum">
-                  <number>1</number>
-                 </property>
-                 <property name="maximum">
-                  <number>4</number>
-                 </property>
-                 <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
-                 </property>
-                </widget>
-               </item>
-               <item>
-                <layout class="QHBoxLayout" name="shadowsDistLayout">
-                 <item>
-                  <widget class="QLabel" name="label_shdist">
-                   <property name="text">
-                    <string>Дальность теней, м</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <spacer name="shadowsDistSpacer">
-                   <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
-                   </property>
-                   <property name="sizeHint" stdset="0">
-                    <size>
-                     <width>20</width>
-                     <height>20</height>
-                    </size>
-                   </property>
-                  </spacer>
-                 </item>
-                 <item>
-                  <widget class="QLabel" name="lShadowsDistance">
-                   <property name="text">
-                    <string>30</string>
-                   </property>
-                   <property name="alignment">
-                    <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </item>
-               <item>
-                <widget class="QSlider" name="hsShadowsDistance">
-                 <property name="enabled">
-                  <bool>false</bool>
-                 </property>
-                 <property name="minimum">
-                  <number>20</number>
-                 </property>
-                 <property name="maximum">
-                  <number>300</number>
-                 </property>
-                 <property name="singleStep">
-                  <number>10</number>
-                 </property>
-                 <property name="value">
-                  <number>30</number>
-                 </property>
-                 <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
-                 </property>
-                </widget>
-               </item>
-              </layout>
-             </widget>
-            </item>
-           
-            <item>
-             <spacer name="settingsColumn3Spacer">
-              <property name="orientation">
-               <enum>Qt::Vertical</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>20</width>
-                <height>20</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
-</layout>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="settingsButtonsLayout">
-          <property name="spacing">
-           <number>10</number>
-          </property>
-          <item>
-           <spacer name="settingsButtonsSpacer">
-            <property name="orientation">
-             <enum>Qt::Horizontal</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>40</width>
-              <height>20</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-          <item>
-           <widget class="QPushButton" name="pbGraphApply">
-            <property name="minimumSize">
-             <size>
-              <width>150</width>
-              <height>40</height>
-             </size>
-            </property>
-            <property name="text">
-             <string>Применить</string>
-            </property>
-            <property name="primary" stdset="0">
-             <bool>true</bool>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="pbGraphCancel">
-            <property name="minimumSize">
-             <size>
-              <width>150</width>
-              <height>40</height>
-             </size>
-            </property>
-            <property name="text">
-             <string>Отмена</string>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
        </layout>
       </widget>
      </widget>
     </item>
    </layout>
-      <widget class="QWidget" name="tab_settings">
-       <attribute name="title">
-        <string>Settings</string>
-       </attribute>
-       <layout class="QVBoxLayout" name="settingsLayout">
-        <property name="spacing">
-         <number>12</number>
-        </property>
-        <property name="leftMargin">
-         <number>18</number>
-        </property>
-        <property name="topMargin">
-         <number>18</number>
-        </property>
-        <property name="rightMargin">
-         <number>18</number>
-        </property>
-        <property name="bottomMargin">
-         <number>18</number>
-        </property>
-        <item>
-         <spacer name="settingsTopSpacer">
-          <property name="orientation">
-           <enum>Qt::Vertical</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>20</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-        <item>
-         <layout class="QHBoxLayout" name="settingsRow">
-          <property name="spacing">
-           <number>12</number>
-          </property>
-          <item>
-           <spacer name="settingsLeftSpacer">
-            <property name="orientation">
-             <enum>Qt::Horizontal</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>40</width>
-              <height>20</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-          <item>
-           <layout class="QVBoxLayout" name="settingsColumns">
-
-    <property name="spacing">
-     <number>12</number>
-    </property>
-    <property name="leftMargin">
-     <number>16</number>
-    </property>
-    <property name="topMargin">
-     <number>14</number>
-    </property>
-    <property name="rightMargin">
-     <number>16</number>
-    </property>
-    <property name="bottomMargin">
-     <number>16</number>
-    </property>
-    <item>
-     <widget class="QGroupBox" name="groupBox">
-      <property name="title">
-       <string>Current GPU</string>
-      </property>
-      <layout class="QVBoxLayout" name="verticalLayout_2">
-       <property name="spacing">
-        <number>8</number>
-       </property>
-       <property name="leftMargin">
-        <number>12</number>
-       </property>
-       <property name="topMargin">
-        <number>22</number>
-       </property>
-       <property name="rightMargin">
-        <number>12</number>
-       </property>
-       <property name="bottomMargin">
-        <number>12</number>
-       </property>
-       <item>
-        <widget class="QComboBox" name="cbListGPU">
-         <property name="editable">
-          <bool>false</bool>
-         </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item>
-     <widget class="QGroupBox" name="groupBox_2">
-      <property name="title">
-       <string>Window settings</string>
-      </property>
-      <layout class="QVBoxLayout" name="verticalLayout_3">
-       <property name="spacing">
-        <number>8</number>
-       </property>
-       <property name="leftMargin">
-        <number>12</number>
-       </property>
-       <property name="topMargin">
-        <number>22</number>
-       </property>
-       <property name="rightMargin">
-        <number>12</number>
-       </property>
-       <property name="bottomMargin">
-        <number>12</number>
-       </property>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout">
-         <property name="spacing">
-          <number>8</number>
-         </property>
-         <item>
-          <widget class="QSpinBox" name="sbWindowWidth">
-           <property name="minimumSize">
-            <size>
-             <width>110</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>110</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-           <property name="maximum">
-            <number>6880</number>
-           </property>
-           <property name="value">
-            <number>1280</number>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QLabel" name="label">
-           <property name="minimumSize">
-            <size>
-             <width>20</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>20</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="text">
-            <string>X</string>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignCenter</set>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QSpinBox" name="sbWindowHeight">
-           <property name="minimumSize">
-            <size>
-             <width>110</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>110</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-           <property name="maximum">
-            <number>3870</number>
-           </property>
-           <property name="value">
-            <number>720</number>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer_2">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="cbFullScreenMode">
-         <property name="text">
-          <string>Fullscreen</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QCheckBox" name="cbWindowDecoration">
-         <property name="text">
-          <string>Window decoration</string>
-         </property>
-         <property name="checked">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_2">
-         <property name="spacing">
-          <number>8</number>
-         </property>
-         <item>
-          <widget class="QLabel" name="label_2">
-           <property name="text">
-            <string>Display number</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer_3">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QSpinBox" name="sbDisplayNumber">
-           <property name="minimumSize">
-            <size>
-             <width>70</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>70</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-           <property name="maximum">
-            <number>100</number>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_3">
-         <property name="spacing">
-          <number>8</number>
-         </property>
-         <item>
-          <widget class="QCheckBox" name="cbLimitFPS">
-           <property name="text">
-            <string>FPS limit</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer_4">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QSpinBox" name="sbMaxFPS">
-           <property name="enabled">
-            <bool>false</bool>
-           </property>
-           <property name="minimumSize">
-            <size>
-             <width>70</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>70</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-           <property name="maximum">
-            <number>1000</number>
-           </property>
-           <property name="singleStep">
-            <number>10</number>
-           </property>
-           <property name="value">
-            <number>60</number>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item>
-     <widget class="QGroupBox" name="groupBox_4">
-      <property name="title">
-       <string>Multisampling</string>
-      </property>
-      <layout class="QVBoxLayout" name="verticalLayout_5">
-       <property name="spacing">
-        <number>8</number>
-       </property>
-       <property name="leftMargin">
-        <number>12</number>
-       </property>
-       <property name="topMargin">
-        <number>22</number>
-       </property>
-       <property name="rightMargin">
-        <number>12</number>
-       </property>
-       <property name="bottomMargin">
-        <number>12</number>
-       </property>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_6">
-         <property name="spacing">
-          <number>8</number>
-         </property>
-         <item>
-          <widget class="QLabel" name="label_5">
-           <property name="text">
-            <string>MSAA</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer_5">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QLabel" name="lMSAA">
-           <property name="text">
-            <string>2x</string>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <widget class="QSlider" name="hsMSAA">
-         <property name="minimum">
-          <number>0</number>
-         </property>
-         <property name="maximum">
-          <number>3</number>
-         </property>
-         <property name="value">
-          <number>1</number>
-         </property>
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item>
-     <widget class="QGroupBox" name="groupBox_3">
-      <property name="title">
-       <string>View settings</string>
-      </property>
-      <layout class="QVBoxLayout" name="verticalLayout_4">
-       <property name="spacing">
-        <number>8</number>
-       </property>
-       <property name="leftMargin">
-        <number>12</number>
-       </property>
-       <property name="topMargin">
-        <number>22</number>
-       </property>
-       <property name="rightMargin">
-        <number>12</number>
-       </property>
-       <property name="bottomMargin">
-        <number>12</number>
-       </property>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_4">
-         <property name="spacing">
-          <number>8</number>
-         </property>
-         <item>
-          <widget class="QLabel" name="label_3">
-           <property name="text">
-            <string>View distanse, m</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer_6">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QSpinBox" name="sbViewDistance">
-           <property name="minimumSize">
-            <size>
-             <width>120</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>120</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-           <property name="maximum">
-            <number>100000</number>
-           </property>
-           <property name="singleStep">
-            <number>100</number>
-           </property>
-           <property name="value">
-            <number>2000</number>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item>
-     <widget class="QGroupBox" name="groupBox_6">
-      <property name="title">
-       <string>Shadows</string>
-      </property>
-      <layout class="QVBoxLayout" name="verticalLayout_8">
-       <property name="spacing">
-        <number>8</number>
-       </property>
-       <property name="leftMargin">
-        <number>12</number>
-       </property>
-       <property name="topMargin">
-        <number>22</number>
-       </property>
-       <property name="rightMargin">
-        <number>12</number>
-       </property>
-       <property name="bottomMargin">
-        <number>12</number>
-       </property>
-       <item>
-        <widget class="QCheckBox" name="cbShowShadows">
-         <property name="text">
-          <string>Show shadows</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <layout class="QVBoxLayout" name="verticalLayout_7">
-         <property name="spacing">
-          <number>6</number>
-         </property>
-         <item>
-          <widget class="QLabel" name="label_4">
-           <property name="text">
-            <string>Shadows quality</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QComboBox" name="cbSwadowsQuality">
-           <property name="enabled">
-            <bool>false</bool>
-           </property>
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-             <horstretch>0</horstretch>
-             <verstretch>0</verstretch>
-            </sizepolicy>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <widget class="QLabel" name="label_6">
-         <property name="text">
-          <string>Swadow map resolution</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QComboBox" name="cbShadowsMap">
-         <property name="enabled">
-          <bool>false</bool>
-         </property>
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_8">
-         <property name="spacing">
-          <number>8</number>
-         </property>
-         <item>
-          <widget class="QLabel" name="label_7">
-           <property name="text">
-            <string>Swadow's cascades</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer_7">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QLabel" name="lShadowsCascades">
-           <property name="text">
-            <string>1</string>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <widget class="QSlider" name="hsShadowsCascades">
-         <property name="enabled">
-          <bool>false</bool>
-         </property>
-         <property name="minimum">
-          <number>1</number>
-         </property>
-         <property name="maximum">
-          <number>4</number>
-         </property>
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_9">
-         <property name="spacing">
-          <number>8</number>
-         </property>
-         <item>
-          <widget class="QLabel" name="label_8">
-           <property name="text">
-            <string>Swadow's distance, m</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer_8">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QLabel" name="lShadowsDistance">
-           <property name="text">
-            <string>30</string>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </item>
-       <item>
-        <widget class="QSlider" name="hsShadowsDistance">
-         <property name="enabled">
-          <bool>false</bool>
-         </property>
-         <property name="minimum">
-          <number>20</number>
-         </property>
-         <property name="maximum">
-          <number>300</number>
-         </property>
-         <property name="singleStep">
-          <number>10</number>
-         </property>
-         <property name="value">
-          <number>30</number>
-         </property>
-         <property name="orientation">
-          <enum>Qt::Horizontal</enum>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item>
-     <spacer name="verticalSpacer">
-      <property name="orientation">
-       <enum>Qt::Vertical</enum>
-      </property>
-      <property name="sizeHint" stdset="0">
-       <size>
-        <width>20</width>
-        <height>10</height>
-       </size>
-      </property>
-     </spacer>
-    </item>
-    <item>
-     <layout class="QHBoxLayout" name="horizontalLayout_5">
-      <property name="spacing">
-       <number>10</number>
-      </property>
-      <item>
-       <spacer name="horizontalSpacer_9">
-        <property name="orientation">
-         <enum>Qt::Horizontal</enum>
-        </property>
-        <property name="sizeHint" stdset="0">
-         <size>
-          <width>40</width>
-          <height>20</height>
-         </size>
-        </property>
-       </spacer>
-      </item>
-      <item>
-       <widget class="QPushButton" name="pbGraphApply">
-        <property name="minimumSize">
-         <size>
-          <width>130</width>
-          <height>38</height>
-         </size>
-        </property>
-        <property name="text">
-         <string>Apply</string>
-        </property>
-        <property name="primary" stdset="0">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="pbGraphCancel">
-        <property name="minimumSize">
-         <size>
-          <width>130</width>
-          <height>38</height>
-         </size>
-        </property>
-        <property name="text">
-         <string>Cancel</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
-    </item>
-              </layout>
-          </item>
-          <item>
-           <spacer name="settingsRightSpacer">
-            <property name="orientation">
-             <enum>Qt::Horizontal</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>40</width>
-              <height>20</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <spacer name="settingsBottomSpacer">
-          <property name="orientation">
-           <enum>Qt::Vertical</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>20</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-       </layout>
-      </widget>
   </widget>
   <widget class="QMenuBar" name="menuBar">
    <property name="geometry">

@@ -188,11 +188,10 @@ void UpdateViewerHandler::apply(vsg::KeyPressEvent& keyPress)
                 return;
             }
 
-            // Tab - сменить кабину
+            // Tab обрабатывается HUD планшета. Не переключаем кабину и не
+            // сбрасываем обзор камеры при открытии/закрытии планшета.
             case vsg::KEY_Tab:
             {
-                changeCurrentCabine();
-                _current_manipulator->resetView();
                 return;
             }
 
@@ -201,9 +200,7 @@ void UpdateViewerHandler::apply(vsg::KeyPressEvent& keyPress)
             case vsg::KEY_Return:
             {
                 if (_vehicles_handler->selectControlVehicle())
-                    _upd_server_control->changeCurrentVehicle(_vehicles_handler->getCurrentVehicleIndex(),
-                                                              _vehicles_handler->getControlledVehicleIndex(),
-                                                              _vehicles_handler->getCurrentVehicle()->controlled_cabine_idx);
+                    changeCurrentVehicle();
                 return;
             }
 
@@ -616,6 +613,14 @@ bool UpdateViewerHandler::isCtrl() const
 bool UpdateViewerHandler::isShift() const
 {
     return (_keyboard->pressed(vsg::KEY_Shift_L) || _keyboard->pressed(vsg::KEY_Shift_R));
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+bool UpdateViewerHandler::isCabineView() const
+{
+    return _current_manipulator == _cabine_manipulator;
 }
 
 //------------------------------------------------------------------------------

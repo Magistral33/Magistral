@@ -3,13 +3,15 @@
 *.txt.user
 *.txt.user.*
 *.bak
+*.bak*
+*.old*
+*.backup
 *.exe
 *.dll
 *.obj
 *.o
 *.a
 *.so
-*.backup
 
 build/
 build-debug/
@@ -21,8 +23,52 @@ plugins/
 
 *.cache*
 *.vs*
-
-deploy/
 _junk/
-*.bak2
 server.pid
+
+# Локальные runtime-данные и логи (не публикуются в Git)
+*.log*
+*.pid
+*.tmp
+vk_token.txt
+profile_history.json
+vk_link_state.json
+last_trip.json
+last_report.json
+radio_state.json
+radio_response.json
+radio_python.txt
+trip_session.json
+
+# Тяжёлые бинарные рантаймы и веса моделей — только в GitHub Releases
+deploy/python/
+deploy/ai/models/
+deploy/logs/
+
+# Python-кэш
+__pycache__/
+*.pyc
+
+# Крупные бинарные ассеты, дубли данных и рабочие файлы — только в Release-архиве
+work_blender_tu10/
+deploy/data/
+deploy/docs/
+*.bin
+*.bmp
+*.tga
+*.png
+*.jpg
+*.jpeg
+*.wav
+*.ogg
+*.mp3
+*.ktx2
+*.blend
+*.blend1
+*.prev
+*.pdf
+*.psd
+*.gltf
+*.glb
+*.fbx
+*.dds

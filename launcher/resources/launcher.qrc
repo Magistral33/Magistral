@@ -3,14 +3,13 @@
         <file>translations/launcher.ru_RU.qm</file>
     </qresource>
     <qresource prefix="/images">
-        <file>images/RRS_logo.png</file>
-        <file>images/RRS_logo.ico</file>
         <file>images/1_ok.png</file>
         <file>images/2_cancel.png</file>
         <file>images/3_warn.png</file>
         <file>images/MAGISTRAL_logo.png</file>
         <file>images/MAGISTRAL_logo.ico</file>
         <file>images/MAGISTRAL_logo_52.png</file>
+        <file>images/logo_splash.png</file>
         <file>images/magnistral_train.png</file>
         <file>images/check.png</file>
         <file>images/arrow-down.png</file>

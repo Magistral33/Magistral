@@ -263,6 +263,21 @@ void VehiclesHandler::step(double t, double dt)
 }
 
 //------------------------------------------------------------------------------
+// Последние аналоговые сигналы текущей (управляемой) ПЕ.
+// Данные пишет сетевой поток, читает рендер: берём кадр из двойного буфера.
+//------------------------------------------------------------------------------
+std::vector<float> VehiclesHandler::getCurrentVehicleSignals() const
+{
+    const int idx = (controlled_vehicle >= 0) ? controlled_vehicle : cur_vehicle;
+    if (idx < 0 || static_cast<size_t>(idx) >= state_front.vehicles.size())
+    {
+        return {};
+    }
+
+    return state_front.vehicles[idx].analogSignal;
+}
+
+//------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
 bool VehiclesHandler::selectNextTrain() noexcept

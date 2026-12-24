@@ -1,0 +1,14 @@
+//------------------------------------------------------------------------------
+//
+//      MAGISTRAL route-map resources (Windows)
+//
+//------------------------------------------------------------------------------
+/*!
+ * \file
+ * \brief Ресурсы Windows для route-map: иконка приложения (IDI_ICON1).
+ */
+
+#include <windows.h>
+#include "magistral-resource.h"
+
+IDI_ICON1 ICON "MAGISTRAL_logo.ico"

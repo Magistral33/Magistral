@@ -6,11 +6,24 @@
 #include    <QCommandLineParser>
 #include    <crash-handler.h>
 
+#include    "magistral-brand.h"
+#include    "magistral-brand-win.h"
+
+#ifdef Q_OS_WIN
+#    include <windows.h>
+#endif
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
 int main(int argc, char *argv[])
 {
+#ifdef Q_OS_WIN
+    // Все окна комплекса MAGISTRAL — в одну группу на панели задач Windows.
+    // Вызывается до создания любых окон.
+    setMagistralAppUserModelId();
+#endif
+
     setup_crash_handler("../logs/route-map-crash.log");
 
     QApplication a(argc, argv);

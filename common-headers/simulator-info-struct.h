@@ -14,6 +14,7 @@ struct simulator_route_info_t final
     double latitude = 47.2;
     double longitude = 39.7;
     QString route_dir_name;
+    QString scenario_name;
 
     QByteArray serialize() const
     {
@@ -23,6 +24,7 @@ struct simulator_route_info_t final
         stream << latitude;
         stream << longitude;
         stream << route_dir_name;
+        stream << scenario_name;
 
         return data;
     }
@@ -34,6 +36,7 @@ struct simulator_route_info_t final
         stream >> latitude;
         stream >> longitude;
         stream >> route_dir_name;
+        stream >> scenario_name;
     }
 };
 

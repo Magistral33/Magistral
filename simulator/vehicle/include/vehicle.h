@@ -47,6 +47,9 @@ class VEHICLE_EXPORT Vehicle : public QObject
 
 public:
 
+    /// «Сырые» (VK) клавиши: битовая маска по кабинам (см. isRawKeyPressed)
+    using raw_keys_mask_t = std::uint64_t;
+
     /// Constructor
     explicit Vehicle(QObject* parent = nullptr);
     /// Destructor
@@ -326,9 +329,17 @@ protected:
     /// Reactive common forces
     state_vector_t  Q_r = {0.0, 0.0, 0.0, 0.0, 0.0};
 
+    /// «Сырые» (VK) клавиши: битовая маска по всем кабинам и по кабинам
+    using raw_keys_masks_t = std::vector<raw_keys_mask_t>;
+
     /// Keyboard state
     std::set<uint16_t> pressed_keys = {KEY_Undefined};
     std::vector<std::set<uint16_t>> pressed_keys_by_cabine = {{KEY_Undefined}};
+
+    /// «Сырые» клавиши (VK): по кабинам и объединённая маска
+    raw_keys_masks_t pressed_raw_masks_by_cabine = {0};
+    raw_keys_mask_t  pressed_raw_mask = 0;
+
     std::mutex keyboard_mutex;
 
     /// Analog signals for output
@@ -394,6 +405,22 @@ protected:
     bool isAlt(int cab_num = -1) const;
 
     bool getKeyState(uint16_t key, int cab_num = -1) const;
+
+private:
+
+    /// «Сырые» клавиши: viewer шлёт виртуальный код Windows (VK_*,
+    /// например VK_V = 0x56). Раскладка клавиатуры (рус/англ, буквенный
+    /// keyBase) на них не влияет. Битовая маска по всем кабинам - для
+    /// модулей, которым нужна тангента рации независимо от раскладки.
+public:
+
+    static raw_keys_mask_t rawMask(std::uint16_t vk) { return (vk < 64) ? (raw_keys_mask_t(1) << vk) : 0; }
+
+    void setRawKeyboardControl(const std::uint8_t& cab_num, raw_keys_mask_t mask);
+
+    void resetRawKeyboardControl(const std::uint8_t& cab_num);
+
+    bool isRawKeyPressed(std::uint16_t vk) const;
 
 private:
 

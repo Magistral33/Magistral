@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
 //
 //      RSS launcher main window
 //      (c) maisvendoo, 17/12/2018
@@ -21,9 +21,49 @@
 #include    <QPushButton>
 #include    <QStyle>
 #include    <QDir>
+#include    <QThread>
+#include    <QFile>
+#include    <QDateTime>
 #include    <QDirIterator>
 #include    <QStringList>
 #include    <QTextStream>
+#include    <QSignalBlocker>
+#include    <QComboBox>
+#include    <QTimer>
+#include    <QFileInfo>
+#include    <QTreeWidget>
+#include    <QTextBrowser>
+#include    <QScrollBar>
+#include    <QHBoxLayout>
+#include    <QVBoxLayout>
+#include    <QListWidget>
+#include    <QPixmap>
+#include    <QPainter>
+#include    <QPainterPath>
+#include    <QLinearGradient>
+#include    <QDialog>
+#include    <QDesktopServices>
+#include    <QUrl>
+#include    <QFrame>
+#include    <QStyle>
+#include    <QPalette>
+#include    <QJsonDocument>
+#include    <QJsonObject>
+#include    <QJsonArray>
+#include    <QRegularExpression>
+#include    <QProgressBar>
+#include    <QStylePainter>
+#include    <QStyleOptionProgressBar>
+#include    <QStandardPaths>
+#include    <QInputDialog>
+#include    <QSettings>
+#include    <QToolButton>
+#include    <QLocale>
+#include    <QSignalBlocker>
+#include    <QSaveFile>
+#include    <QRandomGenerator>
+#include    <QClipboard>
+#include    <functional>
 
 #include    "filesystem.h"
 #include    "CfgReader.h"
@@ -33,9 +73,24 @@
 #include    "styles.h"
 
 #include    "pdfviewer.h"
+#include    "quiet-process.h"
 
 #include    <system-diagnostic.h>
 #include    <graphsettingswindow.h>
+
+#include    "magistral-brand.h"
+#include    "magistral-brand-win.h"
+
+#ifdef Q_OS_WIN
+#    ifndef WIN32_LEAN_AND_MEAN
+#        define WIN32_LEAN_AND_MEAN
+#    endif
+#    ifndef NOMINMAX
+#        define NOMINMAX
+#    endif
+#    include <windows.h>
+#    include <tlhelp32.h>
+#endif
 
 const   QString MainWindow::WIDTH = "Width";
 const   QString MainWindow::HEIGHT = "Height";
@@ -60,11 +115,27 @@ const   QString MainWindow::SHADOWS_PRESET = "ShadowsPreset";
 const   QString MainWindow::SHADOW_DISTANCE = "ShadowDistance";
 const   QString MainWindow::SHADOW_CASCADE = "ShadowCascade";
 const   QString MainWindow::SHADOW_RESOLUTION = "ShadowResolution";
+// Необязательный диспетчерский путевой планшет при старте сеанса (по умолчанию выключен)
+const   QString MainWindow::START_WITH_ROUTE_MAP = "StartWithRouteMap";
 
 
 const   QString MainWindow::STARTUP_SCN_SUBDIR = "startup";
 const   QString MainWindow::AUTO_START_VIEWER = "AutoStartViewer";
 const   QString MainWindow::AUTO_START_ROUTE_MAP = "AutoStartRouteMap";
+
+// Время начала учебного рейса: всегда 14:00 (ясное дневное освещение)
+static constexpr int MAGISTRAL_START_HOUR = 14;
+
+// Единственный маршрут в списке «Одиночной игры»: «Центральная детская
+// железная дорога» (техническая папка маршрута — volgodonskaya-salsk)
+static const QString kOnlyRouteDirName = QStringLiteral("volgodonskaya-salsk");
+
+// Единственный поезд в списке «Одиночной игры»: ТУ10М-001 (им. Фадеева),
+// конфиг tu10-test.xml
+static const QString kOnlyTrainConfigName = QStringLiteral("tu10-test");
+
+// Единственный сценарий в выпадающем списке «Сценарий»
+static const QString kOnlyScenarioName = QStringLiteral("magistral-tu10");
 
 //------------------------------------------------------------------------------
 //
@@ -76,6 +147,560 @@ static void repolish(QWidget *widget)
     widget->update();
 }
 
+#ifdef Q_OS_WIN
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+/// Принудительно завершает процессы с указанным именем (viewer.exe, simulator.exe)
+/// на случай процессов, запущенных вне учёта QProcess (прошлый запуск, аварийно закрытый лаунчер).
+static void terminateProcessesByName(const QString &exeName)
+{
+    const DWORD current_pid = GetCurrentProcessId();
+
+    HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+
+    if (snapshot == INVALID_HANDLE_VALUE)
+    {
+        return;
+    }
+
+    PROCESSENTRY32W pe = {};
+    pe.dwSize = sizeof(PROCESSENTRY32W);
+
+    if (Process32FirstW(snapshot, &pe))
+    {
+        do
+        {
+            if (pe.th32ProcessID == current_pid)
+            {
+                continue;
+            }
+
+            if (QString::fromWCharArray(pe.szExeFile).compare(exeName, Qt::CaseInsensitive) != 0)
+            {
+                continue;
+            }
+
+            // Только процессы из каталога текущего лаунчера (deploy\bin):
+            // посторонние копии приложения не затрагиваются.
+            {
+                HANDLE q = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pe.th32ProcessID);
+                if (q == nullptr)
+                    continue;
+                wchar_t img[MAX_PATH * 4] = { 0 };
+                DWORD img_len = static_cast<DWORD>(sizeof(img) / sizeof(img[0]));
+                const bool got = QueryFullProcessImageNameW(q, 0, img, &img_len) != 0;
+                CloseHandle(q);
+                if (!got)
+                    continue;
+                const QString dir = QDir::cleanPath(
+                    QFileInfo(QString::fromWCharArray(img, img_len)).absolutePath());
+                if (dir.compare(QDir::cleanPath(QCoreApplication::applicationDirPath()),
+                                Qt::CaseInsensitive) != 0)
+                    continue;
+            }
+
+            HANDLE proc = OpenProcess(PROCESS_TERMINATE | SYNCHRONIZE, FALSE, pe.th32ProcessID);
+
+            if (proc == nullptr)
+            {
+                continue;
+            }
+
+            TerminateProcess(proc, 0);
+            WaitForSingleObject(proc, 3000);
+            CloseHandle(proc);
+        } while (Process32NextW(snapshot, &pe));
+    }
+
+    CloseHandle(snapshot);
+}
+#endif
+
+//------------------------------------------------------------------------------
+// Баннер сайта magistral-project.ru: путь к site_banner.png рядом с
+// launcher.exe (deploy\bin) или в deploy. Файл ищется вверх от каталога exe.
+//------------------------------------------------------------------------------
+QString MainWindow::profileSiteBannerPath() const
+{
+    const QStringList starts = { QCoreApplication::applicationDirPath(),
+                                 QDir::currentPath() };
+
+    for (const QString &start : starts)
+    {
+        QDir dir(start);
+        for (int level = 0; level < 4; ++level)
+        {
+            // deploy\bin\site_banner.png - рядом с launcher.exe
+            const QString near_exe = dir.absoluteFilePath(QStringLiteral("site_banner.png"));
+            if (QFileInfo::exists(near_exe))
+            {
+                return QDir::cleanPath(near_exe);
+            }
+            // deploy\site_banner.png - уровнем выше каталога exe
+            const QString in_deploy =
+                QDir::cleanPath(dir.absoluteFilePath(QStringLiteral("../site_banner.png")));
+            if (QFileInfo::exists(in_deploy))
+            {
+                return in_deploy;
+            }
+            if (!dir.cdUp())
+            {
+                break;
+            }
+        }
+    }
+
+    return QString();
+}
+
+//------------------------------------------------------------------------------
+// Загрузка баннера при старте лаунчера. Сам баннер масштабируется в
+// paintEvent по размеру правого блока (SmoothTransformation, пропорции).
+//------------------------------------------------------------------------------
+void MainWindow::loadProfileSiteBanner()
+{
+    profileSiteBanner = QPixmap(profileSiteBannerPath());
+
+    if (ui->pbProfileSiteBanner == nullptr)
+    {
+        return;
+    }
+
+    if (!profileSiteBanner.isNull())
+    {
+        ui->pbProfileSiteBanner->setToolTip(tr("Открыть сайт magistral-project.ru"));
+    }
+    else
+    {
+        ui->pbProfileSiteBanner->setToolTip(
+            tr("Сайт magistral-project.ru\nПоложите site_banner.png в папку deploy\\bin, "
+               "чтобы заменить баннер"));
+    }
+    ui->pbProfileSiteBanner->update();
+}
+
+//------------------------------------------------------------------------------
+// Клик по баннеру: сайт проекта открывается в браузере пользователя
+//------------------------------------------------------------------------------
+void MainWindow::openProfileSite()
+{
+    QDesktopServices::openUrl(QUrl(QStringLiteral("https://magistral-project.ru")));
+}
+
+//------------------------------------------------------------------------------
+// Баннер - QPushButton без текста: перехватываем Paint (картинка или тёмная
+// заглушка со скруглением 10 px) и нажатия (клик в любом месте - сайт).
+//------------------------------------------------------------------------------
+bool MainWindow::eventFilter(QObject *watched, QEvent *event)
+{
+    if (watched != nullptr
+        && watched->objectName() == QStringLiteral("profileReportOverlay"))
+    {
+        if (event->type() == QEvent::KeyPress
+            && static_cast<QKeyEvent *>(event)->key() == Qt::Key_Escape)
+        {
+            watched->deleteLater();
+            return true;
+        }
+        if (event->type() == QEvent::MouseButtonPress)
+        {
+            watched->deleteLater();
+            return true;
+        }
+    }
+
+    for (RankPhotoCard *photo_card : rankPhotos)
+    {
+        if (photo_card != nullptr && watched == photo_card)
+        {
+            auto *overlay = photo_card->findChild<QWidget *>(
+                QStringLiteral("rankHoverOverlay"));
+            if (overlay != nullptr)
+            {
+                if (event->type() == QEvent::Resize)
+                    overlay->setGeometry(photo_card->rect());
+                else if (event->type() == QEvent::Enter)
+                {
+                    overlay->setGeometry(photo_card->rect());
+                    overlay->show();
+                    overlay->raise();
+                }
+                else if (event->type() == QEvent::Leave)
+                    overlay->hide();
+            }
+            return QMainWindow::eventFilter(watched, event);
+        }
+    }
+
+    // Имя и Фамилия в шапке удостоверения: клик - ввод нового имени
+    if (watched == ui->lblProfileRank)
+    {
+        switch (event->type())
+        {
+            case QEvent::MouseButtonRelease:
+            {
+                auto *mouse = static_cast<QMouseEvent *>(event);
+                if (mouse->button() == Qt::LeftButton
+                    && ui->lblProfileRank->rect().contains(mouse->pos()))
+                {
+                    editProfileDriverName();
+                    return true;
+                }
+                break;
+            }
+
+            case QEvent::KeyPress:
+            {
+                auto *key = static_cast<QKeyEvent *>(event);
+                if (key->key() == Qt::Key_Space || key->key() == Qt::Key_Return
+                    || key->key() == Qt::Key_Enter)
+                {
+                    editProfileDriverName();
+                    return true;
+                }
+                break;
+            }
+
+            default:
+                break;
+        }
+
+        return QMainWindow::eventFilter(watched, event);
+    }
+
+    // Полоска прогресса званий: после стандартной отрисовки - разделители
+    // на три равных сегмента (0-33.3%, 33.3-66.6%, 66.6-100%)
+    if (watched == rankProgress)
+    {
+        if (event->type() == QEvent::Paint)
+        {
+            paintRankProgressBar();
+            return true;
+        }
+        return QMainWindow::eventFilter(watched, event);
+    }
+
+    if (watched != ui->pbProfileSiteBanner)
+    {
+        // Нижняя панель «Одиночной игры»: при показе страницы, смене вкладки
+        // и изменении размера ряда края карточки и кнопок заново
+        // выравниваются по реальным координатам трёх верхних колонок
+        if (railEventsCard != nullptr && updateButton != nullptr
+            && (watched == ui->tab_local_server
+                || watched == railEventsCard->parentWidget()
+                || watched == this))
+        {
+            switch (event->type())
+            {
+                case QEvent::Resize:
+                case QEvent::Show:
+                case QEvent::LayoutRequest:
+                case QEvent::PolishRequest:
+                    alignActionRowToColumns();
+                    break;
+
+                default:
+                    break;
+            }
+        }
+
+        return QMainWindow::eventFilter(watched, event);
+    }
+
+    QPushButton *banner = ui->pbProfileSiteBanner;
+
+    switch (event->type())
+    {
+        case QEvent::Paint:
+        {
+            QPainter painter(banner);
+            painter.setRenderHint(QPainter::Antialiasing, true);
+            painter.setRenderHint(QPainter::SmoothPixmapTransform, true);
+
+            // Скруглённые углы 10 px, как у остальных карточек вкладки
+            const QRectF rect(QRectF(banner->rect()).adjusted(1.0, 1.0, -1.0, -1.0));
+            QPainterPath clip;
+            clip.addRoundedRect(rect, 10.0, 10.0);
+            painter.setClipPath(clip);
+
+            painter.fillRect(rect, QColor(QStringLiteral("#12161C")));
+
+            if (!profileSiteBanner.isNull())
+            {
+                // Масштаб с сохранением пропорций (Qt::SmoothTransformation),
+                // картинка по центру блока
+                const QPixmap scaled = profileSiteBanner.scaled(
+                    rect.size().toSize(), Qt::KeepAspectRatio,
+                    Qt::SmoothTransformation);
+                const QPointF pos(rect.center().x() - scaled.width() / 2.0,
+                                  rect.center().y() - scaled.height() / 2.0);
+                painter.drawPixmap(pos, scaled);
+            }
+            else
+            {
+                // Заглушка в стиле magistral-project.ru
+                QLinearGradient bg(rect.topLeft(), rect.bottomRight());
+                bg.setColorAt(0.0, QColor(QStringLiteral("#161A20")));
+                bg.setColorAt(1.0, QColor(QStringLiteral("#0E1014")));
+                painter.fillPath(clip, bg);
+
+                QFont logo_font = banner->font();
+                logo_font.setPointSizeF(24.0);
+                logo_font.setBold(true);
+                logo_font.setLetterSpacing(QFont::AbsoluteSpacing, 3.0);
+                painter.setFont(logo_font);
+                painter.setPen(QColor(QStringLiteral("#E2231A")));
+                painter.drawText(rect.adjusted(28, 0, -28, 0),
+                                 Qt::AlignLeft | Qt::AlignVCenter,
+                                 QStringLiteral("MAGISTRAL"));
+
+                QFont sub_font = banner->font();
+                sub_font.setPointSizeF(12.0);
+                painter.setFont(sub_font);
+                painter.setPen(QColor(QStringLiteral("#C9D1DC")));
+                painter.drawText(rect.adjusted(28, 34, -28, 0),
+                                 Qt::AlignLeft | Qt::AlignVCenter,
+                                 tr("Цифровая железная дорога · сайт проекта"));
+
+                painter.setPen(QColor(QStringLiteral("#98A2B3")));
+                painter.drawText(rect.adjusted(28, 0, -28, -26),
+                                 Qt::AlignLeft | Qt::AlignBottom,
+                                 QStringLiteral("magistral-project.ru  →"));
+            }
+
+            painter.setClipping(false);
+
+            // Тонкая нейтральная рамка карточки
+            painter.setBrush(Qt::NoBrush);
+            painter.setPen(QPen(QColor(QStringLiteral("#262C36")), 1.0));
+            painter.drawRoundedRect(rect, 10.0, 10.0);
+            return true;
+        }
+
+        case QEvent::MouseButtonRelease:
+        {
+            auto *mouse = static_cast<QMouseEvent *>(event);
+            if (mouse->button() == Qt::LeftButton && banner->rect().contains(mouse->pos()))
+            {
+                openProfileSite();
+                return true;
+            }
+            break;
+        }
+
+        case QEvent::KeyPress:
+        {
+            auto *key = static_cast<QKeyEvent *>(event);
+            if (key->key() == Qt::Key_Space || key->key() == Qt::Key_Return
+                || key->key() == Qt::Key_Enter)
+            {
+                openProfileSite();
+                return true;
+            }
+            break;
+        }
+
+        default:
+            break;
+    }
+
+    return QMainWindow::eventFilter(watched, event);
+}
+
+//------------------------------------------------------------------------------
+// Интерпретатор Python для сервиса ДСП (deploy\ai\radio_dsp.py).
+// Используется интерпретатор, на котором сервис проверен (он же запускает
+// radio_dsp.py вручную); переопределяется переменной RADIO_PYTHON.
+//------------------------------------------------------------------------------
+QString radioPythonExecutable()
+{
+    const QByteArray override_path = qgetenv("RADIO_PYTHON");
+    if (!override_path.isEmpty())
+    {
+        return QString::fromLocal8Bit(override_path);
+    }
+
+    // deploy\ai относительно launcher.exe (deploy\bin -> deploy\ai).
+    const QString ai_dir = QDir::cleanPath(
+        QDir(QCoreApplication::applicationDirPath())
+            .absoluteFilePath(QStringLiteral("../ai")));
+    const QString cache_path = ai_dir + QStringLiteral("/radio_python.txt");
+
+    auto remember = [&cache_path](const QString &path)
+    {
+        QFile f(cache_path);
+        if (f.open(QIODevice::WriteOnly | QIODevice::Truncate))
+        {
+            f.write(path.toUtf8());
+            f.close();
+        }
+    };
+
+    // Автономная поставка: встроенный переносимый Python deploy\python
+    // имеет наивысший приоритет до кэша, venv и системных путей.
+    const QString portable_dir = QDir::cleanPath(
+        QDir(ai_dir).absoluteFilePath(QStringLiteral("../python")));
+    const QStringList portable_candidates = {
+        QDir(portable_dir).absoluteFilePath(QStringLiteral("pythonw.exe")),
+        QDir(portable_dir).absoluteFilePath(QStringLiteral("python.exe")),
+    };
+    for (const QString &candidate : portable_candidates)
+    {
+        if (QFileInfo::exists(candidate))
+        {
+            remember(candidate);
+            return candidate;
+        }
+    }
+
+    // Кэш рядом с сервисом (только если записанный интерпретатор ещё есть).
+    QFile cache(cache_path);
+    if (cache.open(QIODevice::ReadOnly))
+    {
+        const QString cached = QString::fromUtf8(cache.readAll()).trimmed();
+        cache.close();
+        if (!cached.isEmpty() && QFileInfo::exists(cached))
+        {
+            return cached;
+        }
+    }
+
+    // Без проверки импорта пакетов (импорт torch идёт секунды - кнопка
+    // «Запуск» не должна ждать): важно лишь, что файл интерпретатора есть.
+    // Пути не привязаны к конкретному пользователю: venv поставки, затем
+    // стандартные места установки Python для текущего профиля/системы и PATH.
+    QStringList candidates;
+    candidates << QDir(ai_dir).absoluteFilePath(QStringLiteral(".venv/Scripts/python.exe"))
+               << QDir(ai_dir).absoluteFilePath(QStringLiteral("venv/Scripts/python.exe"));
+
+    const QString local = QString::fromLocal8Bit(qgetenv("LOCALAPPDATA"));
+    const QString profile = QString::fromLocal8Bit(qgetenv("USERPROFILE"));
+    const QString pf = QString::fromLocal8Bit(qgetenv("ProgramFiles"));
+    const QString pf86 = QString::fromLocal8Bit(qgetenv("ProgramFiles(x86)"));
+    const QStringList versions = { QStringLiteral("3.14"), QStringLiteral("3.13"),
+                                   QStringLiteral("3.12"), QStringLiteral("3.11"),
+                                   QStringLiteral("3.10") };
+    for (const QString &root : { local, profile + QStringLiteral("/AppData/Local"), pf, pf86 })
+    {
+        if (root.isEmpty())
+        {
+            continue;
+        }
+        for (const QString &v : versions)
+        {
+            QString short_v = v;
+            short_v.remove(QLatin1Char('.'));
+            candidates << QDir(root).absoluteFilePath(
+                              QStringLiteral("Python/pythoncore-%1-64/python.exe").arg(v))
+                       << QDir(root).absoluteFilePath(
+                              QStringLiteral("Programs/Python/Python%1/python.exe").arg(short_v));
+        }
+    }
+
+    const QString path_python = QStandardPaths::findExecutable(QStringLiteral("python"));
+    if (!path_python.isEmpty())
+    {
+        candidates << path_python;
+    }
+
+    for (const QString &candidate : candidates)
+    {
+        if (QFileInfo::exists(candidate))
+        {
+            remember(candidate);
+            return candidate;
+        }
+    }
+
+    return QStringLiteral("python");
+}
+
+//------------------------------------------------------------------------------
+// Каталог обмена с ИИ-инструктором: то же deploy\ai, что и у сервиса ДСП.
+// Ищем вверх от каталога exe лаунчера (deploy\bin), от рабочего каталога и от
+// корня маршрутов, чтобы путь не зависел от способа запуска launcher.exe.
+//------------------------------------------------------------------------------
+QString instructorAIDir()
+{
+    const QStringList starts = { QCoreApplication::applicationDirPath(),
+                                 QDir::currentPath(),
+                                 QDir(QString::fromStdString(
+                                          FileSystem::getInstance().getRouteRootDir())).absolutePath() };
+
+    for (const QString &start : starts)
+    {
+        QDir dir(start);
+        for (int level = 0; level < 6; ++level)
+        {
+            if (QFileInfo::exists(dir.absoluteFilePath(QStringLiteral("ai/instructor.py"))))
+            {
+                return QDir::cleanPath(dir.absoluteFilePath(QStringLiteral("ai")));
+            }
+            if (!dir.cdUp())
+            {
+                break;
+            }
+        }
+    }
+
+    return QDir::cleanPath(QDir(QCoreApplication::applicationDirPath())
+                           .absoluteFilePath(QStringLiteral("../ai")));
+}
+
+//------------------------------------------------------------------------------
+// Запись ошибки запуска инструктора: deploy\ai\instructor.log (как сервис
+// ДСП пишет в radio_ctl.log, только со своей меткой).
+//------------------------------------------------------------------------------
+static void instructorLog(const QString &ai_dir, const QString &text)
+{
+    QFile f(ai_dir + QStringLiteral("/instructor.log"));
+    if (f.open(QIODevice::WriteOnly | QIODevice::Append))
+    {
+        f.write(QStringLiteral("%1 launcher: %2\n")
+                .arg(QDateTime::currentDateTime().toString(Qt::ISODate), text)
+                .toUtf8());
+        f.close();
+    }
+}
+
+//------------------------------------------------------------------------------
+// Сервис ДСП уже работает? Смотрим radio_dsp.pid и проверяем, что процесс с
+// этим номером жив (иначе pid остался от аварийно закрытой сессии).
+//------------------------------------------------------------------------------
+static bool radioPidAlive(const QString &pid_path)
+{
+#ifdef Q_OS_WIN
+    QFile f(pid_path);
+    if (!f.open(QIODevice::ReadOnly))
+    {
+        return false;
+    }
+    const QString text = QString::fromUtf8(f.readAll()).trimmed();
+    f.close();
+
+    bool ok = false;
+    const DWORD pid = static_cast<DWORD>(text.toULongLong(&ok));
+    if (!ok || pid == 0)
+    {
+        return false;
+    }
+
+    HANDLE proc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (proc == nullptr)
+    {
+        return false;
+    }
+    DWORD code = 0;
+    const bool alive = GetExitCodeProcess(proc, &code) && code == STILL_ACTIVE;
+    CloseHandle(proc);
+    return alive;
+#else
+    (void)pid_path;
+    return false;
+#endif
+}
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
@@ -83,6 +708,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    setMinimumSize(1280, 760);
 
     tbActiveTrains = new QToolBox(this);
     int idx_before_last = ui->vblActiveTrainsLayout->count() - 1;
@@ -93,8 +719,20 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(ui->lwRoutes, &QListWidget::itemSelectionChanged,
             this, &MainWindow::slotRouteSelection);
 
+    // Маршрут уже выбран в init() (сигнал тогда ещё не был подключён):
+    // вручную применяем выбор, чтобы поезда и сценарии загрузились сразу
+    slotRouteSelection();
+
     connect(ui->lwTrains, &QListWidget::itemSelectionChanged,
             this, &MainWindow::slotTrainSelection);
+
+    // Единственный поезд (ТУ10М-001) выбирается сразу: загружаются описание,
+    // сценарий и 3D-модель в правом окне
+    if (ui->lwTrains->count() > 0)
+    {
+        ui->lwTrains->setCurrentRow(0);
+        slotTrainSelection();
+    }
 
     connect(ui->pbStartServer, &QPushButton::pressed,
             this, &MainWindow::slotStartServerPressed);
@@ -117,47 +755,158 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(&mapProc, &QProcess::finished,
             this, &MainWindow::slotMapFinished);
 
-    connect(ui->pbConnectViewer, &QPushButton::pressed,
-            this, &MainWindow::slotConnectViewerPressed);
+    // Ошибки запуска дочерних процессов не должны оставлять лаунчер «молча
+    // висеть» в состоянии ожидания: сообщаем пользователю о причине.
+    auto showStartError = [this](QProcess *proc, const QString &exe_name)
+    {
+        connect(proc, &QProcess::errorOccurred, this,
+                [this, exe_name](QProcess::ProcessError error)
+        {
+            if (error == QProcess::FailedToStart)
+            {
+                ui->tbScenarioDescription->setMarkdown(
+                    QStringLiteral("**Не удалось запустить %1.** Проверьте наличие файла "
+                                   "в deploy\\bin и установленные зависимости.")
+                        .arg(exe_name));
+            }
+        });
+    };
+    showStartError(&simulatorProc, QStringLiteral("simulator.exe"));
+    showStartError(&viewerProc, QStringLiteral("viewer.exe"));
+    showStartError(&mapProc, QStringLiteral("route-map.exe"));
 
-    connect(ui->pbConnectMap, &QPushButton::pressed,
-            this, &MainWindow::slotConnectMapPressed);
+    // --- Вкладка «Профиль»: баннер сайта и журнал поездок ---
+    // Баннер magistral-project.ru: картинка рисуется в paintEvent кнопки,
+    // клик в любое место открывает сайт в браузере пользователя
+    ui->pbProfileSiteBanner->installEventFilter(this);
 
-    connect(ui->cbSavedServers, &QComboBox::currentIndexChanged,
-            this, &MainWindow::slotSelectSavedServer);
+    // Имя и Фамилия в шапке удостоверения: клик по заголовку или карандашу
+    // открывает окно ввода и сохраняет driver_name в profile_history.json
+    ui->lblProfileRank->setStyleSheet(QStringLiteral(
+        "color:#F1F5F9;font-size:22px;font-weight:600;"));
+    ui->lblProfileRank->setCursor(Qt::ArrowCursor);
+    ui->lblProfileRank->setToolTip(tr("Нажмите, чтобы изменить Имя и Фамилию"));
+    ui->lblProfileRank->installEventFilter(this);
 
-    connect(ui->leServerName, &QLineEdit::textChanged,
-            this, &MainWindow::slotChangedServerSettings);
+    // Верхняя секция профиля: левая карточка и баннер справа строго
+    // 50% / 50%, без фиксации максимальной ширины. Высота секции - 320 px,
+    // чтобы внутри левой карточки не оставалось пустого тёмного поля.
+    ui->profileCandidateCard->setSizePolicy(QSizePolicy::Expanding,
+                                            QSizePolicy::Expanding);
+    ui->profileGradeCard->setSizePolicy(QSizePolicy::Expanding,
+                                        QSizePolicy::Expanding);
+    ui->profileCandidateCard->setMaximumHeight(320);
+    ui->profileGradeCard->setMaximumHeight(320);
+    ui->profileTopRow->setStretch(0, 1);
+    ui->profileTopRow->setStretch(1, 1);
 
-    connect(ui->sbIPv4_1, &QSpinBox::valueChanged,
-            this, &MainWindow::slotChangedServerSettings);
+    // История выездов: внешние контейнеры и viewport прозрачны и без рамок,
+    // а сама история занимает всю оставшуюся высоту страницы до нижнего края
+    // окна (без нижнего addStretch и без фиксированной/максимальной высоты).
+    ui->profileScroll->setWidgetResizable(true);
+    ui->profileScroll->setFrameShape(QFrame::NoFrame);
+    ui->profileScroll->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    if (ui->profileScroll->viewport() != nullptr)
+    {
+        ui->profileScroll->viewport()->setAutoFillBackground(false);
+    }
+    ui->profileScrollContent->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    ui->profileScrollContent->setAutoFillBackground(false);
 
-    connect(ui->sbIPv4_2, &QSpinBox::valueChanged,
-            this, &MainWindow::slotChangedServerSettings);
+    ui->profileJournalCard->setFrameShape(QFrame::NoFrame);
+    ui->profileJournalCard->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    ui->profileJournalCard->setMaximumHeight(QWIDGETSIZE_MAX);
+    ui->profileLayout->setStretch(ui->profileLayout->indexOf(ui->profileJournalCard), 1);
 
-    connect(ui->sbIPv4_3, &QSpinBox::valueChanged,
-            this, &MainWindow::slotChangedServerSettings);
+    ui->frmProfileJournalBody->setFrameShape(QFrame::NoFrame);
+    ui->frmProfileJournalBody->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    ui->frmProfileJournalBody->setMaximumHeight(QWIDGETSIZE_MAX);
+    if (auto *journal_layout = qobject_cast<QVBoxLayout *>(ui->profileJournalCard->layout()))
+    {
+        journal_layout->setStretch(journal_layout->indexOf(ui->frmProfileJournalBody), 1);
+    }
+    ui->lwProfileJournal->setFrameShape(QFrame::NoFrame);
+    ui->lwProfileJournal->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    ui->lwProfileJournal->setMinimumHeight(0);
+    ui->lwProfileJournal->setSizeAdjustPolicy(QAbstractScrollArea::AdjustIgnored);
+    ui->lwProfileJournal->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    ui->lwProfileJournal->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    if (ui->lwProfileJournal->viewport() != nullptr)
+    {
+        ui->lwProfileJournal->viewport()->setAutoFillBackground(false);
+    }
+    ui->lwProfileJournal->setSpacing(8);
 
-    connect(ui->sbIPv4_4, &QSpinBox::valueChanged,
-            this, &MainWindow::slotChangedServerSettings);
+    // KPI-карточки профиля: компактная фиксированная высота, чтобы при
+    // развёрнутом окне они не растягивались на пол-экрана по вертикали.
+    for (QFrame *kpi : { ui->frmProfileKpi1, ui->frmProfileKpi2,
+                         ui->frmProfileKpi3, ui->frmProfileKpi4 })
+    {
+        kpi->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        kpi->setFixedHeight(76);
+    }
+    // Нижнего addStretch у страницы профиля нет: растяжимая история выездов
+    // сама забирает всё оставшееся место до нижнего края.
 
-    connect(ui->sbIPv4_port, &QSpinBox::valueChanged,
-            this, &MainWindow::slotChangedServerSettings);
+    // Кнопка-приглашение «Перейти к запуску рейса →» открывает «Одиночную игру»
+    connect(ui->pbProfileLaunchTrip, &QPushButton::clicked, this, [this]()
+    {
+        ui->twMain->setCurrentWidget(ui->tab_local_server);
+    });
 
-    connect(ui->pbSaveServer, &QPushButton::pressed,
-            this, &MainWindow::slotSaveServer);    
+    connect(&instructorProc, &QProcess::finished,
+            this, &MainWindow::slotInstructorFinished);
+    instructorProc.setProcessChannelMode(QProcess::ForwardedChannels);
+#ifdef Q_OS_WIN
+    // Тихий разбор: без окна консоли python
+    instructorProc.setCreateProcessArgumentsModifier(
+        [](QProcess::CreateProcessArguments *args)
+        {
+            args->flags &= ~CREATE_NEW_CONSOLE;
+            args->flags |= CREATE_NO_WINDOW;
+            args->startupInfo->dwFlags |= STARTF_USESHOWWINDOW;
+            args->startupInfo->wShowWindow = SW_HIDE;
+        });
+#endif
+
+    // Вкладка «Сетевая игра» убрана из интерфейса: её виджеты
+    // (список серверов, адрес, порт, имя, сохранение) больше не существуют
+    // в mainwindow.ui. Сетевой запуск остаётся в коде (local = false),
+    // но из главного окна недоступен.
 
     setFocusPolicy(Qt::ClickFocus);
 
     loadSettingsGUI();
 
     loadConfig();
+    setStyleSheet(styleSheet() + QStringLiteral(
+        "\nMainWindow,QWidget{font-family:'Segoe UI';font-size:14px;}"
+        "QGroupBox{font-size:16px;font-weight:600;}"
+        "QLabel[role='caption'],QLabel[brandRole='caption']{font-size:14px;font-weight:600;}"));
 
     QIcon icon(":/images/images/MAGISTRAL_logo.png");
     setWindowIcon(icon);
 
+#ifdef Q_OS_WIN
+    // Единый брендинг: AppUserModelID задаётся и здесь (до показа окна),
+    // заголовок — общий для всей задачи лаунчера.
+    setMagistralAppUserModelId();
+    setWindowTitle(QString::fromWCharArray(MAGISTRAL_LAUNCHER_TITLE));
+#endif
+
     ui->pbStartServer->setEnabled(false);
     is_start_button_to_stop_server = false;
+
+    // Маршрут, поезд и сценарий уже выбраны автоматически в init(), их слоты
+    // отработали до этой строки — а строка выше их результат затирала.
+    // Применяем выбор ещё раз уже здесь и принудительно включаем «Запуск»:
+    // при старте лаунчера кнопка сразу ярко-красная и готова к нажатию.
+    slotTrainSelection();
+    slotOnScenarioSelection(ui->cbScenario->currentIndex());
+    if (!selectedRouteDirName.isEmpty() && selected_scenario_idx >= 0)
+    {
+        ui->pbStartServer->setEnabled(true);
+    }
 
     // Строка меню больше не нужна: «Настройки» переехали кнопкой в строку
     // вкладок, «Помощь» убрана. Меню «Инструменты» показывается, только
@@ -172,8 +921,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     updateTrainPhoto();
 
     // Фон страниц вкладок: иначе под карточками просвечивает фон
-    // QTabWidget (полоса другого оттенка)
-    for (QWidget *page : { ui->tab_local_server, ui->tab_remote_server })
+    // QTabWidget (полоса другого оттенка). Остались «Одиночная игра»,
+    // «Профиль» (между играми и настройками) и «Настройки».
+    for (QWidget *page : { ui->tab_local_server, ui->tab_profile })
     {
         page->setAutoFillBackground(true);
         QPalette pal = page->palette();
@@ -190,16 +940,108 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     ui->ptTrainDescription->setReadOnly(true);
     ui->tbScenarioDescription->setReadOnly(true);
 
-        // РџСЂРµРґСЃС‚Р°СЂС‚РѕРІР°СЏ РґРёР°РіРЅРѕСЃС‚РёРєР° GPU вЂ” РІСЂРµРјРµРЅРЅРѕ РѕС‚РєР»СЋС‡РµРЅР° РґР»СЏ РѕС‚Р»Р°РґРєРё
+    const QString columnStyle = QStringLiteral(
+        "QGroupBox{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,"
+        "stop:0 #171B23,stop:1 #12151B);border:1px solid #282F3D;"
+        "border-radius:12px;margin-top:0px;font-size:16px;font-weight:600;}");
+    const QList<QPair<QGroupBox *, QString>> columns = {
+        {ui->gbRoute, tr("Маршрут")},
+        {ui->gbTrain, tr("Поезд")},
+        {ui->gbScenario, tr("Сценарий")}
+    };
+    for (const auto &entry : columns)
+    {
+        QGroupBox *column = entry.first;
+        column->setTitle(QString());
+        column->setStyleSheet(columnStyle);
+        auto *columnLayout = qobject_cast<QVBoxLayout *>(column->layout());
+        if (columnLayout != nullptr)
+        {
+            auto *heading = new QLabel(entry.second, column);
+            heading->setStyleSheet(QStringLiteral(
+                "QLabel{color:#FFFFFF;font-size:15px;font-weight:600;"
+                "margin:0px;padding:0px;background:transparent;border:none;}") );
+            heading->setMinimumHeight(28);
+            heading->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+            columnLayout->insertWidget(0, heading);
+            columnLayout->setContentsMargins(18, 16, 18, 16);
+            columnLayout->setSpacing(10);
+        }
+    }
+
+    const QString descriptionStyle = QStringLiteral(
+        "QPlainTextEdit,QTextBrowser{background-color:#191D26;"
+        "border:1px solid #2D3545;border-radius:10px;color:#E5EAF2;"
+        "font-size:14px;padding:8px;selection-background-color:#394458;}");
+    ui->ptRouteDescription->setStyleSheet(descriptionStyle);
+    ui->ptTrainDescription->setStyleSheet(descriptionStyle);
+    ui->tbScenarioDescription->setStyleSheet(descriptionStyle);
+
+    for (QLabel *caption : {ui->label_4, ui->label_5, ui->label_10})
+    {
+        caption->setContentsMargins(0, 0, 0, 8);
+        caption->setMinimumHeight(26);
+        caption->setMaximumHeight(QWIDGETSIZE_MAX);
+        caption->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+    }
+    ui->lwRoutes->setFixedHeight(150);
+    ui->lwTrains->setFixedHeight(150);
+    ui->cbScenario->setFixedHeight(44);
+
+    const QString choiceStyle = QStringLiteral(
+        "QListWidget{background:#191D26;border:1px solid #2D3545;border-radius:10px;"
+        "color:#E5EAF2;font-size:14px;padding:0px;}"
+        "QListWidget::item{height:44px;padding:0 10px;border-radius:8px;}"
+        "QListWidget::item:selected{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,"
+        "stop:0 #E21A1A,stop:1 #B81414);color:#FFFFFF;font-size:14px;font-weight:bold;}"
+        "QListWidget::item:hover:!selected{background:#252B36;}");
+    ui->lwRoutes->setStyleSheet(choiceStyle);
+    ui->lwTrains->setStyleSheet(choiceStyle);
+    ui->cbScenario->setStyleSheet(QStringLiteral(
+        "QComboBox{background:#1C212B;border:1px solid #323A4B;"
+        "border-left:3px solid #E21A1A;border-radius:7px;color:#FFFFFF;"
+        "font-size:14px;font-weight:bold;padding:0 10px;}"
+        "QComboBox QAbstractItemView{background:#1C212B;color:#E5EAF2;"
+        "selection-background-color:#B81414;border:1px solid #323A4B;}"));
+    ui->lblTrainPhoto->setStyleSheet(QStringLiteral(
+        "QLabel{background:qradialgradient(cx:0.5,cy:0.52,radius:0.72,fx:0.5,fy:0.52,"
+        "stop:0 #232A38,stop:0.65 #161A22,stop:1 #11141A);"
+        "border:1px solid #2E3646;border-radius:10px;}"));
+
+        // Предстартовая диагностика GPU — временно отключена для отладки
     gpuDiagnostics();
 
     // Журнал диагностики показываем только при наличии сообщений
     ui->tbLogGPU->setVisible(!ui->tbLogGPU->toPlainText().trimmed().isEmpty());
 
     // Настройки графики — третья вкладка, её виджеты создаются здесь
+    // Вкладка «Настройки» загружается сразу после создания виджетов, чтобы
+    // значения были готовы до первого перехода пользователя на вкладку.
     setGraphicsWidgets();
+    loadGraphicsSettings(QStringLiteral("settings"));
 
+    // Профиль курсанта: первичная загрузка + живое обновление, когда
+    // ИИ-инструктор переписывает profile_history.json после закрытия рейса
+    ui->lblProfileRank->setText(tr("Иван Петров"));
+    setupProfileTab();
+    paintProfileKpi(0, 0);
+    paintProfileCareer(0);
+    refreshProfile();
+
+    // Баннер сайта: картинка site_banner.png рядом с launcher.exe
+    // (deploy\bin или deploy). Нет файла - рисуется тёмная заглушка.
+    loadProfileSiteBanner();
     createToolsMenu();
+
+    // Автообновление с GitHub: кнопка «Обновить» строго слева от «Запуск».
+    // update_config.json читается при запуске; если файла нет - он создаётся
+    // с настройками по умолчанию (owner/magistral-rrs, main, 1.0.0)
+    {
+        QJsonObject update_cfg;
+        loadUpdateConfig(update_cfg);
+    }
+    setupUpdateButton();
+    setupStartupAuth();
 }
 
 //------------------------------------------------------------------------------
@@ -209,50 +1051,85 @@ void MainWindow::setGraphicsWidgets()
 {
     settingsWindow = new GraphSettingsWindow(ui->tab_settings);
     Ui::SettingsWidgets *settings_ui = settingsWindow->getUi();
+    graphicsSettingsLoading = true;
+    QSignalBlocker blockApply(settings_ui->pbGraphApply);
 
-    connect(settings_ui->pbGraphApply, &QPushButton::released,
-            this, &MainWindow::slotApplyGraphSettings);
+    // Единственная страница «Настройки»: GraphSettingsWindow встраивается
+    // прямо в layout вкладки, иначе он остаётся отдельным виджетом и
+    // накладывается на страницу как невидимая «сирота»
+    ui->settingsPageLayout->addWidget(settingsWindow);
 
-    connect(settings_ui->pbGraphCancel, &QPushButton::released,
-            this, &MainWindow::slotCancelGraphSettings);
+    settings_ui->pbGraphApply->hide();
+    settings_ui->pbGraphCancel->hide();
 
     connect(settings_ui->cbWindowDecoration, &QCheckBox::stateChanged, this, [this, settings_ui](int){
         settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
+    });
+
+    connect(settings_ui->cbStartRouteMap, &QCheckBox::stateChanged, this, [this, settings_ui](int){
+        settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->cbFullScreenMode, &QCheckBox::stateChanged, this, [this, settings_ui](int){
         settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->sbWindowWidth, &QSpinBox::valueChanged, this, [this, settings_ui](int){
         settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->sbWindowHeight, &QSpinBox::valueChanged, this, [this, settings_ui](int){
         settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->cbLimitFPS, &QCheckBox::checkStateChanged, this, [this, settings_ui](Qt::CheckState state){
 
         settings_ui->pbGraphApply->setEnabled(true);
         settings_ui->sbMaxFPS->setEnabled(state == Qt::Checked);
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->sbMaxFPS, &QSpinBox::valueChanged, this, [this, settings_ui](int){
         settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->sbViewDistance, &QSpinBox::valueChanged, this, [this, settings_ui](int){
         settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->sbDisplayNumber, &QSpinBox::valueChanged, this, [this, settings_ui](int){
         settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
+    });
+
+    // Смена видеокарты: текущий индекс GPU + доступный ей уровень MSAA
+    connect(settings_ui->cbListGPU, &QComboBox::currentIndexChanged, this, [this, settings_ui](int idx){
+        if (idx < 0 || idx >= static_cast<int>(gpus_info.size()))
+        {
+            return;
+        }
+
+        current_gpu_idx = idx;
+
+        const int s = qRound(std::log2(gpus_info[idx].framebufferColorSamplesCounts));
+        settings_ui->hsMSAA->setMaximum(qMax(0, s));
+        settings_ui->hsMSAA->setValue(qMin(settings_ui->hsMSAA->value(), settings_ui->hsMSAA->maximum()));
+
+        settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->hsMSAA, &QSlider::valueChanged, this, [this, settings_ui](int){
         settings_ui->pbGraphApply->setEnabled(true);
         settings_ui->lMSAA->setText(QString("%1x").arg((1 << settings_ui->hsMSAA->value())));
+        saveGraphicsSettingsFromUi();
     });
 
 
@@ -289,6 +1166,7 @@ void MainWindow::setGraphicsWidgets()
         }
 
         settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->cbShowShadows, &QCheckBox::stateChanged, this, [this, settings_ui](int){
@@ -301,14 +1179,17 @@ void MainWindow::setGraphicsWidgets()
         settings_ui->hsShadowsDistance->setEnabled(on);
 
         settings_ui->pbGraphApply->setEnabled(true);
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->hsShadowsCascades, &QSlider::valueChanged, this, [this, settings_ui](int idx){
         settings_ui->lShadowsCascades->setText(QString("%1").arg(idx));
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->hsShadowsDistance, &QSlider::valueChanged, this, [this, settings_ui](int idx){
         settings_ui->lShadowsDistance->setText(QString("%1").arg(idx));
+        saveGraphicsSettingsFromUi();
     });
 
     connect(settings_ui->cbShadowsMap, &QComboBox::currentIndexChanged, this, [this, settings_ui](int idx){
@@ -321,6 +1202,7 @@ void MainWindow::setGraphicsWidgets()
             findSetting(SHADOW_RESOLUTION, fd_list, index);
             fd_list[index] = QPair<QString, QVariant>(SHADOW_RESOLUTION, resolution);
         }
+        saveGraphicsSettingsFromUi();
     });
 
     // настройки перечитываются каждый раз, когда открывают вкладку
@@ -332,12 +1214,24 @@ void MainWindow::setGraphicsWidgets()
     settings_ui->hsMSAA->setRange(0, 3);
 
     settings_ui->pbGraphApply->setEnabled(false);
+    graphicsSettingsLoading = false;
 
     connect(ui->twMain, &QTabWidget::currentChanged, this, [this, settings_ui](int idx)
     {
         if (idx == ui->twMain->indexOf(ui->tab_settings))
         {
             showSettingsTab();
+        }
+
+        // «Профиль»: данные обновляются автоматически при каждом открытии
+        // вкладки (кнопки «Обновить данные» больше нет)
+        if (idx == ui->twMain->indexOf(ui->tab_profile))
+        {
+            refreshProfile();
+            if (ui->pbProfileSiteBanner != nullptr)
+            {
+                ui->pbProfileSiteBanner->update();
+            }
         }
     });
 }
@@ -380,9 +1274,18 @@ void MainWindow::setSettingsGPU(const gpus_info_list_t &gpus_info)
             max_score = gpu_info.score;
             best_gpu_idx = i;
         }
+    }
 
-}
+    // Список видеокарт в «Настройках»
+    {
+        QSignalBlocker blocker(settings_ui->cbListGPU);
+        settings_ui->cbListGPU->clear();
 
+        for (const auto &gpu_info : gpus_info)
+        {
+            settings_ui->cbListGPU->addItem(gpu_info.deviceName);
+        }
+    }
 
     // Если видюха еще не настраивалась никогда
     if (current_gpu_idx == -1)
@@ -436,13 +1339,25 @@ void MainWindow::setSettingsGPU(const gpus_info_list_t &gpus_info)
             current_gpu_idx = best_gpu_idx;
         }
 
-        
-
         auto &gpu_info = gpus_info[current_gpu_idx];
+
+        // Отмечаем выбранную видеокарту в списке
+        if (current_gpu_idx >= 0 && current_gpu_idx < settings_ui->cbListGPU->count())
+        {
+            QSignalBlocker blocker(settings_ui->cbListGPU);
+            settings_ui->cbListGPU->setCurrentIndex(current_gpu_idx);
+        }
 
         // Устанавливаем максимальный уровень сглаживания MSAA который обеспечивает GPU
         int s = qRound(std::log2(gpu_info.framebufferColorSamplesCounts));
-        settings_ui->hsMSAA->setMaximum(s);
+        settings_ui->hsMSAA->setMaximum(qMax(0, s));
+        settings_ui->hsMSAA->setValue(qMin(settings_ui->hsMSAA->value(), settings_ui->hsMSAA->maximum()));
+
+        // Фиксируем в XML выбранный адаптер, если его ID ещё не были записаны.
+        if (saved_vendor_id == 0 || saved_device_id == 0)
+        {
+            saveGraphicsSettingsFromUi();
+        }
     }
 }
 
@@ -451,20 +1366,30 @@ void MainWindow::setSettingsGPU(const gpus_info_list_t &gpus_info)
 //------------------------------------------------------------------------------
 void MainWindow::loadGraphicsSettings(QString file_name)
 {
+    if (settingsWindow == nullptr)
+    {
+        return;
+    }
     Ui::SettingsWidgets *settings_ui = settingsWindow->getUi();
 
     FileSystem &fs = FileSystem::getInstance();
     QString config_dir = QString(fs.getConfigDir().c_str());
 
     settings_path = config_dir + fs.separator() + file_name + ".xml";
+    // Отдельный член: settings_path перезаписывается loadConfig() путём к
+    // launcher.xml, из-за чего настройки графики сохранялись не туда.
+    graphics_settings_path = settings_path;
 
     QString secName = "Viewer";
 
     CfgReader   cfg;
 
+    const bool loaded = cfg.load(settings_path);
     fd_list.clear();
+    current_gpu_idx = -1;
+    start_route_map_enabled = false;
 
-    if (cfg.load(settings_path))
+    if (loaded)
     {
         int width = 0;
         cfg.getInt(secName, WIDTH, width);
@@ -494,11 +1419,11 @@ void MainWindow::loadGraphicsSettings(QString file_name)
         cfg.getInt(secName, SCREEN_NUM, screen_num);
         fd_list.append(QPair<QString, QVariant>(SCREEN_NUM, screen_num));
 
-        int win_decor = 0;
+        int win_decor = 1;
         cfg.getInt(secName, WIN_DECOR, win_decor);
         fd_list.append(QPair<QString, QVariant>(WIN_DECOR, win_decor));
 
-        int double_buff = 0;
+        int double_buff = 1;
         cfg.getInt(secName, DOUBLE_BUFF, double_buff);
         fd_list.append(QPair<QString, QVariant>(DOUBLE_BUFF, double_buff));
 
@@ -506,7 +1431,7 @@ void MainWindow::loadGraphicsSettings(QString file_name)
         cfg.getInt(secName, VSYNC, vsync);
         fd_list.append(QPair<QString, QVariant>(VSYNC, vsync));
 
-        int max_fps = 0;
+        int max_fps = 60;
         cfg.getInt(secName, MAX_FPS, max_fps);
         fd_list.append(QPair<QString, QVariant>(MAX_FPS, max_fps));
 
@@ -524,11 +1449,11 @@ void MainWindow::loadGraphicsSettings(QString file_name)
             fd_list.append(QPair<QString, QVariant>(PHYSICAL_DEVICE_DEVICE_ID, tmp));
         }
 
-        double view_dist = 0;
+        double view_dist = 2000;
         cfg.getDouble(secName, VIEW_DIST, view_dist);
         fd_list.append(QPair<QString, QVariant>(VIEW_DIST, view_dist));
 
-        int samples = 0;
+        int samples = 4;
         cfg.getInt(secName, SAMPLES, samples);
         fd_list.append(QPair<QString, QVariant>(SAMPLES, samples));
 
@@ -536,28 +1461,181 @@ void MainWindow::loadGraphicsSettings(QString file_name)
         cfg.getInt(secName, DEPTH_FORMAT, depthFormat);
         fd_list.append(QPair<QString, QVariant>(DEPTH_FORMAT, depthFormat));
 
-        bool shadow = false;
+        bool shadow = true;
         cfg.getBool(secName, SHADOW, shadow);
         fd_list.append(QPair<QString, QVariant>(SHADOW, shadow));
 
-        int shadows_preset = 0;
+        int shadows_preset = 1;
         cfg.getInt(secName, SHADOWS_PRESET, shadows_preset);
         fd_list.append(QPair<QString, QVariant>(SHADOWS_PRESET, shadows_preset));
 
-        double shadow_dist = 0;
+        double shadow_dist = 300;
         cfg.getDouble(secName, SHADOW_DISTANCE, shadow_dist);
         fd_list.append(QPair<QString, QVariant>(SHADOW_DISTANCE, qRound(shadow_dist)));
 
-        int shadows_cascade = 0;
+        int shadows_cascade = 3;
         cfg.getInt(secName, SHADOW_CASCADE, shadows_cascade);
         fd_list.append(QPair<QString, QVariant>(SHADOW_CASCADE, shadows_cascade));
 
-        int shadows_resolution = 0;
+        int shadows_resolution = 2048;
         cfg.getInt(secName, SHADOW_RESOLUTION, shadows_resolution);
         fd_list.append(QPair<QString, QVariant>(SHADOW_RESOLUTION, shadows_resolution));
 
-        updateGraphSettings(fd_list, settings_ui);
+        // По умолчанию false: при старте открывается только 3D-окно кабины.
+        // Прочитанное с диска значение запоминаем в переменной класса, чтобы
+        // переключение вкладок и запуск рейса не теряли выбор пользователя.
+        bool start_with_route_map = false;
+        cfg.getBool(secName, START_WITH_ROUTE_MAP, start_with_route_map);
+        start_route_map_enabled = start_with_route_map;
+        fd_list.append(QPair<QString, QVariant>(START_WITH_ROUTE_MAP, start_with_route_map));
     }
+
+    // При загрузке виджеты не должны запускать сохранение и перезаписывать
+    // XML значениями, которые ещё не прошли проверку.
+    graphicsSettingsLoading = true;
+    normalizeGraphicsSettings();
+    updateGraphSettings(fd_list, settings_ui);
+    graphicsSettingsLoading = false;
+    settings_ui->pbGraphApply->setEnabled(false);
+
+    // Если у конфигурации нет ключей аппаратного ID видеокарты, сохранение
+    // произойдёт после обнаружения реальных Vulkan-адаптеров в setSettingsGPU().
+    if (gpus_info.empty() || (findSetting(PHYSICAL_DEVICE_VENDOR_ID, fd_list).second.toInt() != 0 &&
+                              findSetting(PHYSICAL_DEVICE_DEVICE_ID, fd_list).second.toInt() != 0))
+    {
+        saveGraphSettings(fd_list);
+    }
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+void MainWindow::normalizeGraphicsSettings()
+{
+    if (settingsWindow == nullptr)
+    {
+        return;
+    }
+    Ui::SettingsWidgets *settings_ui = settingsWindow->getUi();
+
+    const QRect screen_rect = (QGuiApplication::primaryScreen() != nullptr)
+        ? QGuiApplication::primaryScreen()->geometry()
+        : QRect(0, 0, 1920, 1080);
+    const int default_width = qBound(640, screen_rect.width(), 10000);
+    const int default_height = qBound(480, screen_rect.height(), 10000);
+
+    auto ensure = [this](const QString &key, const QVariant &value) {
+        int idx = -1;
+        findSetting(key, fd_list, idx);
+        if (idx >= 0)
+            fd_list[idx] = QPair<QString, QVariant>(key, value);
+        else
+            fd_list.append(QPair<QString, QVariant>(key, value));
+    };
+    auto value = [this](const QString &key) {
+        return findSetting(key, fd_list).second;
+    };
+
+    int width = value(WIDTH).toInt();
+    int height = value(HEIGHT).toInt();
+    if (width < 640 || width > 10000)
+        width = default_width;
+    if (height < 480 || height > 10000)
+        height = default_height;
+    ensure(WIDTH, width);
+    ensure(HEIGHT, height);
+
+    ensure(WIN_DECOR, value(WIN_DECOR).isValid() ? (value(WIN_DECOR).toInt() != 0 ? 1 : 0) : 1);
+    ensure(FULLSCREEN, value(FULLSCREEN).isValid() ? (value(FULLSCREEN).toInt() != 0 ? 1 : 0) : 0);
+    ensure(SCREEN_NUM, qBound(0, value(SCREEN_NUM).toInt(), 8));
+    ensure(START_WITH_ROUTE_MAP, value(START_WITH_ROUTE_MAP).toBool());
+    ensure(DOUBLE_BUFF, value(DOUBLE_BUFF).isValid() ? (value(DOUBLE_BUFF).toInt() != 0 ? 1 : 0) : 1);
+
+    int max_fps = value(MAX_FPS).toInt();
+    if (max_fps < 15 || max_fps > 1000)
+        max_fps = 60;
+    ensure(MAX_FPS, max_fps);
+    // Галочка «Ограничить частоту кадров» должна быть включена по умолчанию;
+    // VSync при этом не мешает ограничению FPS.
+    if (!value(VSYNC).isValid())
+        ensure(VSYNC, 0);
+    else
+        ensure(VSYNC, value(VSYNC).toInt() != 0 ? 1 : 0);
+
+    int view_distance = qRound(value(VIEW_DIST).toDouble());
+    if (view_distance < 100 || view_distance > 20000)
+        view_distance = 2000;
+    ensure(VIEW_DIST, view_distance);
+
+    double fov = value(FOV_Y).toDouble();
+    if (fov <= 1.0 || fov >= 180.0)
+        fov = 55.0;
+    ensure(FOV_Y, fov);
+    double z_near = value(ZNEAR).toDouble();
+    if (z_near <= 0.0)
+        z_near = 0.1;
+    ensure(ZNEAR, z_near);
+    double z_far = value(ZFAR).toDouble();
+    if (z_far <= 0.0)
+        z_far = 5000.0;
+    ensure(ZFAR, z_far);
+
+    int samples = value(SAMPLES).toInt();
+    if (samples <= 0 || (samples & (samples - 1)) != 0)
+        samples = 4;
+    int msaa_level = qBound(0, qRound(std::log2(samples)), 4);
+    samples = 1 << msaa_level;
+    ensure(SAMPLES, samples);
+    settings_ui->hsMSAA->setRange(0, 4);
+    settings_ui->hsMSAA->setValue(msaa_level);
+
+    const bool has_shadow_key = value(SHADOW).isValid();
+    ensure(SHADOW, has_shadow_key ? value(SHADOW).toBool() : true);
+
+    int preset = value(SHADOWS_PRESET).toInt();
+    if (preset < 0 || preset >= static_cast<int>(shadowsPresets.size()))
+        preset = 1;
+    ensure(SHADOWS_PRESET, preset);
+
+    int shadow_resolution = value(SHADOW_RESOLUTION).toInt();
+    if (shadow_resolution != 1024 && shadow_resolution != 2048 && shadow_resolution != 4096)
+        shadow_resolution = 2048;
+    ensure(SHADOW_RESOLUTION, shadow_resolution);
+
+    int cascades = value(SHADOW_CASCADE).toInt();
+    if (cascades < 1 || cascades > 4)
+        cascades = 3;
+    ensure(SHADOW_CASCADE, cascades);
+
+    int shadow_distance = qRound(value(SHADOW_DISTANCE).toDouble());
+    if (shadow_distance < 30 || shadow_distance > 500)
+        shadow_distance = 300;
+    ensure(SHADOW_DISTANCE, shadow_distance);
+
+    current_gpu_idx = qBound(0, current_gpu_idx, qMax(0, static_cast<int>(gpus_info.size()) - 1));
+    ensure(PHYSICAL_DEVICE, current_gpu_idx);
+    if (!gpus_info.empty())
+    {
+        const auto &gpu = gpus_info[current_gpu_idx];
+        ensure(PHYSICAL_DEVICE_VENDOR_ID, static_cast<uint32_t>(gpu.vendorID));
+        ensure(PHYSICAL_DEVICE_DEVICE_ID, static_cast<uint32_t>(gpu.deviceID));
+    }
+    start_route_map_enabled = value(START_WITH_ROUTE_MAP).toBool();
+}
+
+//------------------------------------------------------------------------------
+// Сохранить текущие значения виджетов вкладки «Настройки» в settings.xml.
+// Во время загрузки виджетов запись подавлена, чтобы не затереть файл.
+//------------------------------------------------------------------------------
+void MainWindow::saveGraphicsSettingsFromUi()
+{
+    if (graphicsSettingsLoading || settingsWindow == nullptr)
+        return;
+
+    Ui::SettingsWidgets *settings_ui = settingsWindow->getUi();
+    applyGraphSettings(fd_list, settings_ui);
+    saveGraphSettings(fd_list);
+    settings_ui->pbGraphApply->setEnabled(false);
 }
 
 //------------------------------------------------------------------------------
@@ -579,6 +1657,26 @@ void MainWindow::ulockShadowsSettings(Ui::SettingsWidgets *settings_ui, bool loc
 //------------------------------------------------------------------------------
 void MainWindow::updateGraphSettings(FieldsDataList &fd_list, Ui::SettingsWidgets *settings_ui)
 {
+    const bool previous_loading = graphicsSettingsLoading;
+    graphicsSettingsLoading = true;
+    QSignalBlocker blockApply(settings_ui->pbGraphApply);
+    QSignalBlocker blockWidth(settings_ui->sbWindowWidth);
+    QSignalBlocker blockHeight(settings_ui->sbWindowHeight);
+    QSignalBlocker blockFullscreen(settings_ui->cbFullScreenMode);
+    QSignalBlocker blockDecor(settings_ui->cbWindowDecoration);
+    QSignalBlocker blockMap(settings_ui->cbStartRouteMap);
+    QSignalBlocker blockLimit(settings_ui->cbLimitFPS);
+    QSignalBlocker blockFps(settings_ui->sbMaxFPS);
+    QSignalBlocker blockDisplay(settings_ui->sbDisplayNumber);
+    QSignalBlocker blockView(settings_ui->sbViewDistance);
+    QSignalBlocker blockMsaa(settings_ui->hsMSAA);
+    QSignalBlocker blockShadow(settings_ui->cbShowShadows);
+    QSignalBlocker blockQuality(settings_ui->cbSwadowsQuality);
+    QSignalBlocker blockCascade(settings_ui->hsShadowsCascades);
+    QSignalBlocker blockDistance(settings_ui->hsShadowsDistance);
+    QSignalBlocker blockMapRes(settings_ui->cbShadowsMap);
+    QSignalBlocker blockGpu(settings_ui->cbListGPU);
+
     settings_ui->sbWindowWidth->setValue(findSetting(WIDTH, fd_list).second.toInt());
     settings_ui->sbWindowHeight->setValue(findSetting(HEIGHT, fd_list).second.toInt());
 
@@ -589,6 +1687,22 @@ void MainWindow::updateGraphSettings(FieldsDataList &fd_list, Ui::SettingsWidget
     findSetting(WIN_DECOR, fd_list).second == 1 ?
         settings_ui->cbWindowDecoration->setCheckState(Qt::CheckState::Checked) :
         settings_ui->cbWindowDecoration->setCheckState(Qt::CheckState::Unchecked);
+
+    // Ключ может отсутствовать в fd_list (например, loadGraphicsSettings()
+    // не смог прочитать файл). В этом случае findSetting() возвращает
+    // невалидный QVariant, а его toBool() == false - галочка сбрасывалась
+    // при каждом возврате на вкладку. Берём сохранённое состояние класса.
+    {
+        int start_map_idx = -1;
+        QPair<QString, QVariant> start_map =
+            findSetting(START_WITH_ROUTE_MAP, fd_list, start_map_idx);
+        const bool start_map_on = (start_map_idx >= 0)
+            ? start_map.second.toBool()
+            : start_route_map_enabled;
+
+        settings_ui->cbStartRouteMap->setCheckState(
+            start_map_on ? Qt::CheckState::Checked : Qt::CheckState::Unchecked);
+    }
 
     findSetting(VSYNC, fd_list).second == 1 ?
         settings_ui->cbLimitFPS->setCheckState(Qt::CheckState::Unchecked) :
@@ -643,9 +1757,10 @@ void MainWindow::updateGraphSettings(FieldsDataList &fd_list, Ui::SettingsWidget
     settings_ui->lShadowsCascades->setText(QString("%1").arg(settings_ui->hsShadowsCascades->value()));
 
     settings_ui->hsShadowsDistance->setValue(findSetting(SHADOW_DISTANCE, fd_list).second.toInt());
-    settings_ui->lShadowsDistance->setText(QString("%2").arg(settings_ui->hsShadowsDistance->value()));
+    settings_ui->lShadowsDistance->setText(QString("%1").arg(settings_ui->hsShadowsDistance->value()));
 
     settings_ui->pbGraphApply->setEnabled(false);
+    graphicsSettingsLoading = previous_loading;
 }
 
 //------------------------------------------------------------------------------
@@ -708,6 +1823,26 @@ void MainWindow::applyGraphSettings(FieldsDataList &fd_list,
         fd_list[idx] = QPair<QString, QVariant>(WIN_DECOR, 0);
     }
 
+    {
+        // findSetting() не находит отсутствующий ключ и оставляет idx
+        // прежним — запись в fd_list[idx] ушла бы не туда или за границу.
+        bool start_with_route_map = settings_ui->cbStartRouteMap->checkState() == Qt::CheckState::Checked;
+        // Запоминаем в переменной класса: сюда же смотрит запуск рейса и
+        // повторное открытие вкладки «Настройки» (см. isStartRouteMapEnabled).
+        start_route_map_enabled = start_with_route_map;
+        int start_map_idx = -1;
+        findSetting(START_WITH_ROUTE_MAP, fd_list, start_map_idx);
+
+        if (start_map_idx >= 0)
+        {
+            fd_list[start_map_idx] = QPair<QString, QVariant>(START_WITH_ROUTE_MAP, start_with_route_map);
+        }
+        else
+        {
+            fd_list.append(QPair<QString, QVariant>(START_WITH_ROUTE_MAP, start_with_route_map));
+        }
+    }
+
     findSetting(SCREEN_NUM, fd_list, idx);
     fd_list[idx] = QPair<QString, QVariant>(SCREEN_NUM, settings_ui->sbDisplayNumber->value());
 
@@ -739,9 +1874,20 @@ void MainWindow::applyGraphSettings(FieldsDataList &fd_list,
 //------------------------------------------------------------------------------
 void MainWindow::saveGraphSettings(FieldsDataList &fd_list)
 {
+    // CfgEditor::editFile() умеет только менять значения уже существующих узлов
+    // и не создаёт новые. Поэтому «Открывать диспетчерскую карту» записываем
+    // отдельно: пишем настройку в файл до editFile, чтобы узел уже был.
+    {
+        CfgEditor start_map_editor;
+        FieldsDataList start_map_fields;
+        start_map_fields.append(QPair<QString, QString>(START_WITH_ROUTE_MAP,
+                                                        findSetting(START_WITH_ROUTE_MAP, fd_list).second.toBool() ? "1" : "0"));
+        start_map_editor.editFile(graphics_settings_path, "Viewer", start_map_fields);
+    }
+
     CfgEditor editor;
 
-    editor.editFile(settings_path, "Viewer", fd_list);
+    editor.editFile(graphics_settings_path, "Viewer", fd_list);
 }
 
 //------------------------------------------------------------------------------
@@ -749,10 +1895,14 @@ void MainWindow::saveGraphSettings(FieldsDataList &fd_list)
 //------------------------------------------------------------------------------
 void MainWindow::showSettingsTab()
 {
-    // при каждом показе вкладки перечитываем настройки с диска
-    loadGraphicsSettings("settings");
-
     Ui::SettingsWidgets *settings_ui = settingsWindow->getUi();
+
+    // список видеокарт может быть ещё не заполнен (проверка Vulkan
+    // не выполнялась) — тогда заполняем его здесь
+    if (!gpus_info.empty())
+    {
+        setSettingsGPU(gpus_info);
+    }
 
     // Поле «Качество теней» не должно оставаться пустым: если индекс
     // невалиден или пуст — ставим «Среднее». То же для карты теней.
@@ -768,15 +1918,7 @@ void MainWindow::showSettingsTab()
             settings_ui->cbShadowsMap->count() > 1 ? 1 : 0);
     }
 
-
     settings_ui->pbGraphApply->setEnabled(false);
-
-    // список видеокарт может быть ещё не заполнен (проверка Vulkan
-    // не выполнялась) — тогда заполняем его здесь
-    if (settingsWindow != nullptr && !gpus_info.empty())
-    {
-        setSettingsGPU(gpus_info);
-    }
 }
 
 //------------------------------------------------------------------------------
@@ -857,6 +1999,17 @@ void MainWindow::resizeEvent(QResizeEvent *event)
 {
     QMainWindow::resizeEvent(event);
     updateTrainPhoto();
+
+    // Нижняя панель «Одиночной игры»: карточка и кнопки выравниваются по
+    // фактическим координатам верхних колонок после новой раскладки
+    alignActionRowToColumns();
+
+    // Размер правой колонки изменился: баннер сайта перерисовывается
+    // по новому размеру с сохранением пропорций
+    if (ui != nullptr && ui->pbProfileSiteBanner != nullptr)
+    {
+        ui->pbProfileSiteBanner->update();
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -866,6 +2019,9 @@ void MainWindow::showEvent(QShowEvent *event)
 {
     QMainWindow::showEvent(event);
     updateTrainPhoto();
+
+    // Верхние колонки уже разложены: нижняя панель встаёт по их координатам
+    alignActionRowToColumns();
 }
 
 //------------------------------------------------------------------------------
@@ -882,6 +2038,13 @@ void MainWindow::init()
     loadRoutesList(fs.getRouteRootDir());
     loadTrainsList(fs.getTrainsDir());
     loadServersList(fs.getConfigDir());    
+
+    // Единственный маршрут выбирается сразу: при старте лаунчера
+    // подгружаются доступные для него поезда и сценарии
+    if (ui->lwRoutes->count() > 0)
+    {
+        ui->lwRoutes->setCurrentRow(0);
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -897,6 +2060,13 @@ void MainWindow::loadRoutesList(const std::string &routesDir)
         route_info_t route_info;
         route_info.route_dir_full_path = route_dirs.next();
         route_info.route_dir_name = route_dirs.fileName();
+
+        // В список попадает только маршрут «Центральная детская железная
+        // дорога» (папка volgodonskaya-salsk): остальные каталоги не читаются
+        if (route_info.route_dir_name != kOnlyRouteDirName)
+        {
+            continue;
+        }
 
         CfgReader cfg;
 
@@ -937,6 +2107,13 @@ void MainWindow::loadTrainsList(const std::string &trainsDir)
 
         train_info.train_config_path = fileInfo.baseName();
 
+        // В список попадает только ТУ10М-001 (tu10-test.xml): остальные
+        // конфиги поездов не читаются
+        if (train_info.train_config_path != kOnlyTrainConfigName)
+        {
+            continue;
+        }
+
         CfgReader cfg;
 
         if (cfg.load(fullPath))
@@ -957,8 +2134,9 @@ void MainWindow::loadTrainsList(const std::string &trainsDir)
 //------------------------------------------------------------------------------
 void MainWindow::loadServersList(const std::string &cfgDir)
 {
+    // Список сохранённых серверов читается для справки: на вкладке
+    // «Сетевая игра» его виджета больше нет
     saved_servers.clear();
-    ui->cbSavedServers->clear();
 
     saved_servers_path = QString(cfgDir.c_str()) + QDir::separator() + QString(SAVED_SERVERS_FILE.c_str());
     CfgReader cfg;
@@ -991,13 +2169,6 @@ void MainWindow::loadServersList(const std::string &cfgDir)
         server_info_t local_server = server_info_t();
         saved_servers.insert(local_server.server_name, local_server);
     }
-
-    for (auto& ss : saved_servers)
-    {
-        ui->cbSavedServers->addItem(ss.server_name + " (" + ss.getHostAddressAndPort() + ")");
-    }
-
-    slotSelectSavedServer(0);
 }
 
 //------------------------------------------------------------------------------
@@ -1086,12 +2257,12 @@ void MainWindow::loadScenarios(route_info_t &route_info)
         return;
     }
 
-    // РџРµСЂРµР±РёСЂР°РµРј РІСЃРµ РїРѕРґРєР°С‚Р°Р»РѕРіРё РІ РїР°РїРєРµ scenarios РґР°РЅРЅРѕРіРѕ РјР°СЂС€СЂСѓС‚Р°
+    // Перебираем все подкаталоги в папке scenarios данного маршрута
     QDirIterator it(scenarios_path, QDir::Dirs | QDir::NoDotAndDotDot);
 
     while (it.hasNext())
     {
-        // РџСЂРѕРІРµСЂСЏРµРј РЅР°Р»РёС‡РёРµ РІ РЅР°Р№РґРµРЅРЅРѕРј РїРѕРґРєР°С‚Р°Р»РѕРіРµ С„Р°Р№Р»Р° main.lua
+        // Проверяем наличие в найденном подкаталоге файла main.lua
         QString abs_path = it.next();
         QString main_path = QDir::toNativeSeparators(abs_path + QDir::separator() + "main.lua");
         QFile main_file(main_path);
@@ -1100,17 +2271,24 @@ void MainWindow::loadScenarios(route_info_t &route_info)
         {
             scenario_t scn;
 
-            // Р С‚РѕР»СЊРєРѕ РІ СЃР»СѓС‡Р°Рµ РЅР°Р»РёС‡РёСЏ С‚Р°РєРѕРІРѕРіРѕ - РґРѕР±Р°РІР»СЏРµРј РєР°С‚Р°Р»РѕРі РІ СЃРїРёСЃРѕРє
-            // РґРѕСЃС‚СѓРїРЅС‹С… СЃС†РµРЅР°СЂРёРµРІ
+            // И только в случае наличия такового - добавляем каталог в список
+            // доступных сценариев
             scn.scenario_name = scenarios_dir.relativeFilePath(abs_path);
 
-            // РџСЂРѕРїСѓСЃРєР°РµРј startup-СЃС†РµРЅР°СЂРёР№, С‡С‚РѕР±С‹ СЋР·РµСЂСѓ РіР»Р°Р·Р° РЅРµ РјРѕР·РѕР»РёР»
+            // В список попадает только сценарий magistral-tu10: остальные
+            // (Train_6813, Train_6814) не добавляются
+            if (scn.scenario_name.compare(kOnlyScenarioName, Qt::CaseInsensitive) != 0)
+            {
+                continue;
+            }
+
+            // Пропускаем startup-сценарий, чтобы юзеру глаза не мозолил
             if (scn.scenario_name == STARTUP_SCN_SUBDIR)
             {
                 continue;
             }
 
-            // Р§РёС‚Р°РµРј РѕРїРёСЃР°РЅРёРµ СЃС†РµРЅР°СЂРёСЏ РёР· README.md
+            // Читаем описание сценария из README.md
             QString desc_path = QDir::toNativeSeparators(abs_path + QDir::separator() + "README.md");
             scn.scenario_description = loadScenarioDescription(desc_path);
 
@@ -1166,11 +2344,23 @@ void MainWindow::clearActiveTrainsList()
 void MainWindow::reloadScenariosList()
 {
     ui->cbScenario->clear();
-    ui->cbScenario->addItem(tr("<Not_selected>"));
 
+    // Пункт «Не выбран» больше не добавляется: в списке только сценарий
+    // magistral-tu10 (фильтр в loadScenarios)
+    // Отображаемый текст отличается от технического имени: техническое имя
+    // (magistral-tu10) хранится в itemData и уходит в аргумент --scenario=
+    const QString display_name = tr("Демонстрационный");
     for (auto& sc : routes_info[selected_route_idx].scenarios)
     {
-        ui->cbScenario->addItem(sc.scenario_name);
+        ui->cbScenario->addItem(display_name, sc.scenario_name);
+    }
+
+    // Единственный сценарий выбирается по умолчанию: сразу подгружается его
+    // описание в поле «Описание сценария»
+    if (ui->cbScenario->count() > 0)
+    {
+        ui->cbScenario->setCurrentIndex(0);
+        slotOnScenarioSelection(ui->cbScenario->currentIndex());
     }
 }
 
@@ -1238,11 +2428,71 @@ QString getCenteredHtml(QString msg, QString color = "#ff6b6b")
 }
 
 //------------------------------------------------------------------------------
+// Контекст сессии для протокола ИИ-инструктора: deploy\ai\trip_session.json.
+// Лаунчер пишет его перед запуском симулятора («Демонстрационный рейс» -
+// стартовый сценарий, иначе - название выбранного сценария). Модуль при
+// выгрузке дописывает сценарий и локомотив в last_trip.json.
+//------------------------------------------------------------------------------
+void MainWindow::writeTripSessionStart(const QString &scenario)
+{
+    // Человеческий заголовок сценария: у стартового - «Демонстрационный рейс»
+    QString scenario_title = scenario;
+    if (scenario.compare(STARTUP_SCN_SUBDIR, Qt::CaseInsensitive) == 0)
+    {
+        scenario_title = tr("Демонстрационный рейс");
+    }
+
+    QJsonObject root;
+    root["type"]       = QStringLiteral("magistral-trip-session");
+    root["version"]    = 1;
+    root["started_at"] = QDateTime::currentDateTime().toString(Qt::ISODate);
+    root["scenario"]   = scenario;
+    root["scenario_title"] = scenario_title;
+    root["locomotive"] = QStringLiteral("ТУ10");
+    root["loco_id"]    = "ТУ10-001";
+
+    // Параметры конкретного учебного рейса. Для magistral-tu10 целевая точка —
+    // путь 1 станции Саловский (track_sal_p1, координата 967): длина по
+    // топологии от старта на peregon1_103km-vol_6-n (coord 1150) до неё
+    // составляет 16 118,5 м. За 800 м до цели действует ограничение 20 км/ч.
+    if (scenario.compare(QStringLiteral("magistral-tu10"), Qt::CaseInsensitive) == 0)
+    {
+        root["train_number"]         = QStringLiteral("6402");
+        root["departure_station"]    = QStringLiteral("Волгодонская");
+        root["arrival_station"]      = QStringLiteral("Саловский");
+        root["target_distance_m"]    = 16118.5;
+        root["approach_distance_m"]  = 800.0;
+        root["approach_speed_kmh"]   = 20.0;
+        root["route"]                = QStringLiteral("Волгодонская — Саловский (путь 1)");
+    }
+
+    const QDir ai(instructorAIDir());
+    QDir().mkpath(ai.absolutePath());
+
+    // Атомарно: модуль tu10-head может читать файл уже через секунду
+    QFile f(ai.absoluteFilePath(QStringLiteral("trip_session.json.tmp")));
+    if (f.open(QIODevice::WriteOnly | QIODevice::Truncate))
+    {
+        f.write(QJsonDocument(root).toJson(QJsonDocument::Indented));
+        f.flush();
+        f.close();
+        QFile::remove(ai.absoluteFilePath(QStringLiteral("trip_session.json")));
+        if (!QFile::rename(ai.absoluteFilePath(QStringLiteral("trip_session.json.tmp")),
+                           ai.absoluteFilePath(QStringLiteral("trip_session.json"))))
+        {
+            QFile::copy(ai.absoluteFilePath(QStringLiteral("trip_session.json.tmp")),
+                        ai.absoluteFilePath(QStringLiteral("trip_session.json")));
+            QFile::remove(ai.absoluteFilePath(QStringLiteral("trip_session.json.tmp")));
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
 void MainWindow::gpuDiagnostics()
 {
-    // РџРѕР»СѓС‡Р°РµРј СЃРїРёСЃРѕРє GPU
+    // Получаем список GPU
     auto status = getInfoGPUs(gpus_info);
 
     start_viewer_allowed = false;
@@ -1286,11 +2536,11 @@ void MainWindow::gpuDiagnostics()
                 break;
             }
 
-            // РїРѕСЃР»РµРґРЅРёР№ СЂСѓР±РµР¶ - РїСЂРѕРІРµСЂРєР° РІРµСЂСЃРёРё РћРЎ. РќР° С‚РѕС‚ СЃР»СѓС‡Р°Р№, РєРѕРіРґР° СѓСЃС‚СЂРѕР№СЃС‚РІРѕ
-            // РЅР°РґРµР¶РЅРѕ РґРµС‚РµРєС‚РёСЂСѓРµС‚СЃСЏ РєР°Рє Vulkan-СЃРѕРІРјРµСЃС‚РёРјРѕРµ, РЅРѕ РЅР° Р·Р°РІРµРґРѕРјРѕ СЃРѕРІРјРµСЃС‚РёРјРѕРј РѕР±СЂСѓРґРѕРІР°РЅРёРё
-            // РЅРµ Р·Р°РїСѓСЃРєР°РµС‚ Рё РїР°РґР°РµС‚ РІСЊСЋРІРµСЂ, Р° РґСЂР°Р№РІРµСЂС‹ РЅРµ С…РѕС‚СЏС‚ СѓСЃС‚Р°РЅР°РІР»РёРІР°С‚СЊСЃСЏ
-            // Р¶Р°Р»СѓСЏСЃСЊ РЅР° РІРµСЂСЃРёСЋ РћРЎ.
-            // TODO: РїСЂРѕС‚РµСЃС‚РёСЂРѕРІР°С‚СЊ СЌС‚Рѕ!!! РёРЅР°С‡Рµ РѕРіСЂРµР±РµРј РѕС‚ СЋР·РµСЂРѕРІ РїРѕ РїРѕР»РЅРѕР№!
+            // последний рубеж - проверка версии ОС. На тот случай, когда устройство
+            // надежно детектируется как Vulkan-совместимое, но на заведомо совместимом обрудовании
+            // не запускает и падает вьювер, а драйверы не хотят устанавливаться
+            // жалуясь на версию ОС.
+            // TODO: протестировать это!!! иначе огребем от юзеров по полной!
             size_t valid_gpus_count = 0;            
             std::vector<size_t> devices_with_problems;
 
@@ -1376,6 +2626,7 @@ void MainWindow::createToolsMenu()
         }
 
         QProcess *proc = new QProcess(this);
+        configureQuietProcess(*proc);
         proc->setWorkingDirectory(binPath);
         proc->setProgram(toolPath);
 
@@ -1466,7 +2717,7 @@ void MainWindow::applyOptions(FieldsDataList &fd_options, Ui::MainWindow *ui)
 //------------------------------------------------------------------------------
 void MainWindow::loadActiveTrainsList()
 {
-    // TODO: Р Р°Р·РЅС‹Рµ С‚РёРїС‹ СЃ size_t
+    // TODO: Разные типы с size_t
     if ((selected_route_idx < 0) || (selected_route_idx >= routes_info.size()))
     {
         return;
@@ -1511,39 +2762,279 @@ void MainWindow::startSimulator()
 
     args << "--route=" + selectedRouteDirName;
 
-    // Текущий момент: если выбран сценарий, время и погода задаются им
-    QDateTime start_datetime_now = QDateTime::currentDateTime(QTimeZone::systemTimeZone());
-    QDate start_date_now = start_datetime_now.date();
-    QTime start_time_now = start_datetime_now.time();
+    // Время старта фиксировано на 14:00 — учебный рейс всегда начинается
+    // при ясном дневном освещении. Дата остаётся текущей, но без часов,
+    // минут, секунд и миллисекунд.
+    QDate start_date_now = QDate::currentDate();
     server_date_t start_date = server_date_t(
         static_cast<int16_t>(start_date_now.year()),
         static_cast<uint8_t>(start_date_now.month()),
         static_cast<uint8_t>(start_date_now.day()));
     server_time_t start_time = server_time_t(
-        static_cast<uint8_t>(start_time_now.hour()),
-        static_cast<uint8_t>(start_time_now.minute()),
-        static_cast<uint8_t>(start_time_now.second()),
-        static_cast<uint16_t>(start_time_now.msec()));
+        MAGISTRAL_START_HOUR,
+        0, 0, 0);
     std::int64_t start_datetime = simulator_time_t(start_date, start_time).data();
 
     args << "--start=" + QString::number(start_datetime);
 
     if (selected_scenario_idx >= 0)
     {
-        args << "--scenario=" + routes_info[selected_route_idx].scenarios[selected_scenario_idx].scenario_name;
+        // Техническое имя сценария берётся из itemData (в списке показывается
+        // «Демонстрационный»); запасной путь — имя из routes_info
+        QString scenario_name = ui->cbScenario->itemData(ui->cbScenario->currentIndex()).toString();
+        if (scenario_name.isEmpty())
+        {
+            scenario_name =
+                routes_info[selected_route_idx].scenarios[selected_scenario_idx].scenario_name;
+        }
+        args << "--scenario=" + scenario_name;
+        // Контекст рейса для протокола инструктора пишем при любом запуске,
+        // в том числе с выбранным сценарием (иначе trip_session.json не
+        // создавался вовсе).
+        writeTripSessionStart(scenario_name);
     }
     else
     {
         auto scnCode = createTmpScenarioCode(active_trains);
         createScenario(selectedRouteDirName, scnCode);
         args << "--scenario=" + STARTUP_SCN_SUBDIR;
+        writeTripSessionStart(tr("Учебный старт"));
     }
 
     const FileSystem &fs = FileSystem::getInstance();
     QString simPath = SIMULATOR_NAME + EXE_EXP;
 
+    // Гарантированно завершаем прежнюю сессию: старое окно viewer/симулятора
+    // не должно висеть рядом с новым (локальный режим).
+    if (simulatorProc.state() != QProcess::NotRunning)
+    {
+        terminateProcess(&simulatorProc);
+    }
+
+    if (viewerProc.state() != QProcess::NotRunning)
+    {
+        terminateProcess(&viewerProc);
+    }
+
+#ifdef Q_OS_WIN
+    // Прежняя диспетчерская карта не должна оставаться висеть. viewer.exe и
+    // simulator.exe по имени не убиваем: чужие экземпляры (другая копия
+    // игры/сессия) не должны завершаться этим лаунчером.
+    terminateProcessesByName(ROUTE_MAP_NAME + EXE_EXP);
+
+    // Прежний сервис ДСП: завершаем kill-файлом именно в deploy\ai (рядом с
+    // radio_dsp.py) и ждём выхода старого процесса, чтобы новый не делил с
+    // ним микрофон и выход TTS. Файл в routes\ai сервис не видит.
+    {
+        const QString ai_dir = radioAIDir();
+        const QString kill_path = ai_dir + QStringLiteral("/radio_service_kill");
+        const QString pid_path = ai_dir + QStringLiteral("/radio_dsp.pid");
+
+        if (radioPidAlive(pid_path))
+        {
+            QFile kill(kill_path);
+            if (kill.open(QIODevice::WriteOnly | QIODevice::Truncate))
+            {
+                kill.write(QDateTime::currentDateTime().toString(Qt::ISODate).toUtf8());
+                kill.close();
+            }
+            // Сервис сам удаляет pid-файл и kill-файл при выходе.
+            for (int i = 0; i < 40 && radioPidAlive(pid_path); ++i)
+            {
+                QThread::msleep(100);
+            }
+        }
+        // Остатки kill-файла не должны завершить новый сервис.
+        QFile::remove(kill_path);
+    }
+
+    // Пока окно VSG ещё не создано, панель задач показывает иконку из
+    // notification-области процесса viewer (см. viewer/src/main.cpp)
+#endif
+
+    // --- Рация ДСП: тихий запуск локального голосового сервиса ----------
+    // Python-скрипт deploy\ai\radio_dsp.py стартует сразу при нажатии
+    // «Запуск» (CREATE_NO_WINDOW, рабочий каталог deploy\ai). Каждая попытка
+    // пишется в deploy\ai\radio_ctl.log.
+    {
+        const QString radio_dir = radioAIDir();
+
+        // kill-файл от прошлой сессии не должен завершить новый сервис.
+        // Старый сервис уже остановлен выше (kill-файл + ожидание pid).
+        QFile::remove(radio_dir + QStringLiteral("/radio_service_kill"));
+
+        if (radioProc.state() != QProcess::NotRunning)
+        {
+            terminateProcess(&radioProc);
+        }
+
+        startRadioService();
+    }
+
     simulatorProc.setWorkingDirectory(QString(fs.getBinaryDir().c_str()));
     simulatorProc.start(QString::fromStdString(fs.getBinaryDir()) + '/' + simPath, args);
+}
+
+//------------------------------------------------------------------------------
+// Параметры скрытого Python-сервиса ДСП: без окна консоли, свой каталог
+// обмена (deploy\ai), журнал сервиса рядом в deploy\ai\radio.log.
+//------------------------------------------------------------------------------
+void MainWindow::setupRadioProcess()
+{
+#ifdef Q_OS_WIN
+    radioProc.setCreateProcessArgumentsModifier(
+        [](QProcess::CreateProcessArguments *args)
+        {
+            args->flags &= ~CREATE_NEW_CONSOLE;
+            args->flags |= CREATE_NO_WINDOW;
+            args->startupInfo->dwFlags |= STARTF_USESHOWWINDOW;
+            args->startupInfo->wShowWindow = SW_HIDE;
+        });
+#endif
+}
+
+//------------------------------------------------------------------------------
+// Каталог обмена рации: <deploy>\ai рядом с radio_dsp.py. Ищем вверх от
+// каталога exe лаунчера (deploy\bin) и от рабочего каталога, чтобы путь не
+// зависел от того, откуда запущен launcher.exe.
+//------------------------------------------------------------------------------
+QString MainWindow::radioAIDir() const
+{
+    const QStringList starts = { QDir(QString::fromStdString(
+                                           FileSystem::getInstance().getRouteRootDir())).absolutePath(),
+                                 QCoreApplication::applicationDirPath(),
+                                 QDir::currentPath() };
+
+    for (const QString &start : starts)
+    {
+        QDir dir(start);
+        for (int level = 0; level < 6; ++level)
+        {
+            if (QFileInfo::exists(dir.absoluteFilePath(QStringLiteral("ai/radio_dsp.py"))))
+            {
+                return QDir::cleanPath(dir.absoluteFilePath(QStringLiteral("ai")));
+            }
+            if (!dir.cdUp())
+            {
+                break;
+            }
+        }
+    }
+
+    // Каталог ещё не создан: стандартная раскладка deploy\bin -> deploy\ai
+    const QString fallback = QDir(QCoreApplication::applicationDirPath())
+            .absoluteFilePath(QStringLiteral("../ai"));
+    return QDir::cleanPath(fallback);
+}
+
+//------------------------------------------------------------------------------
+// Сервис ДСП уже работает? Проверяем radio_dsp.pid и живость процесса.
+//------------------------------------------------------------------------------
+bool MainWindow::isRadioServiceRunning() const
+{
+    return radioPidAlive(radioAIDir() + QStringLiteral("/radio_dsp.pid"));
+}
+
+//------------------------------------------------------------------------------
+// Запуск сервиса дежурного: python -u <deploy>\ai\radio_dsp.py напрямую,
+// в тихом фоновом режиме (CREATE_NO_WINDOW), рабочий каталог deploy\ai.
+// Статус запуска пишется в deploy\ai\radio_ctl.log.
+//------------------------------------------------------------------------------
+qint64 MainWindow::startRadioService()
+{
+    const QString radio_dir = radioAIDir();
+    QDir().mkpath(radio_dir);
+
+    auto ctl_log = [&radio_dir](const QString &text)
+    {
+        QFile f(radio_dir + QStringLiteral("/radio_ctl.log"));
+        if (f.open(QIODevice::WriteOnly | QIODevice::Append))
+        {
+            f.write(QStringLiteral("%1 launcher: %2\n")
+                    .arg(QDateTime::currentDateTime().toString(Qt::ISODate), text)
+                    .toUtf8());
+            f.close();
+        }
+    };
+
+    // Сервис уже работает (pid жив) - второй экземпляр не нужен: он занял бы
+    // тот же микрофон и выход TTS.
+    if (isRadioServiceRunning())
+    {
+        ctl_log(QStringLiteral("service already running (pid file alive)"));
+        return 0;
+    }
+
+    if (radioProc.state() != QProcess::NotRunning)
+    {
+        return 0;
+    }
+
+    const QString script = radio_dir + QStringLiteral("/radio_dsp.py");
+    QString python = radioPythonExecutable();
+#ifdef Q_OS_WIN
+    if (python.endsWith(QStringLiteral("python.exe"), Qt::CaseInsensitive))
+    {
+        const QString pythonw = python.left(python.size() - 10) + QStringLiteral("pythonw.exe");
+        if (QFileInfo::exists(pythonw)) python = pythonw;
+    }
+#endif
+
+    ctl_log(QStringLiteral("start: cwd=%1 ai_dir=%2 python=%3")
+            .arg(QDir::currentPath(), radio_dir, python));
+
+    if (!QFileInfo::exists(script))
+    {
+        ctl_log(QStringLiteral("service script not found: %1").arg(script));
+        return 0;
+    }
+
+    radioProc.setProgram(python);
+    radioProc.setArguments(QStringList() << QStringLiteral("-u") << script);
+    radioProc.setWorkingDirectory(radio_dir);
+    radioProc.setProcessChannelMode(QProcess::ForwardedChannels);
+    setupRadioProcess();
+    radioProc.start();
+
+    const qint64 pid = radioProc.processId();
+    ctl_log(QStringLiteral("python %1 -u %2 -> start requested (pid %3)")
+            .arg(python, script).arg(pid));
+
+    // Контроль: если за 8 с сервис не записал radio_dsp.pid, запускаем ещё раз.
+    const QString pid_path = radio_dir + QStringLiteral("/radio_dsp.pid");
+    QTimer::singleShot(8000, this, [this, radio_dir, pid_path, script, python, ctl_log]()
+    {
+        if (QFileInfo::exists(pid_path) || radioProc.state() != QProcess::NotRunning)
+        {
+            ctl_log(QStringLiteral("service pid file present"));
+            return;
+        }
+
+        ctl_log(QStringLiteral("no pid in 8 s -> direct python retry"));
+        qint64 retry_pid = 0;
+        QProcess retry;
+        configureQuietProcess(retry);
+        retry.setProgram(python);
+        retry.setArguments(QStringList() << QStringLiteral("-u") << script);
+        retry.setWorkingDirectory(radio_dir);
+        const bool ok = retry.startDetached(&retry_pid);
+        ctl_log(QStringLiteral("retry python -> %1 (pid %2)")
+                .arg(ok ? QStringLiteral("ok") : QStringLiteral("failed"))
+                .arg(retry_pid));
+    });
+
+    return pid;
+}
+
+//------------------------------------------------------------------------------
+// Корректное завершение: сервис получает terminate и удаляет свои pid-файлы.
+//------------------------------------------------------------------------------
+void MainWindow::stopRadioService()
+{
+    if (radioProc.state() != QProcess::NotRunning)
+    {
+        terminateProcess(&radioProc);
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -1561,14 +3052,8 @@ void MainWindow::startViewer(bool local)
     {
         server = server_info_t();
     }
-    else
-    {
-        server.ipv4_1 = ui->sbIPv4_1->value();
-        server.ipv4_2 = ui->sbIPv4_2->value();
-        server.ipv4_3 = ui->sbIPv4_3->value();
-        server.ipv4_4 = ui->sbIPv4_4->value();
-        server.ipv4_port = ui->sbIPv4_port->value();
-    }
+    // Вкладка «Сетевая игра» убрана, поэтому нелокальный запуск всегда
+    // использует адрес по умолчанию из server_info_t()
 
     QStringList args;
     args << "--host-address" << server.getHostAddress();
@@ -1579,6 +3064,16 @@ void MainWindow::startViewer(bool local)
 
     if (local)
     {
+        // Закрываем предыдущий viewer, чтобы не открывалось второе окно
+        if (viewerProc.state() != QProcess::NotRunning)
+        {
+            terminateProcess(&viewerProc);
+        }
+
+#ifdef Q_OS_WIN
+        terminateProcessesByName(VIEWER_NAME + EXE_EXP);
+#endif
+
         viewerProc.setWorkingDirectory(QString(fs.getBinaryDir().c_str()));
         viewerProc.start(QString::fromStdString(fs.getBinaryDir()) + '/' + viewerPath, args);
     }
@@ -1601,14 +3096,8 @@ void MainWindow::startMap(bool local)
     {
         server = server_info_t();
     }
-    else
-    {
-        server.ipv4_1 = ui->sbIPv4_1->value();
-        server.ipv4_2 = ui->sbIPv4_2->value();
-        server.ipv4_3 = ui->sbIPv4_3->value();
-        server.ipv4_4 = ui->sbIPv4_4->value();
-        server.ipv4_port = ui->sbIPv4_port->value();
-    }
+    // Вкладка «Сетевая игра» убрана: нелокальный запуск использует
+    // адрес по умолчанию из server_info_t()
 
     QStringList args;
     args << "--host-address" << server.getHostAddress();
@@ -1617,6 +3106,7 @@ void MainWindow::startMap(bool local)
     const FileSystem &fs = FileSystem::getInstance();
     QString mapPath = ROUTE_MAP_NAME + EXE_EXP;
 
+    configureQuietProcess(mapProc);
     if (local)
     {
         mapProc.setWorkingDirectory(QString(fs.getBinaryDir().c_str()));
@@ -1625,10 +3115,46 @@ void MainWindow::startMap(bool local)
     else
     {
         QProcess *proc = new QProcess;
+        configureQuietProcess(*proc);
         connect(proc, &QProcess::finished, this, &MainWindow::slotAdditionalProcFinished);
         proc->setWorkingDirectory(QString(fs.getBinaryDir().c_str()));
         proc->start(QString::fromStdString(fs.getBinaryDir()) + '/' + mapPath, args);
     }
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+bool MainWindow::isStartRouteMapEnabled() const
+{
+    // Приоритет - значение, применённое кнопкой «Применить» в текущем сеансе
+    // (start_route_map_enabled): файл settings.xml может ещё не содержать
+    // ключа (CfgEditor::editFile не создаёт новые узлы), а галочку при этом
+    // пользователь уже поставил.
+    // fd_list заполнен (настройки графики уже загружались): start_route_map_enabled
+    // синхронизирован с ним при загрузке и обновляется при «Применить».
+    if (!fd_list.isEmpty())
+    {
+        return start_route_map_enabled;
+    }
+
+    // Настройка хранится в settings.xml (секция Viewer), где также лежат
+    // параметры графики viewer. Отсутствие ключа = карта не открывается.
+    FileSystem &fs = FileSystem::getInstance();
+    std::string cfg_dir = fs.getConfigDir();
+    std::string cfg_path = fs.combinePath(cfg_dir, "settings.xml");
+
+    CfgReader cfg;
+
+    if (!cfg.load(QString(cfg_path.c_str())))
+    {
+        return false;
+    }
+
+    bool enabled = false;
+    cfg.getBool(QString("Viewer"), START_WITH_ROUTE_MAP, enabled);
+
+    return enabled;
 }
 
 //------------------------------------------------------------------------------
@@ -1707,7 +3233,7 @@ void MainWindow::slotRouteSelection()
     if (selected_route_idx == route_idx)
         return;
 
-    // РћС‡РёСЃС‚РєР° РІС‹Р±СЂР°РЅРЅС‹С… Р°РєС‚РёРІРЅС‹С… РїРѕРµР·РґРѕРІ
+    // Очистка выбранных активных поездов
     clearActiveTrainsList();
     ui->ptRouteDescription->clear();
 
@@ -1724,7 +3250,7 @@ void MainWindow::slotRouteSelection()
     fwd_train_positions = &routes_info[route_idx].fwd_train_positions;
     bwd_train_positions = &routes_info[route_idx].bwd_train_positions;
 
-    // Р—Р°РіСЂСѓР·РєР° РїСЂРµРґС‹РґСѓС‰РёС… РІС‹Р±СЂР°РЅРЅС‹С… Р°РєС‚РёРІРЅС‹С… РїРѕРµР·РґРѕРІ
+    // Загрузка предыдущих выбранных активных поездов
     selected_route_idx = route_idx;
     loadActiveTrainsList();
 
@@ -1736,7 +3262,13 @@ void MainWindow::slotRouteSelection()
 //------------------------------------------------------------------------------
 void MainWindow::slotTrainSelection()
 {
-    size_t item_idx = static_cast<size_t>(ui->lwTrains->currentRow());
+    const int row = ui->lwTrains->currentRow();
+    if (row < 0 || row >= static_cast<int>(trains_info.size()))
+    {
+        return;
+    }
+
+    size_t item_idx = static_cast<size_t>(row);
 
     ui->ptTrainDescription->clear();
     selectedTrain = trains_info[item_idx].train_config_path;
@@ -1823,7 +3355,7 @@ void MainWindow::slotTrainConfigChanged()
         tbActiveTrains->setItemText(idx, tww->getTrainName());
 
         int train_idx = tww->cbTrainConfigSelect->currentIndex() - 1;
-        // TODO: Р Р°Р·РЅС‹Рµ С‚РёРїС‹ СЃ size_t
+        // TODO: Разные типы с size_t
         if ((train_idx >= 0) && (train_idx < trains_info.size()))
         {
             ui->lwTrains->setCurrentRow(train_idx, QItemSelectionModel::ClearAndSelect);
@@ -1843,8 +3375,12 @@ void MainWindow::slotUpdateActiveTrains(bool reset_start_config)
     int active_trains_count = tbActiveTrains->count();
     if (active_trains_count <= 0)
     {
+        // Пустой список активных поездов не должен выключать «Запуск», если
+        // уже выбран маршрут и сценарий: иначе после автоматического выбора
+        // при старте кнопка остаётся тёмной до ручного повторного клика
         if (!is_start_button_to_stop_server)
-            ui->pbStartServer->setEnabled(false);
+            ui->pbStartServer->setEnabled(!selectedRouteDirName.isEmpty()
+                                          && selected_scenario_idx >= 0);
 
 
         ui->cbScenario->setEnabled(true);
@@ -1894,6 +3430,10 @@ void MainWindow::slotStartServerPressed()
         return;
     }
 
+    // Перед запуском обязательно фиксируем текущие параметры вкладки
+    // «Настройки», чтобы viewer.exe прочитал именно их из settings.xml.
+    saveGraphicsSettingsFromUi();
+
     startSimulator();
 }
 
@@ -1908,9 +3448,16 @@ void MainWindow::slotSimulatorStarted()
     ui->pbStartServer->setText(tr("Остановка"));
     ui->pbStartServer->setEnabled(true);
 
-    // Просмотрщик и карта запускаются всегда автоматически
+    // Локальная сессия: открывается только 3D-окно кабины. Диспетчерская
+    // карта запускается лишь при включённой настройке «Открывать
+    // диспетчерскую карту» (settings.xml, Viewer/StartWithRouteMap;
+    // по умолчанию выключена).
     startViewer();
-    startMap();
+
+    if (isStartRouteMapEnabled())
+    {
+        startMap();
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -1974,6 +3521,13 @@ void MainWindow::slotSimulatorFinished(int exitCode, QProcess::ExitStatus exitSt
 
     if (mapProc.state() != QProcess::NotRunning)
         terminateProcess(&mapProc);
+
+    // --- ИИ-инструктор: разбор последнего рейса -------------------------
+    // Симулятор закрыт, модуль tu10-head.dll при выгрузке сохранил итоговую
+    // телеметрию в deploy\ai\last_trip.json. Разбор запускаем сразу и тихо;
+    // результат (оценка, журнал) инструктор пишет сам, а по завершении
+    // процесса вкладка «Профиль» перечитывает данные автоматически.
+    runInstructor(false);
 }
 
 //------------------------------------------------------------------------------
@@ -2014,29 +3568,15 @@ void MainWindow::slotAdditionalProcFinished(int exitCode, QProcess::ExitStatus e
 }
 
 //------------------------------------------------------------------------------
-//
+// Вкладка «Сетевая игра» убрана из интерфейса: её виджеты (список серверов,
+// адрес, порт, имя, кнопка сохранения) удалены из mainwindow.ui. Слоты
+// оставлены пустыми, чтобы не менять заголовок и не ломать существующие
+// подключения; сетевой запуск по-прежнему возможен через startViewer(false)
+// и startMap(false) с адресом по умолчанию.
 //------------------------------------------------------------------------------
 void MainWindow::slotSelectSavedServer(int idx)
 {
-    server_info_t server = server_info_t();
-    int i = 0;
-    for (const auto& ss : saved_servers)
-    {
-        if (i == idx)
-        {
-            server = ss;
-            break;
-        }
-        ++i;
-    }
-    ui->cbSavedServers->setCurrentIndex(idx);
-    ui->leServerName->setText(server.server_name);
-    ui->sbIPv4_1->setValue(server.ipv4_1);
-    ui->sbIPv4_2->setValue(server.ipv4_2);
-    ui->sbIPv4_3->setValue(server.ipv4_3);
-    ui->sbIPv4_4->setValue(server.ipv4_4);
-    ui->sbIPv4_port->setValue(server.ipv4_port);
-    slotChangedServerSettings();
+    Q_UNUSED(idx);
 }
 
 //------------------------------------------------------------------------------
@@ -2044,37 +3584,6 @@ void MainWindow::slotSelectSavedServer(int idx)
 //------------------------------------------------------------------------------
 void MainWindow::slotChangedServerSettings()
 {
-    if (ui->leServerName->text().isEmpty())
-    {
-        ui->pbSaveServer->setText(tr("Save Server"));
-        ui->pbSaveServer->setEnabled(false);
-    }
-    else
-    {
-        if (saved_servers.contains(ui->leServerName->text()))
-        {
-            ui->pbSaveServer->setText(tr("Rewrite Server"));
-
-            server_info_t saved_server = saved_servers.value(ui->leServerName->text());
-            if ((saved_server.ipv4_1 == ui->sbIPv4_1->value()) &&
-                (saved_server.ipv4_2 == ui->sbIPv4_2->value()) &&
-                (saved_server.ipv4_3 == ui->sbIPv4_3->value()) &&
-                (saved_server.ipv4_4 == ui->sbIPv4_4->value()) &&
-                (saved_server.ipv4_port == ui->sbIPv4_port->value()))
-            {
-                ui->pbSaveServer->setEnabled(false);
-            }
-            else
-            {
-                ui->pbSaveServer->setEnabled(true);
-            }
-        }
-        else
-        {
-            ui->pbSaveServer->setEnabled(true);
-            ui->pbSaveServer->setText(tr("Save Server"));
-        }
-    }
 }
 
 //------------------------------------------------------------------------------
@@ -2082,45 +3591,6 @@ void MainWindow::slotChangedServerSettings()
 //------------------------------------------------------------------------------
 void MainWindow::slotSaveServer()
 {
-    if (ui->leServerName->text().isEmpty())
-        return;
-
-    server_info_t server = server_info_t();
-    server.server_name = ui->leServerName->text();
-    server.ipv4_1 = ui->sbIPv4_1->value();
-    server.ipv4_2 = ui->sbIPv4_2->value();
-    server.ipv4_3 = ui->sbIPv4_3->value();
-    server.ipv4_4 = ui->sbIPv4_4->value();
-    server.ipv4_port = ui->sbIPv4_port->value();
-
-    auto saved_it = saved_servers.insert(server.server_name, server);
-    int idx = ui->cbSavedServers->currentIndex();
-
-    CfgEditor editor;
-    editor.openFileForWrite(saved_servers_path);
-    editor.setIndentationFormat(-1);
-
-    ui->cbSavedServers->clear();
-    int i = 0;
-    for (auto it = saved_servers.begin(); it != saved_servers.end(); ++it)
-    {
-        if (it == saved_it)
-            idx = i;
-        ++i;
-
-        server_info_t current_server = it.value();
-        ui->cbSavedServers->addItem(current_server.server_name + " (" + current_server.getHostAddressAndPort() + ")");
-
-        FieldsDataList flist;
-        flist.append(QPair<QString, QString>("Name", current_server.server_name));
-        flist.append(QPair<QString, QString>("HostAddr", current_server.getHostAddress()));
-        flist.append(QPair<QString, QString>("port", QString::number(current_server.ipv4_port)));
-        editor.writeFile("Server", flist);
-    }
-
-    editor.closeFileAfterWrite();
-
-    slotSelectSavedServer(idx);
 }
 
 //------------------------------------------------------------------------------
@@ -2131,7 +3601,12 @@ void MainWindow::slotOnScenarioSelection(int cur_idx)
     ui->tbScenarioDescription->clear();
     selected_scenario_idx = -1;
 
-    if (cur_idx <= 0)
+    // Список теперь без пункта «Не выбран»: индекс совпадает с номером
+    // сценария в routes_info[selected_route_idx].scenarios
+    if (cur_idx < 0
+        || selected_route_idx < 0
+        || selected_route_idx >= static_cast<int>(routes_info.size())
+        || cur_idx >= static_cast<int>(routes_info[selected_route_idx].scenarios.size()))
     {
         ui->pbStartServer->setEnabled(false);
         hideTrainsConfigsTip();
@@ -2139,12 +3614,18 @@ void MainWindow::slotOnScenarioSelection(int cur_idx)
         return;
     }
 
-    QString desc = routes_info[selected_route_idx].scenarios[cur_idx - 1].scenario_description;
+    QString desc = routes_info[selected_route_idx].scenarios[cur_idx].scenario_description;
     ui->tbScenarioDescription->setMarkdown(desc);
 
-    selected_scenario_idx = cur_idx - 1;
+    selected_scenario_idx = cur_idx;
 
-    ui->pbStartServer->setEnabled(true);
+    // Кнопка «Запуск» не включается, пока не выбраны активные поезда
+    // и игра не запущена (иначе её выключит clearActiveTrainsList при выборе
+    // маршрута). Включение выполняет выбор поезда/сценария по готовности.
+    if (!active_trains.empty() || is_start_button_to_stop_server)
+    {
+        ui->pbStartServer->setEnabled(true);
+    }
 
     showTrainsConfigTip();
 
@@ -2158,32 +3639,6 @@ void MainWindow::slotSaveTrainsConfigAsScenario()
     // Панель сохранения сценария убрана из интерфейса: сценарий
     // создаётся только через стартовый набор, ручного сохранения нет
     return;
-}
-
-//------------------------------------------------------------------------------
-//
-//------------------------------------------------------------------------------
-QString MainWindow::createLuaSetDate(QDateEdit *dateEdit)
-{
-    QString setDate = QString("setDate(\"%1.%2.%3\")")
-                  .arg(dateEdit->dateTime().date().day(), 2, 10, QChar('0'))
-                  .arg(dateEdit->dateTime().date().month(), 2, 10, QChar('0'))
-                  .arg(dateEdit->dateTime().date().year(), 4, 10, QChar('0'));
-
-    return setDate;
-}
-
-//------------------------------------------------------------------------------
-//
-//------------------------------------------------------------------------------
-QString MainWindow::createLuaSetTime(QTimeEdit *timeEdit)
-{
-    QString setTime = QString("setTime(\"%1:%2:%3\")")
-                  .arg(timeEdit->dateTime().time().hour(), 2, 10, QChar('0'))
-                  .arg(timeEdit->dateTime().time().minute(), 2, 10, QChar('0'))
-                  .arg(timeEdit->dateTime().time().second(), 2, 10, QChar('0'));
-
-    return setTime;
 }
 
 //------------------------------------------------------------------------------
@@ -2298,22 +3753,1823 @@ void MainWindow::createScenario(const QString &route_name,
 }
 
 //------------------------------------------------------------------------------
+// Путь к фото звания машинист<N>.png: автономная копия рядом с launcher.exe
+// (deploy\bin\assets), затем обновлённый файл на Рабочем столе пользователя.
+//------------------------------------------------------------------------------
+QString MainWindow::rankPhotoPath(const int photo) const
+{
+    const QString file_name = QStringLiteral("машинист%1.png").arg(photo);
+
+    QStringList candidates = {
+        QDir(QCoreApplication::applicationDirPath())
+            .absoluteFilePath(QStringLiteral("assets/") + file_name),
+        QDir(QCoreApplication::applicationDirPath())
+            .absoluteFilePath(QStringLiteral("../assets/") + file_name),
+    };
+
+    const QString desktop = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
+    if (!desktop.isEmpty())
+    {
+        candidates << QDir(desktop).absoluteFilePath(file_name);
+    }
+
+    for (const QString &candidate : candidates)
+    {
+        if (QFileInfo::exists(candidate))
+        {
+            return QDir::cleanPath(candidate);
+        }
+    }
+
+    return QString();
+}
+
+//------------------------------------------------------------------------------
+// Галерея званий машиниста во вкладке «Профиль»: вместо вертикальной лестницы
+// с галочками - ряд из трёх фотокарточек погонов (машинист1..3.png) и тонкая
+// полоска прогресса разблокировки. Виджеты создаются кодом, .ui не меняется.
+//------------------------------------------------------------------------------
+void MainWindow::setupProfileTab()
+{
+    // Подзаголовок «УДОСТОВЕРЕНИЕ МАШИНИСТА» больше не показывается.
+    ui->lblProfileCandidateCaption->setVisible(false);
+
+    // Старые метки лестницы карьеры больше не показываются
+    ui->lblProfileCareerCaption->setVisible(false);
+    ui->lblRankStep0Marker->setVisible(false);
+    ui->lblRankStep0Name->setVisible(false);
+    ui->lblRankStep0Req->setVisible(false);
+    ui->lblRankStep1Marker->setVisible(false);
+    ui->lblRankStep1Name->setVisible(false);
+    ui->lblRankStep1Req->setVisible(false);
+    ui->lblRankStep2Marker->setVisible(false);
+    ui->lblRankStep2Name->setVisible(false);
+    ui->lblRankStep2Req->setVisible(false);
+    ui->lblRankStep3Marker->setVisible(false);
+    ui->lblRankStep3Name->setVisible(false);
+    ui->lblRankStep3Req->setVisible(false);
+    ui->frmRankConnector1->setVisible(false);
+    ui->frmRankConnector2->setVisible(false);
+    ui->frmRankConnector3->setVisible(false);
+
+    // Верх карточки: строка «Опыт: N EXP» и цель справа, сразу под ней -
+    // тонкая полоса прогресса, затем разделитель перед именем курсанта.
+    auto *exp_block = new QWidget(ui->profileCandidateCard);
+    exp_block->setObjectName(QStringLiteral("profileExpBlock"));
+    exp_block->setAttribute(Qt::WA_StyledBackground, true);
+    exp_block->setStyleSheet(QStringLiteral(
+        "QWidget#profileExpBlock{background-color:transparent;}"));
+    auto *exp_layout = new QVBoxLayout(exp_block);
+    exp_layout->setContentsMargins(0, 0, 0, 0);
+    exp_layout->setSpacing(6);
+
+    auto *exp_header = new QHBoxLayout();
+    exp_header->setContentsMargins(0, 0, 0, 0);
+    exp_header->setSpacing(8);
+
+    profileExpLabel = new QLabel(tr("Опыт: 0 EXP"), exp_block);
+    profileExpLabel->setStyleSheet(QStringLiteral(
+        "color:#FFFFFF; font-size:23px; font-weight:bold;"));
+    exp_header->addWidget(profileExpLabel, 0, Qt::AlignLeft | Qt::AlignVCenter);
+    exp_header->addStretch(1);
+
+    profileExpProgressLabel = new QLabel(exp_block);
+    profileExpProgressLabel->setStyleSheet(QStringLiteral(
+        "color:#98A2B3; font-size:12px;"));
+    profileExpProgressLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    exp_header->addWidget(profileExpProgressLabel, 0,
+                          Qt::AlignRight | Qt::AlignVCenter);
+    exp_layout->addLayout(exp_header);
+
+    profileExpProgress = new QProgressBar(exp_block);
+    profileExpProgress->setRange(0, 100);
+    profileExpProgress->setFixedHeight(8);
+    profileExpProgress->setTextVisible(false);
+    profileExpProgress->setStyleSheet(QStringLiteral(
+        "QProgressBar{background-color:#232730; border:0; border-radius:4px;}"
+        "QProgressBar::chunk{background-color:#E21A1A; border-radius:4px;}"));
+    exp_layout->addWidget(profileExpProgress);
+
+    exp_layout->addSpacing(2);
+    auto *exp_separator = new QFrame(exp_block);
+    exp_separator->setFixedHeight(1);
+    exp_separator->setFrameShape(QFrame::NoFrame);
+    exp_separator->setStyleSheet(QStringLiteral(
+        "background-color:#262A34; border:0;"));
+    exp_layout->addWidget(exp_separator);
+
+    // Заголовок галереи и ряд из трёх карточек-погонов
+    auto *gallery = new QWidget(ui->profileCandidateCard);
+    gallery->setObjectName(QStringLiteral("rankGallery"));
+    gallery->setAttribute(Qt::WA_StyledBackground, true);
+    auto *gallery_layout = new QVBoxLayout(gallery);
+    gallery_layout->setContentsMargins(0, 0, 0, 0);
+    gallery_layout->setSpacing(6);
+
+    gallery->setStyleSheet(QStringLiteral(
+        "QWidget#rankGallery{background-color:transparent;}"));
+
+    auto *gallery_caption = new QLabel(tr("ТЕКУЩЕЕ ЗВАНИЕ"), gallery);
+    gallery_caption->setObjectName(QStringLiteral("rankGalleryCaption"));
+    gallery_caption->setStyleSheet(QStringLiteral(
+        "color:#C9D1DC; font-size:16px; font-weight:bold; letter-spacing:1px;"));
+    gallery_layout->addWidget(gallery_caption);
+
+    auto *cards_row = new QHBoxLayout();
+    cards_row->setSpacing(12);
+
+    // Названия и условия совпадают с РАНГИ instructor.py
+    static const char *const names[3] = {
+        "Машинист 3 класса", "Машинист 2 класса", "Машинист 1 класса" };
+    static const char *const conditions[3] = {"500 EXP", "1 500 EXP", "3 000 EXP"};
+
+    const QString rank_card_closed = QStringLiteral(
+        "QFrame[rankCard=\"true\"]{background-color:#161920;"
+        " border:1px solid #323948; border-radius:10px;}");
+    for (int i = 0; i < 3; ++i)
+    {
+        // Карточка звания: нейтральная рамка у закрытого звания, красный
+        // акцент только у открытого/активного (обновляется в paintProfileCareer).
+        auto *rank_card = new QFrame(gallery);
+        rank_card->setProperty("rankCard", true);
+        rank_card->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+        rank_card->setMinimumWidth(0);
+        rank_card->setMaximumWidth(QWIDGETSIZE_MAX);
+        rank_card->setStyleSheet(rank_card_closed);
+        rankCards[i] = rank_card;
+
+        auto *column = new QVBoxLayout(rank_card);
+        column->setContentsMargins(4, 4, 4, 4);
+        column->setSpacing(0);
+
+        // Погон заполняет внутреннюю область рамки; текст появляется только
+        // на временном оверлее при наведении.
+        rankPhotos[i] = new RankPhotoCard(i, rank_card);
+        rankPhotos[i]->setPhoto(rankPhotoPath(i + 1).isEmpty() ? QPixmap()
+                                                               : QPixmap(rankPhotoPath(i + 1)));
+        rankPhotos[i]->setToolTip(QString::fromUtf8(names[i]));
+        rankPhotos[i]->setCursor(Qt::PointingHandCursor);
+        column->addWidget(rankPhotos[i], 1);
+
+        auto *overlay = new QWidget(rankPhotos[i]);
+        overlay->setObjectName(QStringLiteral("rankHoverOverlay"));
+        overlay->setAttribute(Qt::WA_StyledBackground, true);
+        overlay->setStyleSheet(QStringLiteral(
+            "QWidget#rankHoverOverlay{background-color:rgba(14,16,21,0.88);"
+            "border-radius:8px;}"));
+        auto *overlay_layout = new QVBoxLayout(overlay);
+        overlay_layout->setContentsMargins(8, 6, 8, 6);
+        overlay_layout->setSpacing(4);
+
+        rankNames[i] = new QLabel(QString::fromUtf8(names[i]), overlay);
+        rankNames[i]->setAlignment(Qt::AlignCenter);
+        rankNames[i]->setWordWrap(true);
+        rankNames[i]->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+        rankNames[i]->setStyleSheet(QStringLiteral(
+            "color:#FFFFFF; font-size:14px; font-weight:600; background:transparent;"));
+        overlay_layout->addWidget(rankNames[i], 1);
+
+        auto *condition = new QLabel(QString::fromUtf8(conditions[i]), overlay);
+        condition->setAlignment(Qt::AlignCenter);
+        condition->setWordWrap(true);
+        condition->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+        condition->setStyleSheet(QStringLiteral(
+            "color:#B8C0CC; font-size:12px; background:transparent;"));
+        overlay_layout->addWidget(condition);
+
+        rankStates[i] = new QLabel(tr("ЗАКРЫТО"), overlay);
+        rankStates[i]->setAlignment(Qt::AlignCenter);
+        rankStates[i]->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+        rankStates[i]->setStyleSheet(QStringLiteral(
+            "color:#8A94A3; font-size:12px; font-weight:bold; background:transparent;"));
+        overlay_layout->addWidget(rankStates[i]);
+        overlay->setGeometry(rankPhotos[i]->rect());
+        overlay->hide();
+        overlay->setAttribute(Qt::WA_TransparentForMouseEvents, true);
+        rankPhotos[i]->installEventFilter(this);
+        rankPhotos[i]->setProperty("rankHoverOverlay", QVariant::fromValue<QObject *>(overlay));
+
+        cards_row->addWidget(rank_card, 1);
+        cards_row->setStretch(i, 1);
+    }
+    gallery_layout->addLayout(cards_row);
+
+    // Под погонами - одна трёхсегментная полоска прогресса: сегменты рисует
+    // сам QProgressBar (QProgressBar::chunk), отдельные отметки не нужны
+
+    // Полоска прогресса разблокировки званий
+    rankProgress = new QProgressBar(gallery);
+    rankProgress->setFixedHeight(8);
+    rankProgress->setTextVisible(false);
+    rankProgress->setRange(0, 100);
+    rankProgress->setValue(0);
+    // До первого пересчёта прогресс нулевой: только тёмно-серый фон.
+    // Тонкие разделители на три сегмента рисует paintEvent полоски.
+    rankProgress->setStyleSheet(QStringLiteral(
+        "QProgressBar{background-color:#232730; border:0; border-radius:4px;}"
+        "QProgressBar::chunk{background-color:transparent; border-radius:0px;}"));
+    // Разделители сегментов рисуем поверх полоски после стандартной отрисовки
+    rankProgress->installEventFilter(this);
+    gallery_layout->addWidget(rankProgress);
+
+
+    // Галерея встаёт сразу после блока звания, над скрытой лестницей;
+    // блок опыта - первым сверху, с плотным шагом 12 px между секциями.
+    auto *candidate_layout = qobject_cast<QVBoxLayout *>(ui->profileCandidateCard->layout());
+    if (candidate_layout != nullptr)
+    {
+        candidate_layout->setSpacing(6);
+        candidate_layout->insertWidget(0, exp_block);
+        // После вставки блока опыта строка звания сдвинулась на позицию 2
+        candidate_layout->insertWidget(3, gallery);
+    }
+
+    // Квадратный значок слева от Имени и Фамилии не показывается:
+    // шапка удостоверения выравнивается по левому краю карточки
+    ui->lblRankEmblem->setVisible(false);
+
+    // Карандаш ✎ рядом с Именем и Фамилией в шапке удостоверения
+    setupRankNameEdit();
+    setupVkLink();
+}
+
+//------------------------------------------------------------------------------
+// Полоска прогресса званий: обычная отрисовка QProgressBar (тёмно-серый фон
+// и красное заполнение), затем две тонкие вертикальные риски на 33.3% и 66.6%,
+// делящие её на три сегмента - по одной ступени на сегмент.
+//------------------------------------------------------------------------------
+void MainWindow::paintRankProgressBar()
+{
+    if (rankProgress == nullptr)
+    {
+        return;
+    }
+
+    // Стандартная отрисовка полоски (фон, заполнение по value)
+    QStylePainter painter(rankProgress);
+    QStyleOptionProgressBar option;
+    option.initFrom(rankProgress);
+    option.minimum = rankProgress->minimum();
+    option.maximum = rankProgress->maximum();
+    option.progress = rankProgress->value();
+    option.text = rankProgress->text();
+    option.textVisible = false;
+    option.textAlignment = Qt::AlignCenter;
+    painter.drawControl(QStyle::CE_ProgressBar, option);
+
+    // Тонкие разделители сегментов: цвет фона галереи (#161A20)
+    painter.setRenderHint(QPainter::Antialiasing, false);
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(QColor(QStringLiteral("#161A20")));
+
+    const int h = rankProgress->height();
+    const int w = rankProgress->width();
+    for (int seg = 1; seg < 3; ++seg)
+    {
+        const int x = qRound(w * seg / 3.0);
+        painter.drawRect(QRectF(x - 1.0, 1.0, 2.0, h - 2.0));
+    }
+}
+
+//------------------------------------------------------------------------------
+// Карандаш ✎ рядом с Именем и Фамилией: открывает окно ввода имени.
+// Виджет создаётся кодом и ставится справа от заголовка в шапке удостоверения.
+//------------------------------------------------------------------------------
+void MainWindow::setupRankNameEdit()
+{
+    if (rankNameEdit != nullptr)
+    {
+        return;
+    }
+
+    QWidget *title = ui->lblProfileRank->parentWidget();
+    auto *title_layout = title != nullptr ? qobject_cast<QHBoxLayout *>(title->layout())
+                                          : nullptr;
+    if (title_layout == nullptr)
+    {
+        return;
+    }
+
+    rankNameEdit = new QToolButton(title);
+    rankNameEdit->setText(QStringLiteral("✎"));
+    rankNameEdit->setCursor(Qt::PointingHandCursor);
+    rankNameEdit->setFixedSize(22, 22);
+    rankNameEdit->setToolTip(tr("Изменить Имя и Фамилию"));
+    rankNameEdit->setFocusPolicy(Qt::NoFocus);
+    rankNameEdit->setStyleSheet(QStringLiteral(
+        "QToolButton{color:#98A2B3; background-color:transparent; border:0;"
+        " font-size:14px;}"
+        "QToolButton:hover{color:#E2231A;}"));
+    connect(rankNameEdit, &QToolButton::clicked, this, &MainWindow::editProfileDriverName);
+
+    title_layout->addWidget(rankNameEdit, 0, Qt::AlignVCenter);
+}
+
+QString MainWindow::vkLinkStatePath() const
+{
+    return instructorAIDir() + QStringLiteral("/vk_link_state.json");
+}
+
+bool MainWindow::readVkLinkState(QJsonObject &state) const
+{
+    QFile file(vkLinkStatePath());
+    if (!file.open(QIODevice::ReadOnly)) return false;
+    const QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
+    if (!doc.isObject()) return false;
+    state = doc.object();
+    return true;
+}
+
+bool MainWindow::writeVkLinkState(const QJsonObject &state) const
+{
+    QSaveFile file(vkLinkStatePath());
+    if (!file.open(QIODevice::WriteOnly)) return false;
+    file.write(QJsonDocument(state).toJson(QJsonDocument::Indented));
+    return file.commit();
+}
+
+bool MainWindow::startVkBot() const
+{
+    const QString ai = instructorAIDir();
+    const QString script = ai + QStringLiteral("/vk_bot.py");
+    if (!QFileInfo::exists(script)) return false;
+    QString python = radioPythonExecutable();
+#ifdef Q_OS_WIN
+    if (python.endsWith(QStringLiteral("python.exe"), Qt::CaseInsensitive))
+    {
+        const QString pythonw = python.left(python.size() - 10) + QStringLiteral("pythonw.exe");
+        if (QFileInfo::exists(pythonw)) python = pythonw;
+    }
+#endif
+    const QString launch_log_path = ai + QStringLiteral("/vk_bot_launcher.log");
+    if (QFileInfo(launch_log_path).size() > 2 * 1024 * 1024)
+    {
+        QFile::remove(launch_log_path + QStringLiteral(".1"));
+        QFile::rename(launch_log_path, launch_log_path + QStringLiteral(".1"));
+    }
+    QFile launch_log(launch_log_path);
+    if (launch_log.open(QIODevice::WriteOnly | QIODevice::Append))
+    {
+        launch_log.write(QStringLiteral("%1 launcher: start python=%2 script=%3\n")
+                         .arg(QDateTime::currentDateTime().toString(Qt::ISODate), python, script)
+                         .toUtf8());
+        launch_log.close();
+    }
+    qint64 pid = 0;
+    QProcess process;
+    configureQuietProcess(process);
+    process.setProgram(python);
+    process.setArguments(QStringList() << QStringLiteral("-u") << script);
+    process.setWorkingDirectory(ai);
+    const bool started = process.startDetached(&pid);
+    if (launch_log.open(QIODevice::WriteOnly | QIODevice::Append))
+    {
+        launch_log.write(QStringLiteral("%1 launcher: start result=%2 pid=%3\n")
+                         .arg(QDateTime::currentDateTime().toString(Qt::ISODate))
+                         .arg(started ? QStringLiteral("ok") : QStringLiteral("failed"))
+                         .arg(pid).toUtf8());
+        launch_log.close();
+    }
+    return started;
+}
+
+void MainWindow::setupVkLink()
+{
+    if (vkLinkWidget != nullptr) return;
+    QWidget *parent = ui->profileCandidateCard;
+    auto *layout = ui->profileRankRow;
+    if (layout == nullptr) return;
+
+    // Имя занимает место слева, stretch отделяет его от кнопки ВК справа:
+    // кнопка всегда остаётся у правого внутреннего края карточки.
+    ui->lblProfileRank->setWordWrap(false);
+    ui->lblProfileRank->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+    vkLinkWidget = new QWidget(parent);
+    vkLinkWidget->setObjectName(QStringLiteral("vkProfileLoginButton"));
+    vkLinkWidget->setAttribute(Qt::WA_StyledBackground, true);
+    vkLinkWidget->setStyleSheet(QStringLiteral(
+        "QWidget#vkProfileLoginButton{background-color:transparent;}"));
+    auto *box = new QHBoxLayout(vkLinkWidget);
+    box->setContentsMargins(4, 0, 0, 0);
+    box->setSpacing(0);
+    vkLinkButton = new QPushButton(tr("Войти через ВК"), vkLinkWidget);
+    vkLinkButton->setVisible(true);
+    vkLinkWidget->setVisible(true);
+    vkLinkButton->setCursor(Qt::PointingHandCursor);
+    vkLinkButton->setFixedHeight(36);
+    vkLinkButton->setMinimumWidth(145);
+    vkLinkButton->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
+    box->addWidget(vkLinkButton);
+    layout->addStretch(1);
+    layout->addWidget(vkLinkWidget, 0, Qt::AlignRight | Qt::AlignVCenter);
+    connect(vkLinkButton, &QPushButton::clicked, this, [this]()
+    {
+        QJsonObject state;
+        readVkLinkState(state);
+        if (isVkLinked(state))
+            unlinkVkProfile();
+        else
+        {
+            startupAuthActive = true;
+            setupStartupAuth();
+        }
+    });
+    connect(&vkLinkTimer, &QTimer::timeout, this, &MainWindow::syncVkLinkState);
+    vkLinkTimer.start(1500);
+    syncVkLinkState();
+}
+
+void MainWindow::refreshVkLink()
+{
+    if (vkLinkButton == nullptr) return;
+    QJsonObject state;
+    readVkLinkState(state);
+    const qint64 id = static_cast<qint64>(state.value("linked_vk_id").toDouble(0));
+    if (isVkLinked(state))
+    {
+        const QString name = state.value("vk_name").toString();
+        vkLinkButton->setText(tr("Выйти из ВК"));
+        vkLinkButton->setToolTip(QStringLiteral("Аккаунт ВКонтакте привязан: @id%1").arg(id));
+        vkLinkButton->setStyleSheet(QStringLiteral(
+            "QPushButton{color:#FFFFFF;background-color:#1E222B;border:1px solid #2F3542;"
+            "border-radius:8px;padding:8px 18px;font-size:13px;font-weight:600;outline:none;}"
+            "QPushButton:hover{background-color:#262B36;border:1px solid #404859;}"
+            "QPushButton:pressed{background-color:#181B22;}"
+            "QPushButton:focus{outline:none;}"));
+        if (vkObservedLink != QString::number(id) + name)
+        {
+            vkObservedLink = QString::number(id) + name;
+            refreshProfile();
+        }
+    }
+    else if (state.value("code").toString().startsWith(QStringLiteral("MAG-")))
+    {
+        vkLinkButton->setText(tr("Войти через ВК"));
+        vkLinkButton->setToolTip(tr("Отправьте код %1 боту").arg(state.value("code").toString()));
+        vkLinkButton->setStyleSheet(QStringLiteral(
+            "QPushButton{color:#FFFFFF;background-color:#1E222B;border:1px solid #2F3542;"
+            "border-radius:8px;padding:8px 18px;font-size:13px;font-weight:600;outline:none;}"
+            "QPushButton:hover{background-color:#262B36;border:1px solid #404859;}"
+            "QPushButton:pressed{background-color:#181B22;}"
+            "QPushButton:focus{outline:none;}"));
+    }
+    else
+    {
+        vkLinkButton->setText(tr("Войти через ВК"));
+        vkLinkButton->setToolTip(QString());
+        vkLinkButton->setStyleSheet(QStringLiteral(
+            "QPushButton{color:#FFFFFF;background-color:#1E222B;border:1px solid #2F3542;"
+            "border-radius:8px;padding:8px 18px;font-size:13px;font-weight:600;outline:none;}"
+            "QPushButton:hover{background-color:#262B36;border:1px solid #404859;}"
+            "QPushButton:pressed{background-color:#181B22;}"
+            "QPushButton:focus{outline:none;}"));
+    }
+}
+
+void MainWindow::syncVkLinkState()
+{
+    QJsonObject state;
+    if (!readVkLinkState(state)) return;
+
+    const bool linked = isVkLinked(state);
+    const bool changed = vkLastLinkedKnown && linked != vkLastLinked;
+    vkLastLinked = linked;
+    vkLastLinkedKnown = true;
+
+    if (linked)
+    {
+        // Подтверждение кода могло прийти из VK-чата, пока оверлей был открыт.
+        startupAuthActive = false;
+        if (authOverlay != nullptr)
+        {
+            authOverlay->hide();
+            authOverlay->close();
+        }
+        refreshVkLink();
+        refreshProfile();
+        return;
+    }
+
+    refreshVkLink();
+    if (changed)
+    {
+        // Отвязка из VK-чата должна вернуть пользователя к гостевой авторизации.
+        unlinkVkProfile();
+    }
+}
+
+void MainWindow::startVkBotAndCreateCode()
+{
+    QJsonObject state;
+    readVkLinkState(state);
+    // Шестизначный буквенно-цифровой код (36^6 вариантов) со сроком действия
+    // 10 минут: подбор кода MAG-XXXX стал практически невозможен.
+    static const QString alphabet = QStringLiteral("ABCDEFGHJKLMNPQRSTUVWXYZ23456789");
+    QString suffix;
+    for (int i = 0; i < 6; ++i)
+        suffix.append(alphabet.at(QRandomGenerator::global()->bounded(alphabet.size())));
+    const QString code = QStringLiteral("MAG-") + suffix;
+    state.insert(QStringLiteral("code"), code);
+    state.insert(QStringLiteral("expires_at"),
+                 static_cast<double>(QDateTime::currentSecsSinceEpoch() + 600));
+    state.insert(QStringLiteral("linked"), false);
+    state.remove(QStringLiteral("linked_vk_id"));
+    state.remove(QStringLiteral("vk_name"));
+    state.remove(QStringLiteral("pending_code"));
+    writeVkLinkState(state);
+    startVkBot();
+    refreshVkLink();
+    QDesktopServices::openUrl(QUrl(QStringLiteral("https://vk.me/magistral_project")));
+}
+
+void MainWindow::unlinkVkProfile()
+{
+    QJsonObject state;
+    readVkLinkState(state);
+    state.remove(QStringLiteral("linked_vk_id"));
+    state.remove(QStringLiteral("vk_name"));
+    state.remove(QStringLiteral("code"));
+    state.remove(QStringLiteral("pending_code"));
+    state.remove(QStringLiteral("last_notified_trip_id"));
+    state.remove(QStringLiteral("last_trip_id"));
+    state.remove(QStringLiteral("last_trip_timestamp"));
+    state.insert(QStringLiteral("linked"), false);
+    state.insert(QStringLiteral("driver_name"), QStringLiteral("Иван Петров"));
+    writeVkLinkState(state);
+    // После выхода профиль возвращается к локальному гостевому имени.
+    const QString history_path = instructorAIDir() + QStringLiteral("/profile_history.json");
+    QJsonObject history;
+    QFile history_file(history_path);
+    if (history_file.open(QIODevice::ReadOnly))
+    {
+        const QJsonDocument doc = QJsonDocument::fromJson(history_file.readAll());
+        if (doc.isObject()) history = doc.object();
+    }
+    history.insert(QStringLiteral("driver_name"), QStringLiteral("Иван Петров"));
+    QSaveFile history_out(history_path);
+    if (history_out.open(QIODevice::WriteOnly))
+    {
+        history_out.write(QJsonDocument(history).toJson(QJsonDocument::Indented));
+        history_out.commit();
+    }
+    QSettings settings(QSettings::IniFormat, QSettings::UserScope,
+                       QStringLiteral("MAGISTRAL"), QStringLiteral("Launcher"));
+    settings.setValue(QStringLiteral("profile/driver_name"), QStringLiteral("Иван Петров"));
+    vkObservedLink.clear();
+    refreshVkLink();
+    refreshProfile();
+    startupAuthActive = true;
+    setupStartupAuth();
+}
+
+bool MainWindow::isVkLinked(const QJsonObject &state) const
+{
+    // Авторизация подтверждена только при явном флаге/ID ВК, а имя профиля
+    // не пустое и не «Гость» (либо есть токен).
+    const bool flag = state.contains(QStringLiteral("linked"))
+                          ? state.value(QStringLiteral("linked")).toBool(false)
+                          : state.value(QStringLiteral("linked_vk_id")).toVariant().toLongLong() > 0;
+    if (!flag)
+        return false;
+
+    const QString name = state.value(QStringLiteral("vk_name")).toString().trimmed();
+    const QString token = state.value(QStringLiteral("token")).toString().trimmed();
+    const bool name_ok = !name.isEmpty()
+        && name.compare(QStringLiteral("Гость"), Qt::CaseInsensitive) != 0;
+    const bool saved_vk_id = state.value(QStringLiteral("linked_vk_id"))
+                                     .toVariant().toLongLong() > 0
+                          || state.value(QStringLiteral("vk_id"))
+                                     .toVariant().toLongLong() > 0;
+    return name_ok || !token.isEmpty() || saved_vk_id;
+}
+
+void MainWindow::setupStartupAuth()
+{
+    QJsonObject state;
+    readVkLinkState(state);
+    if (isVkLinked(state))
+    {
+        startupAuthActive = false;
+        if (authOverlay != nullptr)
+        {
+            authOverlay->hide();
+            authOverlay->close();
+        }
+        return;
+    }
+    if (authOverlay == nullptr)
+        startupAuthActive = true;
+    if (!startupAuthActive) return;
+    if (authOverlay != nullptr)
+    {
+        authOverlay->show();
+        authOverlay->raise();
+        return;
+    }
+
+    authOverlay = new QWidget(this);
+    authOverlay->setObjectName(QStringLiteral("startupAuthOverlay"));
+    authOverlay->setWindowFlags(Qt::Widget | Qt::FramelessWindowHint);
+    authOverlay->setAttribute(Qt::WA_StyledBackground, true);
+    authOverlay->setStyleSheet(QStringLiteral(
+        "QWidget#startupAuthOverlay{background:rgba(11,14,20,235);}"
+        "QFrame#authCard{background:#161920;border:1px solid #2A303D;border-radius:14px;}"
+        "QLabel#authCode{color:#F1F5F9;font-size:32px;font-weight:bold;letter-spacing:4px;}"
+        "QPushButton#authVk{color:#FFFFFF;background-color:#E21A1A;border:none;"
+        "border-radius:9px;padding:0 18px;height:46px;min-height:46px;max-height:46px;"
+        "font-size:13px;font-weight:600;}"
+        "QPushButton#authVk:hover{background-color:#F22626;}"
+        "QPushButton#authVk:pressed{background-color:#C41414;}"
+        "QPushButton#authOffline{color:#9AA3B2;background:#12151B;border:1px solid #252A34;"
+        "border-radius:9px;padding:0 18px;height:46px;min-height:46px;max-height:46px;font-size:13px;}"
+        "QPushButton#authOffline:hover{color:#FFFFFF;background:#1A1E26;border:1px solid #3A4252;}"
+        "QPushButton#authCopy{color:#F1F5F9;background:#252B35;border:1px solid #3B4654;}"));
+
+    auto *root = new QVBoxLayout(authOverlay);
+    root->setContentsMargins(24, 24, 24, 24);
+    root->setAlignment(Qt::AlignCenter);
+    auto *card = new QFrame(authOverlay);
+    card->setObjectName(QStringLiteral("authCard"));
+    card->setMinimumWidth(420);
+    card->setFixedHeight(310);
+    card->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+    auto *box = new QVBoxLayout(card);
+    box->setContentsMargins(32, 32, 32, 32);
+    box->setSpacing(14);
+    auto *logo = new QLabel(card);
+    logo->setObjectName(QStringLiteral("authLogo"));
+    logo->setAlignment(Qt::AlignCenter);
+    logo->setFixedHeight(68);
+    logo->setMaximumSize(350, 68);
+    const QPixmap logoSource(QStringLiteral(":/images/images/logo_splash.png"));
+    if (!logoSource.isNull())
+        logo->setPixmap(logoSource.scaled(QSize(340, 68), Qt::KeepAspectRatio,
+                                          Qt::SmoothTransformation));
+    authTitle = new QLabel(QStringLiteral("АВТОРИЗАЦИЯ МАШИНИСТА"), card);
+    authTitle->setObjectName(QStringLiteral("authHeading"));
+    authTitle->setAlignment(Qt::AlignCenter);
+    authTitle->hide();
+    authMessage = new QLabel(QStringLiteral("Выберите способ входа в лаунчер"), card);
+    authMessage->setObjectName(QStringLiteral("authText"));
+    authMessage->setWordWrap(true);
+    authMessage->setAlignment(Qt::AlignCenter);
+    authMessage->hide();
+    authCode = new QLabel(card);
+    authCode->setObjectName(QStringLiteral("authCode"));
+    authCode->setAlignment(Qt::AlignCenter);
+    authCode->setVisible(false);
+    authVkButton = new QPushButton(QStringLiteral("Войти через ВКонтакте"), card);
+    authVkButton->setObjectName(QStringLiteral("authVk"));
+    authVkButton->setCursor(Qt::PointingHandCursor);
+    authCopyButton = new QPushButton(QStringLiteral("Скопировать код"), card);
+    authCopyButton->setObjectName(QStringLiteral("authCopy"));
+    authCopyButton->setVisible(false);
+    authOfflineButton = new QPushButton(QStringLiteral("Продолжить офлайн (Гостевой режим)"), card);
+    authOfflineButton->setObjectName(QStringLiteral("authOffline"));
+    authOfflineButton->setCursor(Qt::PointingHandCursor);
+    box->addWidget(logo, 0, Qt::AlignHCenter);
+    box->addSpacing(14);
+    box->addWidget(authCode);
+    box->addWidget(authVkButton);
+    box->addWidget(authCopyButton);
+    box->addWidget(authOfflineButton);
+    root->addWidget(card);
+
+    connect(authVkButton, &QPushButton::clicked, this, [this]()
+    {
+        startVkBotAndCreateCode();
+        QJsonObject state;
+        readVkLinkState(state);
+        authCode->setText(state.value(QStringLiteral("code")).toString());
+        authCode->setVisible(true);
+        authCopyButton->setVisible(true);
+        authMessage->setText(QStringLiteral("Отправьте этот код боту в ВК. Ожидание подтверждения…"));
+        authVkButton->setText(QStringLiteral("Открыть диалог VK"));
+    });
+    connect(authCopyButton, &QPushButton::clicked, this, [this]()
+    {
+        QApplication::clipboard()->setText(authCode->text());
+        authCopyButton->setText(QStringLiteral("Код скопирован"));
+    });
+    connect(authOfflineButton, &QPushButton::clicked, this, [this]()
+    {
+        QJsonObject state;
+        readVkLinkState(state);
+        state.insert(QStringLiteral("linked"), false);
+        state.remove(QStringLiteral("code"));
+        state.remove(QStringLiteral("expires_at"));
+        state.remove(QStringLiteral("pending_code"));
+        writeVkLinkState(state);
+        startupAuthActive = false;
+        if (authOverlay != nullptr) authOverlay->close();
+        refreshProfile();
+    });
+    authOverlay->setGeometry(rect());
+    startupAuthActive = true;
+    authOverlay->show();
+    authOverlay->raise();
+    refreshStartupAuth();
+}
+
+void MainWindow::refreshStartupAuth()
+{
+    if (authOverlay == nullptr) return;
+    QJsonObject state;
+    readVkLinkState(state);
+    if (isVkLinked(state))
+    {
+        startupAuthActive = false;
+        authOverlay->close();
+        refreshProfile();
+        return;
+    }
+    authOverlay->setGeometry(rect());
+    authOverlay->raise();
+    QTimer::singleShot(1000, this, &MainWindow::refreshStartupAuth);
+}
+
+//------------------------------------------------------------------------------
+// Фотокарточка звания: строгий прямоугольник без скругления углов.
+// Фото погона всегда в оригинальном цвете; отличие только в рамке - серая у
+// закрытого звания, красная #E2231A у открытого.
+//------------------------------------------------------------------------------
+RankPhotoCard::RankPhotoCard(const int index, QWidget *parent)
+    : QWidget(parent), index(index)
+{
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    setMinimumHeight(96);
+    setCursor(Qt::PointingHandCursor);
+    // Карточка прозрачна: фон и рамку рисует QFrame-контейнер звания.
+    setAttribute(Qt::WA_TranslucentBackground, true);
+    setAutoFillBackground(false);
+}
+
+void RankPhotoCard::setPhoto(const QPixmap &p)
+{
+    photo = p;
+    update();
+}
+
+void RankPhotoCard::setUnlocked(const bool value)
+{
+    if (unlocked != value)
+    {
+        unlocked = value;
+        update();
+    }
+}
+
+bool RankPhotoCard::isUnlocked() const
+{
+    return unlocked;
+}
+
+QSize RankPhotoCard::sizeHint() const
+{
+    return QSize(120, 120);
+}
+
+void RankPhotoCard::mouseReleaseEvent(QMouseEvent *event)
+{
+    QWidget::mouseReleaseEvent(event);
+}
+
+void RankPhotoCard::paintEvent(QPaintEvent *)
+{
+    QPainter painter(this);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+    painter.setRenderHint(QPainter::SmoothPixmapTransform, true);
+
+    const QRectF inner = QRectF(rect()).adjusted(1.0, 1.0, -1.0, -1.0);
+
+    // Скруглённое фото погона внутри карточки звания
+    QPainterPath clip;
+    clip.addRoundedRect(inner, 6.0, 6.0);
+    painter.setClipPath(clip);
+    if (!photo.isNull())
+    {
+        // Срезаем внешнюю красную кромку исходного PNG: рамку карточки
+        // задаёт контейнер (серая у закрытых, красная у открытых званий).
+        const int crop_x = qMax(1, photo.width() / 48);
+        const int crop_y = qMax(1, photo.height() / 38);
+        const QRect src(crop_x, crop_y,
+                        qMax(1, photo.width() - 2 * crop_x),
+                        qMax(1, photo.height() - 2 * crop_y));
+        const QPixmap cropped = photo.copy(src);
+        const QPixmap shown = cropped.scaled(inner.size().toSize(),
+                                             Qt::KeepAspectRatioByExpanding,
+                                             Qt::SmoothTransformation);
+        const qreal source_y = qMax(0.0,
+            (shown.height() - inner.height()) / 2.0 - 17.0);
+        const QRectF source((shown.width() - inner.width()) / 2.0,
+                            source_y,
+                            inner.width(), inner.height());
+        painter.drawPixmap(inner, shown, source);
+    }
+    else
+    {
+        // Нет файла - нейтральная заглушка со звездой
+        QFont star_font = font();
+        star_font.setPointSizeF(22.0);
+        star_font.setBold(true);
+        painter.setFont(star_font);
+        painter.setPen(QColor(unlocked ? QStringLiteral("#E2231A")
+                                       : QStringLiteral("#3A414C")));
+        painter.drawText(inner, Qt::AlignCenter, QStringLiteral("★"));
+    }
+
+    // Закрытое звание не затемняется и не обесцвечивается: фото в оригинале
+    painter.setClipping(false);
+
+}
+//------------------------------------------------------------------------------
+// Имя и Фамилия курсанта в шапке удостоверения.
+// Источники по старшинству: driver_name из profile_history.json (его пишут и
+// лаунчер, и instructor.py), затем QSettings (переживает перезапись журнала),
+// затем Иван Петров. Инициалы для значка без класса: «ИП».
+//------------------------------------------------------------------------------
+QString MainWindow::profileDriverName() const
+{
+    const QString default_name = tr("Иван Петров");
+
+    const QString history_path = instructorAIDir() + QStringLiteral("/profile_history.json");
+    QFile f(history_path);
+    if (f.open(QIODevice::ReadOnly))
+    {
+        const QJsonDocument doc = QJsonDocument::fromJson(f.readAll());
+        f.close();
+        const QString saved = doc.object().value("driver_name").toString().trimmed();
+        if (!saved.isEmpty())
+        {
+            return saved;
+        }
+    }
+
+    QSettings settings(QSettings::IniFormat, QSettings::UserScope,
+                       QStringLiteral("MAGISTRAL"), QStringLiteral("Launcher"));
+    const QString stored = settings.value(QStringLiteral("profile/driver_name"))
+                               .toString().trimmed();
+    return stored.isEmpty() ? default_name : stored;
+}
+
+//------------------------------------------------------------------------------
+// Окно ввода Имени и Фамилии. Сохраняем в profile_history.json (driver_name,
+// остальные поля журнала не трогаем) и дублируем в QSettings. Если инструктор
+// в этот момент пишет журнал - повторяем запись после его завершения.
+//------------------------------------------------------------------------------
+void MainWindow::editProfileDriverName()
+{
+    bool ok = false;
+    const QString current = profileDriverName();
+    const QString entered = QInputDialog::getText(this, tr("Имя и Фамилия"),
+                                                  tr("Введите Имя и Фамилию:"),
+                                                  QLineEdit::Normal, current, &ok);
+    if (!ok)
+    {
+        return;
+    }
+
+    const QString name = entered.simplified();
+    if (name.isEmpty())
+    {
+        return;
+    }
+
+    // Резервная копия: instructor.py при следующем разборе сохранит её в журнал
+    QSettings settings(QSettings::IniFormat, QSettings::UserScope,
+                       QStringLiteral("MAGISTRAL"), QStringLiteral("Launcher"));
+    settings.setValue(QStringLiteral("profile/driver_name"), name);
+
+    if (instructorPending)
+    {
+        // Фоновый разбор рейса перезапишет журнал целиком - отложим запись
+        pendingDriverName = name;
+        paintProfileHeader();
+        return;
+    }
+
+    const QString history_path = instructorAIDir() + QStringLiteral("/profile_history.json");
+
+    QJsonObject history;
+    QFile f(history_path);
+    if (f.open(QIODevice::ReadOnly))
+    {
+        const QJsonDocument doc = QJsonDocument::fromJson(f.readAll());
+        f.close();
+        if (doc.isObject())
+        {
+            history = doc.object();
+        }
+    }
+
+    history.insert(QStringLiteral("driver_name"), name);
+
+    QSaveFile out(history_path);
+    if (out.open(QIODevice::WriteOnly))
+    {
+        out.write(QJsonDocument(history).toJson(QJsonDocument::Indented));
+        out.commit();
+    }
+
+    paintProfileHeader();
+}
+
+//------------------------------------------------------------------------------
+// Значок и строка «Текущее звание: ...» в шапке удостоверения.
+// Текущее звание определяют разблокированные погоны (как в галерее), а не
+// поле rank журнала - так значок и строка всегда совпадают с прогрессом.
+//------------------------------------------------------------------------------
+int MainWindow::profileRankLevel() const
+{
+    const int exp = qMax(0, profileHistory.value("exp").toInt(0));
+    return exp >= 3000 ? 3 : exp >= 1500 ? 2 : exp >= 500 ? 1 : 0;
+}
+
+void MainWindow::paintProfileHeader()
+{
+    const QString name = profileDriverName();
+    ui->lblProfileRank->setText(name);
+
+    const int level = profileRankLevel();
+
+    static const char *const ranks[4] = {
+        "Машинист без класса", "Машинист 3 класса", "Машинист 2 класса",
+        "Машинист 1 класса" };
+
+    // Квадратный значок с инициалами слева больше не нужен: Имя и Фамилия
+    // и строка «Текущее звание» выравниваются по левому краю карточки.
+    // Виджет скрыт, его текст не обновляется.
+    ui->lblRankEmblem->setVisible(false);
+
+    ui->lblProfileRankRole->hide();
+    if (auto *gallery_caption = ui->tab_profile->findChild<QLabel *>(
+            QStringLiteral("rankGalleryCaption")))
+    {
+        gallery_caption->setText(
+            tr("ТЕКУЩЕЕ ЗВАНИЕ: %1")
+                .arg(QString::fromUtf8(ranks[level]).toUpper()));
+    }
+
+    const int exp = qMax(0, profileHistory.value("exp").toInt(0));
+    if (profileExpProgressLabel && profileExpProgress)
+    {
+        profileExpProgressLabel->hide();
+        static const int thresholds[] = {500, 1500, 3000};
+        static const char *const titles[] = {"Машиниста 3 класса", "Машиниста 2 класса", "Машиниста 1 класса"};
+        if (level >= 3) {
+            if (profileExpLabel) profileExpLabel->setText(tr("Максимальное звание достигнуто"));
+            profileExpProgress->setValue(100);
+        } else {
+            const int start = level == 0 ? 0 : thresholds[level-1];
+            const int goal = thresholds[level];
+            if (profileExpLabel) profileExpLabel->setText(tr("%1 / %2 EXP до %3")
+                .arg(QLocale().toString(exp-start)).arg(QLocale().toString(goal-start))
+                .arg(QString::fromUtf8(titles[level])));
+            profileExpProgress->setValue(qBound(0, (exp-start)*100/(goal-start), 100));
+        }
+    }
+}
+
+
+//------------------------------------------------------------------------------
+// Вкладка «Профиль»: карточка курсанта, последний протокол ИИ-инструктора и
+// журнал поездок. Источник данных - deploy\ai\profile_history.json, который
+// переписывает instructor.py (ранг, накат, средний балл, протоколы рейсов).
+//------------------------------------------------------------------------------
+static QString jsonToText(const QJsonValue &v)
+{
+    if (v.isString())
+    {
+        return v.toString();
+    }
+    if (v.isDouble())
+    {
+        return QString::number(v.toDouble());
+    }
+    return QString();
+}
+
+void MainWindow::refreshProfile()
+{
+    // Разбор инструктора уже идёт: не перечитываем наполовину записанный журнал
+    if (instructorPending)
+    {
+        return;
+    }
+
+    const QString history_path = instructorAIDir() + QStringLiteral("/profile_history.json");
+
+    QJsonObject history;
+    QFile f(history_path);
+    if (f.open(QIODevice::ReadOnly))
+    {
+        const QByteArray raw = f.readAll();
+        f.close();
+        const QJsonDocument doc = QJsonDocument::fromJson(raw);
+        if (doc.isObject())
+        {
+            history = doc.object();
+        }
+    }
+    profileHistory = history;
+    if (!profileHistory.contains("exp")) profileHistory.insert("exp", 0);
+    QJsonArray normalizedTrips = profileHistory.value("trips").toArray();
+    for (int i = 0; i < normalizedTrips.size(); ++i)
+    {
+        QJsonObject trip = normalizedTrips[i].toObject();
+        if (!trip.contains("exp_delta"))
+        {
+            const int grade = trip.value("grade").toInt(1);
+            trip.insert("exp_delta", grade == 5 ? 250 : grade == 4 ? 150 : grade == 3 ? 50 : -100);
+            normalizedTrips[i] = trip;
+        }
+    }
+    profileHistory.insert("trips", normalizedTrips);
+
+    const int trips_total = history.value("trips_total").toInt(0);
+
+    // --- Шапка удостоверения: Имя и Фамилия, значок, строка текущего звания ---
+    paintProfileHeader();
+
+    // --- Индекс текущего звания (эмблема и лестница карьеры) ---
+    // Текущее звание определяют разблокированные погоны (как в галерее):
+    // Машинист без класса -> 3 класса -> 2 класса -> 1 класса.
+    // Так значок и строка «Текущее звание» совпадают с прогрессом.
+    const int rank_idx = profileRankLevel();
+
+    // --- Лестница карьеры в карточке курсанта ---
+    paintProfileCareer(rank_idx);
+
+    // --- История выездов: карточки-плашки вместо таблицы ---
+    // Каждый рейс - горизонтальная карточка с маршрутом, локомотивом,
+    // датой, накатом, макс. скоростью и крупным бейджем оценки.
+    // Полная запись рейса кладётся в Qt::UserRole - клик открывает протокол.
+    QJsonArray trips = history.value("trips").toArray();
+    ui->lwProfileJournal->clear();
+
+    int row = 0;
+    for (const QJsonValue &value : trips)
+    {
+        const QJsonObject trip = value.toObject();
+        auto *item = new QListWidgetItem(ui->lwProfileJournal);
+        item->setData(Qt::UserRole, trip);
+        QWidget *trip_card = buildTripCard(trip, row);
+        ui->lwProfileJournal->setItemWidget(item, trip_card);
+        trip_card->ensurePolished();
+        item->setSizeHint(QSize(0, qMax(72, trip_card->sizeHint().height())));
+        ++row;
+    }
+
+    // Пустая история - карточка-приглашение, а не чёрное поле.
+    // Как только появляется рейс - показываем карточки.
+    ui->profileJournalStack->setCurrentIndex(trips.isEmpty() ? 1 : 0);
+    ui->lblProfileJournalHint->hide();
+
+    // --- KPI-карточки под верхним блоком ---
+    int clean_epk = 0;
+    for (const QJsonValue &value : trips)
+    {
+        if (value.toObject().value("epk_trips").toInt(0) == 0)
+        {
+            ++clean_epk;
+        }
+    }
+    paintProfileKpi(clean_epk, trips_total);
+}
+
+//------------------------------------------------------------------------------
+// KPI-карточки: крупная белая цифра и подпись на единой тёмно-графитовой
+// подложке (#161A20) с тонкой нейтральной рамкой (#262C36).
+//------------------------------------------------------------------------------
+void MainWindow::paintProfileKpi(const int clean_epk, const int trips_total)
+{
+    struct Kpi
+    {
+        QFrame *frame;
+        QLabel *caption;
+        QLabel *value;
+        QString title;
+        QString text;
+        QString tooltip;
+    };
+
+    const bool has_trips = trips_total > 0;
+    const Kpi kpis[] = {
+        { ui->frmProfileKpi1, ui->lblProfileKpiCaptionDistance, ui->lblProfileKpiValueDistance,
+          tr("НАКОПЛЕНО ОПЫТА, EXP"),
+          QString::number(qMax(0, profileHistory.value("exp").toInt(0))),
+          tr("Опыт, накопленный по итогам оценок рейсов") },
+        { ui->frmProfileKpi2, ui->lblProfileKpiCaptionTrips, ui->lblProfileKpiValueTrips,
+          tr("ЗАВЕРШЕНО РЕЙСОВ"),
+          QString::number(trips_total),
+          tr("Рейсы, разобранные локальным ИИ-инструктором") },
+        { ui->frmProfileKpi3, ui->lblProfileKpiCaptionGrade, ui->lblProfileKpiValueGrade,
+          tr("СРЕДНИЙ БАЛЛ ИИ"),
+          has_trips ? QString::number(profileHistory.value("avg_grade").toDouble(0.0), 'f', 2)
+                    : QStringLiteral("—"),
+          tr("Средняя оценка ИИ-инструктора по журналу рейсов") },
+        { ui->frmProfileKpi4, ui->lblProfileKpiCaptionEpk, ui->lblProfileKpiValueEpk,
+          tr("РЕЙСОВ БЕЗ СРЫВОВ ЭПК"),
+          QString::number(clean_epk),
+          tr("Рейсы без срывов ЭПК и без превышений скорости") },
+    };
+
+    for (const Kpi &kpi : kpis)
+    {
+        kpi.caption->setText(kpi.title);
+        kpi.value->setText(kpi.text);
+        // Монохром: белые цифры, одинаковая тёмно-графитовая подложка и
+        // тонкая нейтральная рамка у всех четырёх карточек (QSS вкладки)
+        kpi.value->setStyleSheet(QStringLiteral(
+            "color:#FFFFFF; font-size:26px; font-weight:bold;"));
+        kpi.frame->setToolTip(kpi.tooltip);
+        kpi.frame->setStyleSheet(QString());
+        repolish(kpi.frame);
+    }
+}
+
+//------------------------------------------------------------------------------
+// Лестница карьеры машиниста в карточке курсанта: четыре ступени с требованиями.
+// Пройденные - зелёные, текущая - красный акцент MAGISTRAL, будущие - серые.
+//------------------------------------------------------------------------------
+void MainWindow::paintProfileCareer(const int rank_idx)
+{
+    Q_UNUSED(rank_idx)
+
+    // Значок, Имя и Фамилия и строка «Текущее звание» в шапке удостоверения
+    // (Б/К или инициалы без класса, 3 КЛ / 2 КЛ / 1 КЛ после разблокировки)
+    paintProfileHeader();
+
+    struct Step
+    {
+        QLabel *marker;
+        QLabel *name;
+        QLabel *req;
+    };
+    const Step steps[] = {
+        { ui->lblRankStep0Marker, ui->lblRankStep0Name, ui->lblRankStep0Req },
+        { ui->lblRankStep1Marker, ui->lblRankStep1Name, ui->lblRankStep1Req },
+        { ui->lblRankStep2Marker, ui->lblRankStep2Name, ui->lblRankStep2Req },
+        { ui->lblRankStep3Marker, ui->lblRankStep3Name, ui->lblRankStep3Req },
+    };
+    QFrame *const connectors[] = {
+        nullptr, ui->frmRankConnector1, ui->frmRankConnector2, ui->frmRankConnector3,
+    };
+
+    // Цвета: пройдено - зелёный, текущее - красный акцент, будущее - серый
+    const QString color_active = QStringLiteral("#E2231A");
+    const QString color_muted  = QStringLiteral("#5B6370");
+
+    for (int i = 0; i < 4; ++i)
+    {
+        QString marker_style;
+        QString name_style;
+        QString req_style;
+
+        if (i < rank_idx)
+        {
+            // Ступень пройдена
+            marker_style = QStringLiteral(
+                "QLabel{color:#0E1014; background-color:#7ABD8B; border-radius:10px;"
+                " font-size:11px; font-weight:bold;}");
+            name_style = QStringLiteral("color:#C9D1DC; font-size:14px; font-weight:600;");
+            req_style = QStringLiteral("color:#98A2B3; font-size:13px;");
+        }
+        else if (i == rank_idx)
+        {
+            // Текущее звание - красный акцент
+            marker_style = QStringLiteral(
+                "QLabel{color:#FFFFFF; background-color:#E2231A; border-radius:10px;"
+                " font-size:11px; font-weight:bold;}");
+            name_style = QStringLiteral("color:#E6E9EF; font-size:14px; font-weight:600;");
+            req_style = QStringLiteral("color:#C9D1DC; font-size:13px;");
+        }
+        else
+        {
+            // Будущее звание: пустой кружок и приглушённые подписи
+            marker_style = QStringLiteral(
+                "QLabel{border:1px solid #3A414C; border-radius:10px;"
+                " background-color:#0E1014;}");
+            name_style = QStringLiteral("color:#C9D1DC; font-size:14px; font-weight:600;");
+            req_style = QStringLiteral("color:#5B6370; font-size:13px;");
+        }
+
+        steps[i].marker->setStyleSheet(marker_style);
+        steps[i].marker->setText(i <= rank_idx ? QStringLiteral("✓") : QString());
+        steps[i].name->setStyleSheet(name_style);
+        steps[i].req->setStyleSheet(req_style);
+
+        if (connectors[i] != nullptr)
+        {
+            connectors[i]->setStyleSheet(QStringLiteral(
+                "background-color:%1;").arg(i <= rank_idx ? color_active : color_muted));
+        }
+    }
+
+    // --- Галерея званий: погоны, статусы и полоска прогресса ---
+    static const int goals[] = {500, 1500, 3000};
+    const int exp = qMax(0, profileHistory.value("exp").toInt(0));
+
+    for (int i = 0; i < 3; ++i)
+    {
+        const bool unlocked = exp >= goals[i];
+
+        if (rankPhotos[i] != nullptr)
+        {
+            rankPhotos[i]->setUnlocked(unlocked);
+        }
+        if (rankCards[i] != nullptr)
+        {
+            // Нейтральная рамка у закрытых званий, красный акцент - у открытых
+            rankCards[i]->setStyleSheet(unlocked
+                ? QStringLiteral("QFrame[rankCard=\"true\"]{background-color:#161920;"
+                                 " border:1px solid #E21A1A; border-radius:10px;}")
+                : QStringLiteral("QFrame[rankCard=\"true\"]{background-color:#161920;"
+                                 " border:1px solid #323948; border-radius:10px;}"));
+        }
+        if (rankStates[i] != nullptr)
+        {
+            rankStates[i]->setText(unlocked ? tr("ОТКРЫТО") : tr("ЗАКРЫТО"));
+            rankStates[i]->setStyleSheet(unlocked
+                ? QStringLiteral("color:#7ABD8B; font-size:12px; font-weight:bold;"
+                                 " background:transparent;")
+                : QStringLiteral("color:#E21A1A; font-size:12px; font-weight:bold;"
+                                 " background:transparent;"));
+        }
+        if (rankNames[i] != nullptr)
+        {
+            rankNames[i]->setStyleSheet(unlocked
+                ? QStringLiteral("color:#FFFFFF; font-size:14px; font-weight:600; background:transparent;")
+                : QStringLiteral("color:#FFFFFF; font-size:14px; font-weight:600; background:transparent;"));
+        }
+    }
+
+    // Полоска прогресса разблокировки: три равных сегмента по 33.3%.
+    // Заполнение внутри сегмента - доля выполнения условий текущей ступени
+    // (берётся самое слабое из трёх: рейсы, накат, средний балл). Сегмент
+    // начинает заполняться только после разблокировки предыдущего звания,
+    // поэтому 0 рейсов и 0 км дают строго 0%.
+    const int unlocked_level = profileRankLevel();
+    const int start_exp = unlocked_level == 0 ? 0 : goals[unlocked_level-1];
+    const double progress = unlocked_level >= 3 ? 100.0 :
+        qBound(0, (exp-start_exp)*100/(goals[unlocked_level]-start_exp), 100);
+
+    if (rankProgress != nullptr)
+    {
+        // При нулевом прогрессе убираем красный чанк из стиля целиком:
+        // полоска рисуется только тёмно-серым фоном
+        rankProgress->setStyleSheet(
+            qRound(progress) <= 0
+                ? QStringLiteral("QProgressBar{background-color:#232730; border:0;"
+                                 " border-radius:4px;}"
+                                 "QProgressBar::chunk{background-color:transparent;"
+                                 " border-radius:0px;}")
+                : QStringLiteral("QProgressBar{background-color:#232730; border:0;"
+                                 " border-radius:4px;}"
+                                 "QProgressBar::chunk{background-color:#E2231A;"
+                                 " border-radius:0px;}"));
+        rankProgress->setValue(qRound(progress));
+    }
+}
+
+//------------------------------------------------------------------------------
+// Карточка рейса в «Истории выездов»: маршрут, локомотив, дата, накат,
+// макс. скорость и крупный бейдж оценки справа. Плашка - QPushButton:
+// клик по ней открывает полный протокол ИИ-инструктора за этот рейс.
+//------------------------------------------------------------------------------
+QWidget *MainWindow::buildTripCard(const QJsonObject &trip, const int row)
+{
+    const int raw_grade = trip.value("grade").toInt(0);
+    const int trip_grade = raw_grade > 0 ? qBound(2, raw_grade, 5) : 0;
+
+    // Дата рейса
+    QString when = trip.value("started_at").toString();
+    QDateTime dt = QDateTime::fromString(when, Qt::ISODateWithMs);
+    if (!dt.isValid())
+    {
+        dt = QDateTime::fromString(when, Qt::ISODate);
+    }
+    if (dt.isValid())
+    {
+        when = dt.toString(QStringLiteral("dd.MM.yyyy  HH:mm"));
+    }
+
+    // Локомотив: «ТУ10-001»
+    const QString loco = trip.value("locomotive").toString().isEmpty()
+                             ? QStringLiteral("ТУ10")
+                             : trip.value("locomotive").toString();
+    QString loco_id = trip.value("loco_id").toString();
+    if (loco_id.isEmpty())
+    {
+        loco_id = loco + QStringLiteral("-001");
+    }
+
+    // Сценарий (маршрут) и станция
+    QString scenario = trip.value("scenario_title").toString();
+    if (scenario.isEmpty())
+    {
+        scenario = trip.contains("trip_id") ? tr("Учебный рейс") : tr("Демонстрационный рейс");
+    }
+    const QString station = trip.value("station").toString();
+
+    const double distance_km = trip.value("distance_m").toDouble() / 1000.0;
+    const double max_speed = trip.value("max_speed_kmh").toDouble();
+    const int epk = trip.value("epk_trips").toInt(0);
+    const int overs = trip.value("overspeed_count").toInt(0);
+
+    // Плашка-карточка: дочерние QLabel не перехватывают клик, его получает кнопка
+    auto *card = new QPushButton(ui->lwProfileJournal);
+    card->setObjectName(QStringLiteral("tripCard"));
+    card->setCursor(Qt::PointingHandCursor);
+    card->setFocusPolicy(Qt::NoFocus);
+    card->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    card->setMinimumHeight(72);
+    if (!station.isEmpty())
+    {
+        card->setToolTip(station);
+    }
+
+    auto *layout = new QHBoxLayout(card);
+    layout->setContentsMargins(20, 9, 20, 9);
+    layout->setSpacing(18);
+
+    // Левая колонка: сценарий, локомотив, станция и дата
+    auto *text_col = new QVBoxLayout();
+    text_col->setSpacing(2);
+
+    auto *title = new QLabel(scenario, card);
+    title->setStyleSheet(QStringLiteral(
+        "color:#E6E9EF; font-size:14px; font-weight:bold;"
+        " background:transparent; border:none;"));
+    text_col->addWidget(title);
+
+    QString sub_text = loco_id;
+    if (!station.isEmpty())
+    {
+        sub_text += QStringLiteral("  ·  ") + station;
+    }
+    if (!when.isEmpty())
+    {
+        sub_text += QStringLiteral("  ·  ") + when;
+    }
+    auto *sub = new QLabel(sub_text, card);
+    sub->setStyleSheet(QStringLiteral(
+        "color:#98A2B3; font-size:13px; background:transparent; border:none;"));
+    text_col->addWidget(sub);
+
+    layout->addLayout(text_col, 1);
+
+    // Показатели рейса: опыт, накат, макс. скорость, ЭПК/превышения
+    auto makeStat = [card](const QString &caption, const QString &value,
+                           const QString &value_color = QStringLiteral("#E6E9EF")) -> QLayout *
+    {
+        auto *col = new QVBoxLayout();
+        col->setSpacing(1);
+
+        auto *val = new QLabel(value, card);
+        val->setMinimumWidth(96);
+        val->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+        val->setStyleSheet(QStringLiteral(
+            "color:%1; font-size:14px; font-weight:bold;"
+            " background:transparent; border:none;")
+                               .arg(value_color));
+        col->addWidget(val);
+
+        auto *cap = new QLabel(caption, card);
+        cap->setMinimumWidth(96);
+        cap->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+        cap->setStyleSheet(QStringLiteral(
+            "color:#98A2B3; font-size:13px; background:transparent; border:none;"));
+        col->addWidget(cap);
+
+        return col;
+    };
+
+    // EXP вынесен из бейджа оценки в отдельную колонку перед накатом:
+    // положительное значение - зелёным, отрицательное - красным.
+    const int default_exp_delta = raw_grade == 5 ? 250 : raw_grade == 4 ? 150
+                                                               : raw_grade == 3 ? 50 : -100;
+    const int exp_delta = trip.contains("exp_delta")
+                              ? trip.value("exp_delta").toInt(default_exp_delta)
+                              : default_exp_delta;
+    const QString exp_color = exp_delta > 0 ? QStringLiteral("#7ABD8B")
+                              : exp_delta < 0 ? QStringLiteral("#E2231A")
+                                              : QStringLiteral("#E6E9EF");
+    const QString exp_text = QStringLiteral("%1%2")
+                                 .arg(exp_delta > 0 ? QStringLiteral("+") : QString())
+                                 .arg(exp_delta);
+    layout->addLayout(makeStat(tr("ОПЫТ, EXP"), exp_text, exp_color));
+    layout->addLayout(makeStat(tr("НАКАТ, КМ"), QString::number(distance_km, 'f', 2)));
+    layout->addLayout(makeStat(tr("МАКС. СКОРОСТЬ"),
+                               tr("%1 км/ч").arg(max_speed, 0, 'f', 1)));
+    layout->addLayout(makeStat(tr("ЭПК / ПРЕВЫШ."),
+                               QStringLiteral("%1 / %2").arg(epk).arg(overs)));
+
+    // Крупный бейдж оценки справа: только цифра (или «—») по центру квадрата,
+    // цвет зависит от балла.
+    const QString grade_color = trip_grade >= 5 ? QStringLiteral("#7ABD8B")
+                              : trip_grade == 2 ? QStringLiteral("#E2231A")
+                                                : QStringLiteral("#E6E9EF");
+    auto *badge = new QLabel(trip_grade > 0 ? QString::number(trip_grade)
+                                            : QStringLiteral("—"), card);
+    badge->setFixedSize(56, 56);
+    badge->setAlignment(Qt::AlignCenter);
+    badge->setStyleSheet(QStringLiteral(
+        "QLabel{color:%1; background-color:#0E1014; border:2px solid %1;"
+        " border-radius:12px; font-size:26px; font-weight:bold; padding:0px;}").arg(grade_color));
+    badge->setToolTip(trip.value("grade_title").toString());
+    layout->addWidget(badge, 0, Qt::AlignVCenter);
+
+    // Клик по карточке - сразу полный протокол этого рейса
+    connect(card, &QPushButton::clicked, this, [this, row]()
+    {
+        QListWidgetItem *item = ui->lwProfileJournal->item(row);
+        if (item == nullptr)
+        {
+            return;
+        }
+        ui->lwProfileJournal->setCurrentItem(item);
+        slotProfileJournalSelected();
+    });
+
+    return card;
+}
+
+//------------------------------------------------------------------------------
+// Карточка протокола: крупная оценка, бейджи-индикаторы и RichText-разбор
+// ИИ-инструктора. Вызывается и для последнего рейса, и для выбранного в
+// журнале. Пустой trip - приветственная памятка курсанта до первого рейса.
+//------------------------------------------------------------------------------
+void MainWindow::showProfileReport(const QJsonObject &trip)
+{
+    // Цвета состояний бейджей: зелёный - норма, красный - нарушение,
+    // серый - нет данных
+    const QString color_ok   = QStringLiteral("#7ABD8B");
+    const QString color_bad  = QStringLiteral("#E2231A");
+    const QString color_none = QStringLiteral("#98A2B3");
+
+    const int grade = trip.contains("grade") ? qBound(2, trip.value("grade").toInt(2), 5) : 0;
+    const QString grade_title = trip.value("grade_title").toString();
+    const bool detail = trip.contains("metrics");   // разбор из журнала: есть разбор
+
+    const QJsonObject metrics = trip.value("metrics").toObject();
+    const bool has_metrics = !metrics.isEmpty();
+
+    // --- Сводка: пробег, макс. скорость и балл за рейс ---
+    const QString lead = tr("Пробег %1 · макс. %2 км/ч · балл %3/100")
+                             .arg(QStringLiteral("%1 км").arg(metrics.value("distance_m").toDouble() / 1000.0, 0, 'f', 2),
+                                  QString::number(metrics.value("max_speed_kmh").toDouble(), 'f', 1),
+                                  QString::number(trip.value("score").toDouble(0.0), 'f', 1));
+
+    // Дата рейса - под заголовком окна
+    const QString when = trip.value("started_at").toString();
+    QDateTime dt = QDateTime::fromString(when, Qt::ISODateWithMs);
+    if (!dt.isValid())
+    {
+        dt = QDateTime::fromString(when, Qt::ISODate);
+    }
+    const QString when_text = dt.isValid()
+                                  ? dt.toString(QStringLiteral("dd.MM.yyyy  HH:mm"))
+                                  : QString();
+
+    // --- RichText-разбор: QtRichText понимает лишь подмножество CSS, поэтому
+    // разделы - таблицы (плашка + заголовок), маркеры - цветные «•», отступы -
+    // неразрывные пробелы, разделитель - <hr>. ---
+    QString html = QStringLiteral("<div style='font-family:Segoe UI; font-size:13px;'>");
+
+    // Шапка: крупная оценка слева и сводка справа - одной таблицей
+    const QString grade_color = grade == 5 ? color_ok
+                              : grade == 2 ? color_bad
+                                           : QStringLiteral("#E6E9EF");
+    const int exp_delta = trip.value("exp_delta").toInt(0);
+    const QString exp_text = QStringLiteral("%1%2 EXP")
+        .arg(exp_delta > 0 ? QStringLiteral("+") : QString())
+        .arg(exp_delta);
+    const QString grade_border = QStringLiteral("#2A303D");
+    html += QStringLiteral(
+        "<table width='100%' cellspacing='0' cellpadding='0'><tr>"
+        "<td width='68' valign='middle'><table width='52' height='52' cellspacing='0' cellpadding='4' "
+        "style='background-color:#161920;border:1px solid %1;border-radius:10px;'><tr><td align='center'>"
+        "<p style='color:%2; font-size:22pt; margin:0;'>%3</p></td></tr></table></td>"
+        "<td valign='middle' style='padding-left:14px;'>"
+        "<p style='color:#E6E9EF; font-size:16px; font-weight:bold; margin:0;'>%4</p>"
+        "<p style='color:#9AA3B2; font-size:12px; margin:3px 0;'>%5</p>"
+        "<p style='color:#E6E9EF; font-size:12px; font-weight:bold; margin:4px 0 0 0;'>%6</p>"
+        "</td></tr></table>")
+        .arg(grade_border, grade_color,
+             grade > 0 ? QString::number(grade) : QStringLiteral("—"),
+             (grade_title.isEmpty() ? tr("Разбор рейса") : grade_title).toHtmlEscaped(),
+             lead.toHtmlEscaped(), exp_text.toHtmlEscaped());
+
+    const int epk = metrics.value("epk_trips").toInt(0);
+    const int overs = metrics.value("overspeed_count").toInt(0);
+
+    const double distance_km = metrics.value("distance_m").toDouble() / 1000.0;
+    const double max_speed = metrics.value("max_speed_kmh").toDouble();
+    const int overspeed_seconds = metrics.value("overspeed_sec").toInt(0);
+    QString conclusion;
+    if (!has_metrics)
+    {
+        conclusion = tr("Подробные показатели рейса пока недоступны. Протокол содержит оценку и запись из журнала.");
+    }
+    else if (grade >= 4 && overs == 0 && epk == 0)
+    {
+        conclusion = tr("Рейс пройден уверенно: пробег %1 км, максимальная скорость %2 км/ч, без превышений скорости и срывов ЭПК.")
+                         .arg(distance_km, 0, 'f', 2).arg(max_speed, 0, 'f', 1);
+    }
+    else
+    {
+        conclusion = tr("Поездка: %1 км, максимальная скорость %2 км/ч; превышений скорости — %3, срывов ЭПК — %4 (время превышения %5 с). Рекомендуется отработать отмеченные нарушения перед следующим выездом.")
+                         .arg(distance_km, 0, 'f', 2).arg(max_speed, 0, 'f', 1)
+                         .arg(overs).arg(epk).arg(overspeed_seconds);
+    }
+    html += QStringLiteral(
+        "<p style='color:#7D8594;font-size:11px;font-weight:bold;letter-spacing:1px;"
+        "margin:16px 0 6px 0;'>%1</p><p style='color:#E5E9F0;font-size:13px;margin:0;'>%2</p>")
+        .arg(tr("ЗАКЛЮЧЕНИЕ ИНСТРУКТОРА"), conclusion.toHtmlEscaped());
+
+    html += QStringLiteral("</div>");
+
+    // Полный разбор - в аккуратном модальном окне поверх лаунчера
+    showProfileReportDialog(html, when_text);
+}
+
+//------------------------------------------------------------------------------
+// Диалог полного разбора ИИ-инструктора: тёмная карточка в стиле MAGISTRAL,
+// RichText-разбор, кнопка «Закрыть». Открывается по клику на карточку
+// рейса в «Истории выездов».
+//------------------------------------------------------------------------------
+void MainWindow::showProfileReportDialog(const QString &html, const QString &when_text)
+{
+    auto *overlay = new QFrame(this);
+    overlay->setObjectName(QStringLiteral("profileReportOverlay"));
+    overlay->setAttribute(Qt::WA_StyledBackground, true);
+    overlay->setGeometry(rect());
+    overlay->setFocusPolicy(Qt::StrongFocus);
+    overlay->installEventFilter(this);
+    overlay->setStyleSheet(QStringLiteral(
+        "QFrame#profileReportOverlay{background-color:rgba(8,10,14,0.78);}"
+        "QFrame#profileReportCard{background-color:#13161D;border:1px solid #262B36;border-radius:12px;}"
+        "QTextBrowser#profileReportText{background:transparent;border:none;color:#E6E9EF;}"
+        "QPushButton#profileReportClose{background-color:#1F242E;color:#FFFFFF;"
+        "border:1px solid #353D4D;border-radius:8px;padding:8px 20px;font-weight:600;}"
+        "QPushButton#profileReportClose:hover{background-color:#262C38;border-color:#0077FF;}"));
+    auto *overlay_layout = new QVBoxLayout(overlay);
+    overlay_layout->setContentsMargins(24, 20, 24, 20);
+    overlay_layout->setAlignment(Qt::AlignCenter);
+    auto *card = new QFrame(overlay);
+    card->setObjectName(QStringLiteral("profileReportCard"));
+    card->setFixedWidth(qMin(560, qMax(320, width() - 48)));
+    card->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Maximum);
+    auto *layout = new QVBoxLayout(card);
+    layout->setContentsMargins(28, 24, 28, 24);
+    layout->setSpacing(16);
+
+    auto *caption = new QLabel(tr("ПРОТОКОЛ ИИ-ИНСТРУКТОРА"), card);
+    caption->setStyleSheet(QStringLiteral(
+        "color:#FFFFFF; font-size:13px; font-weight:bold; letter-spacing:0.5px;"));
+
+    auto *tag = new QLabel(when_text.isEmpty() ? QString()
+                                               : tr("Рейс от %1").arg(when_text), card);
+    tag->setStyleSheet(QStringLiteral("color:#9AA3B2; font-size:12px;"));
+
+    auto *header = new QHBoxLayout();
+    header->setSpacing(10);
+    header->addWidget(caption);
+    header->addWidget(tag);
+    header->addStretch(1);
+    auto *cross = new QPushButton(QStringLiteral("×"), card);
+    cross->setFixedSize(32, 32);
+    cross->setCursor(Qt::PointingHandCursor);
+    cross->setStyleSheet(QStringLiteral(
+        "QPushButton{color:#98A2B3;background:transparent;border:none;font-size:22px;}"
+        "QPushButton:hover{color:#FFFFFF;background:#262C38;border-radius:6px;}"));
+    header->addWidget(cross);
+    layout->addLayout(header);
+
+    auto *browser = new QTextBrowser(card);
+    browser->setObjectName(QStringLiteral("profileReportText"));
+    browser->setOpenLinks(false);
+    browser->setOpenExternalLinks(false);
+    browser->setReadOnly(true);
+    browser->setFrameShape(QFrame::NoFrame);
+    browser->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    browser->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    browser->document()->setDocumentMargin(0);
+    browser->setHtml(html);
+    browser->setMinimumHeight(0);
+    browser->setMaximumHeight(qMax(220, qMin(420, height() - 180)));
+    layout->addWidget(browser);
+
+    auto *buttons = new QHBoxLayout();
+    buttons->setContentsMargins(0, 4, 0, 0);
+    buttons->addStretch(1);
+    auto *close = new QPushButton(tr("Закрыть"), card);
+    close->setObjectName(QStringLiteral("profileReportClose"));
+    close->setCursor(Qt::PointingHandCursor);
+    close->setStyleSheet(QStringLiteral(
+        "QPushButton{background:#1E222B;color:#FFFFFF;border:1px solid #2F3542;"
+        "border-radius:8px;padding:8px 22px;font-size:13px;font-weight:600;}"
+        "QPushButton:hover{background:#262B36;border-color:#404859;}"));
+    connect(close, &QPushButton::clicked, overlay, &QWidget::deleteLater);
+    connect(cross, &QPushButton::clicked, overlay, &QWidget::deleteLater);
+    buttons->addWidget(close);
+    layout->addLayout(buttons);
+
+    browser->document()->adjustSize();
+    const int content_height = browser->document()->size().height();
+    const int available_browser_height = qMax(160, qMin(300, height() - 220));
+    browser->setFixedHeight(qBound(160, content_height + 22,
+                                   available_browser_height));
+    card->adjustSize();
+    overlay_layout->addWidget(card);
+    overlay->show();
+    overlay->raise();
+    overlay->setFocus();
+}
+
+//------------------------------------------------------------------------------
+// Клик по карточке журнала: открывается модальное окно с полным разбором
+// ИИ-инструктора именно за этот рейс. Записи журнала не пересчитываются.
+//------------------------------------------------------------------------------
+void MainWindow::slotProfileJournalSelected()
+{
+    QListWidgetItem *item = ui->lwProfileJournal->currentItem();
+    if (!item)
+    {
+        return;
+    }
+
+    const QVariant stored = item->data(Qt::UserRole);
+    if (!stored.isValid())
+    {
+        return;
+    }
+
+    // Полный разбор ИИ-инструктора - в отдельном окне
+    showProfileReport(stored.toJsonObject());
+}
+
+//------------------------------------------------------------------------------
+// Разбор последнего рейса ИИ-инструктором: тихий фоновый Python
+// (deploy\ai\instructor.py). Оценка и журнал мгновенные, локальные; скрипт
+// сам атомарно пишет profile_history.json.
+//------------------------------------------------------------------------------
+void MainWindow::runInstructor(const bool show_tab)
+{
+    if (instructorProc.state() != QProcess::NotRunning)
+    {
+        // Перезапуск в процессе разбора: завершаем старый и ставим новый
+        instructorProc.kill();
+        instructorProc.waitForFinished(1000);
+    }
+
+    startInstructorProcess();
+
+    if (show_tab)
+    {
+        ui->twMain->setCurrentWidget(ui->tab_profile);
+        // Данные подтянутся сразу после завершения процесса (slotInstructorFinished)
+        refreshProfile();
+    }
+}
+
+void MainWindow::startInstructorProcess()
+{
+    const QString ai_dir = instructorAIDir();
+    const QString script = ai_dir + QStringLiteral("/instructor.py");
+    QString python = radioPythonExecutable();
+#ifdef Q_OS_WIN
+    if (python.endsWith(QStringLiteral("python.exe"), Qt::CaseInsensitive))
+    {
+        const QString pythonw = python.left(python.size() - 10) + QStringLiteral("pythonw.exe");
+        if (QFileInfo::exists(pythonw)) python = pythonw;
+    }
+#endif
+
+    if (!QFileInfo::exists(script))
+    {
+        instructorLog(ai_dir, QStringLiteral("script not found: %1").arg(script));
+        refreshProfile();
+        return;
+    }
+
+    instructorPending = true;
+    configureQuietProcess(instructorProc);
+    instructorProc.setProgram(python);
+    // --no-llm не передаём: instructor.py сам ограничивает LLM коротким
+    // таймаутом (4 с) и работает в фоне, экспертный разбор от LLM не зависит.
+    instructorProc.setArguments(QStringList() << QStringLiteral("-u")
+                                              << script
+                                              << QStringLiteral("--quiet"));
+    instructorProc.setWorkingDirectory(ai_dir);
+    instructorProc.start();
+
+    if (!instructorProc.waitForStarted(5000))
+    {
+        instructorPending = false;
+        instructorLog(ai_dir, QStringLiteral("python start failed: %1")
+                                  .arg(instructorProc.errorString()));
+        refreshProfile();
+    }
+}
+
+//------------------------------------------------------------------------------
+// Фоновый разбор рейса завершён (сразу после закрытия симулятора):
+// гарантированное перечитывание журнала и KPI вкладки «Профиль».
+//------------------------------------------------------------------------------
+void MainWindow::slotInstructorFinished(int exitCode, QProcess::ExitStatus exitStatus)
+{
+    Q_UNUSED(exitStatus)
+    instructorPending = false;
+
+    // Имя, введённое во время разбора рейса: инструктор уже переписал журнал,
+    // теперь дописываем driver_name в свежую версию
+    if (!pendingDriverName.isEmpty())
+    {
+        const QString name = pendingDriverName;
+        pendingDriverName.clear();
+        const QString history_path = instructorAIDir() + QStringLiteral("/profile_history.json");
+        QJsonObject history;
+        QFile f(history_path);
+        if (f.open(QIODevice::ReadOnly))
+        {
+            const QJsonDocument doc = QJsonDocument::fromJson(f.readAll());
+            f.close();
+            if (doc.isObject())
+            {
+                history = doc.object();
+            }
+        }
+        history.insert(QStringLiteral("driver_name"), name);
+        QSaveFile out(history_path);
+        if (out.open(QIODevice::WriteOnly))
+        {
+            out.write(QJsonDocument(history).toJson(QJsonDocument::Indented));
+            out.commit();
+        }
+    }
+
+    refreshProfile();
+
+    // Вкладка «Профиль» открыта - сразу показываем свежие данные
+    if (ui->twMain->currentWidget() == ui->tab_profile)
+    {
+        showProfileReport(ui->lwProfileJournal->currentItem() == nullptr
+                              ? QJsonObject()
+                              : ui->lwProfileJournal->currentItem()->data(Qt::UserRole).toJsonObject());
+    }
+
+    if (exitCode != 0)
+    {
+        instructorLog(instructorAIDir(), QStringLiteral("instructor exit code %1").arg(exitCode));
+    }
+}
+
+//------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
 void MainWindow::closeEvent(QCloseEvent *event)
 {
+    // Сервис дежурного завершается корректно: пишем kill-файл в реальный
+    // каталог deploy\ai (рядом с radio_dsp.py, а не в routes\ai) и
+    // останавливаем управляемый процесс, если он был запущен лаунчером.
+    {
+        const QString ai_dir = radioAIDir();
+        const QString kill_path = ai_dir + QStringLiteral("/radio_service_kill");
+        const QString pid_path = ai_dir + QStringLiteral("/radio_dsp.pid");
+
+        if (radioPidAlive(pid_path) || radioProc.state() != QProcess::NotRunning)
+        {
+            QFile kill(kill_path);
+            if (kill.open(QIODevice::WriteOnly | QIODevice::Truncate))
+            {
+                kill.write(QDateTime::currentDateTime().toString(Qt::ISODate).toUtf8());
+                kill.close();
+            }
+            stopRadioService();
+
+            // Даём сервису до 3000 мс убрать свои файлы состояния и выйти,
+            // но не подвешиваем закрытие лаунчера, если он уже завершился.
+            for (int i = 0; i < 30 && radioPidAlive(pid_path); ++i)
+            {
+                QThread::msleep(100);
+            }
+        }
+
+        // Если сервис уже не работает, kill-файл не должен остаться
+        // следующей сессии «в наследство».
+        if (!radioPidAlive(pid_path))
+        {
+            QFile::remove(kill_path);
+        }
+    }
+
     if (simulatorProc.state() == QProcess::ProcessState::Running)
     {
-        if (terminateProcess(&simulatorProc))
-        {
-            event->accept();
-            return;
-        }
-        else
-        {
-            event->ignore();
-            return;
-        }
+        // Не блокируем закрытие окна навсегда: terminateProcess уже пытается
+        // завершить штатно и убить процесс по таймауту.
+        terminateProcess(&simulatorProc);
     }
 
     event->accept();
@@ -2329,16 +5585,16 @@ bool MainWindow::terminateProcess(QProcess *proc) const
         return false;
     }
 
-    // РџРѕСЃС‹Р»Р°РµРј РїСЂРѕС†РµСЃСЃСѓ SIGTERM
+    // Посылаем процессу SIGTERM
     proc->terminate();
 
-    // Р•СЃР»Рё РѕРЅ РЅРµ Р·Р°РІРµСЂС€РёР»СЃСЏ
+    // Если он не завершился
     if (!proc->waitForFinished(PROC_WAIT_TIMEOUT))
     {
-        // РџРѕСЃС‹Р»Р°РµРј SIGKILL
+        // Посылаем SIGKILL
         proc->kill();
 
-        // Р–РґРµРј Р·Р°РІРµСЂС€РµРЅРёСЏ
+        // Ждем завершения
         return proc->waitForFinished(PROC_WAIT_TIMEOUT);
     }
 

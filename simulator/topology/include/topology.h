@@ -55,6 +55,9 @@ public:
                     double backward_m, double forward_m,
                     profile_segments_t &out) const;
 
+    /// Найти траекторию по имени (nullptr - не найдена)
+    Trajectory* getTrajectory(const QString& traj_name) const;
+
     /// Шаг симуляции
     void step(double t, double dt);
 

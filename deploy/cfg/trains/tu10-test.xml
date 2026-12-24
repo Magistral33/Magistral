@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+
+	<Common>
+		<ChargingPressure>0.5</ChargingPressure>
+		<InitMainResPressure>0.8</InitMainResPressure>
+		<NoAir>0</NoAir>
+		<Title>ТУ10М-001 (им. Фадеева)</Title>
+		<Description>ТУ10 на собственном модуле tu10-head + наша геометрия/анимации</Description>
+	</Common>
+
+	<Vehicle>
+		<ModuleDir>tu10</ModuleDir>
+		<Module>tu10-head</Module>
+		<ModuleConfigDir>tu10-head</ModuleConfigDir>
+		<ModuleConfig>tu10-001</ModuleConfig>
+		<IsOrientationForward>1</IsOrientationForward>
+		<Count>1</Count>
+		<PayloadCoeff>0</PayloadCoeff>
+	</Vehicle>
+
+	<!-- Холодный запуск тепловоза ТУ10.
+	     QuickStartEnabled = 0: только честный запуск по инструкции
+	     (X - сброс контроллера, а не отладочный пуск дизеля).
+	     Поставьте 1 только для отладки движения без прогрева. -->
+	<ColdStart>
+		<QuickStartEnabled>0</QuickStartEnabled>
+	</ColdStart>
+
+</Config>

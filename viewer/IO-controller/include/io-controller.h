@@ -38,6 +38,9 @@ public:
     /// Обработка мышиного ввода
     void mouseInputProcess(io_control_input_t input, uint32_t button, bool is_pressed);
 
+    /// Сбросить все нажатые кнопки (отпускание мыши вне органа управления)
+    void releaseButtons(uint32_t button);
+
 signals:
 
     void sigSendVehicleControlCommand(const QByteArray &data);

@@ -50,6 +50,10 @@ public:
     /// Контроллер ввода/вывода
     std::vector<IOController *> io_controls = {nullptr};
 
+    /// Последние аналоговые сигналы транспорта (для подсказок органов управления,
+    /// например названия позиции крана машиниста 395)
+    std::vector<float> last_signals = {};
+
     void step(float t, float dt);
     void step(float t, float dt, std::vector<float> *server_signals);
 

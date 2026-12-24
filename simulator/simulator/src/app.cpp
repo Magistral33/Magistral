@@ -107,7 +107,7 @@ bool AppCore::notify(QObject *receiver, QEvent *event)
     }
     catch (std::exception &ex)
     {
-        QString msg = QString("Error %1 sending event %2 to object %4 (%4)")
+        QString msg = QString("Error %1 sending event %2 to object %3 (%4)")
                 .arg(ex.what())
                 .arg(typeid (*event).name())
                 .arg(qPrintable(receiver->objectName()))
@@ -117,7 +117,7 @@ bool AppCore::notify(QObject *receiver, QEvent *event)
     }
     catch (...)
     {
-        QString msg = QString("Error %1 sending event %2 to object %4 (%4)")
+        QString msg = QString("Error %1 sending event %2 to object %3 (%4)")
                 .arg("<unknown>")
                 .arg(typeid (*event).name())
                 .arg(qPrintable(receiver->objectName()))

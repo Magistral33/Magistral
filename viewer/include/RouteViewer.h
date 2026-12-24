@@ -78,6 +78,10 @@ private:
 
     void overrideSettingsByCommandLine(int argc, char* argv[]);
 
+    /// Резервный запуск сервиса ДСП (deploy\ai\radio_dsp.py), если он ещё не
+    /// активен: лаунчер мог не успеть его поднять. Тихий фон без консоли.
+    void ensureRadioService();
+
     void initVsgOptions();
     void initWindowTraits();
 

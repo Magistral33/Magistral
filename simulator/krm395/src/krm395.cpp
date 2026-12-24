@@ -216,29 +216,27 @@ void BrakeCrane395::load_config(CfgReader &cfg)
 void BrakeCrane395::stepKeysControl(double t, double dt)
 {
     Q_UNUSED(t)
+    Q_UNUSED(dt)
 
-    if (getKeyState(pressed_keys, KEY_Semicolon))
-    {
-        if (!decTimer->isStarted())
-            decTimer->start();
-    }
-    else
-    {
-        decTimer->stop();
-    }
+    // Пошаговое переключение рукоятки: ; - шаг вниз, ' - шаг вверх.
+    // Одно нажатие = ровно одна позиция (фронт нажатия, без автоповтора),
+    // чтобы рукоятка не проскакивала при удержании клавиши.
+    static bool prev_dec = false;
+    static bool prev_inc = false;
 
-    if (getKeyState(pressed_keys, KEY_Quote))
+    bool cur_dec = getKeyState(pressed_keys, KEY_Semicolon);
+    if (cur_dec && !prev_dec)
     {
-        if (!incTimer->isStarted())
-            incTimer->start();
+        setHandlePosition(handle_pos - 1);   // шаг вниз, упирается в POS_I
     }
-    else
-    {
-        incTimer->stop();
-    }
+    prev_dec = cur_dec;
 
-    incTimer->step(t, dt);
-    decTimer->step(t, dt);
+    bool cur_inc = getKeyState(pressed_keys, KEY_Quote);
+    if (cur_inc && !prev_inc)
+    {
+        setHandlePosition(handle_pos + 1);   // шаг вверх, упирается в POS_VI
+    }
+    prev_inc = cur_inc;
 
     if (isModifier(pressed_keys, MODIFIER_OnlyAlt))
     {

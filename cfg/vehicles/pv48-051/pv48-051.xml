@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+	<Vehicle>
+
+		<!-- Empty mass, kg. Estimate for an 11.2 m narrow-gauge carriage. -->
+		<EmptyMass>12000</EmptyMass>
+		<PayloadMass>4000</PayloadMass>
+
+		<!-- Coupler-to-coupler length, m. This is NOT the body size:
+		     the body spans 11.2 m but the end vestibules stick out past it,
+		     and the engine uses this value to space coupled vehicles.
+		     11.2 made the carriage overlap the locomotive. -->
+		<Length>12.6</Length>
+
+		<!-- Wheel diameter, m. Same 750 mm gauge as the TU10. -->
+		<WheelDiameter>0.6</WheelDiameter>
+
+		<NumAxis>2</NumAxis>
+		<WheelInertia>30.0</WheelInertia>
+
+		<!-- Running resistance: same class as the existing passenger car. -->
+		<MainResist>passcar</MainResist>
+
+		<SoundDir>pass</SoundDir>
+
+		<!-- Brake system: same modules as the existing vehicles. -->
+		<BrakepipeLeak>3e-6</BrakepipeLeak>
+
+		<CouplingModule>sa3</CouplingModule>
+		<CouplingConfig>sa3</CouplingConfig>
+
+		<AirDistModule>vr242</AirDistModule>
+		<AirDistConfig>vr242</AirDistConfig>
+
+		<ElectroAirDistModule>evr305</ElectroAirDistModule>
+		<ElectroAirDistConfig>evr305</ElectroAirDistConfig>
+
+		<SupplyReservoirVolume>0.078</SupplyReservoirVolume>
+		<SupplyReservoirLeak>1e-6</SupplyReservoirLeak>
+
+		<BrakepipeAnglecockConfig>pneumo-anglecock-BP</BrakepipeAnglecockConfig>
+
+		<BrakepipeHoseModule>hose369a</BrakepipeHoseModule>
+		<BrakepipeHoseConfig>pneumo-hose-BP369a-passcar</BrakepipeHoseConfig>
+
+		<BrakeMechConfig>carbrakes-mech-composite</BrakeMechConfig>
+
+	</Vehicle>
+
+	<!-- View points at both ends of the carriage.
+	     DriverPos: X (lateral), Y (along, + forward), Z (up). -->
+	<Cabine>
+		<DriverPos>0.0 5.0 2.2</DriverPos>
+		<DriverDir>0.0</DriverDir>
+	</Cabine>
+
+	<Cabine>
+		<DriverPos>0.0 -5.0 2.2</DriverPos>
+		<DriverDir>180.0</DriverDir>
+	</Cabine>
+
+	<!-- Carriage body.
+	     The mesh was authored with Y up (extent X 2.46, Y 11.2, Z 3.19)
+	     while the engine expects Z up, as the TU10 model does. Rotating
+	     -90 about X maps the length onto Y and puts the height on Z. -->
+	<Model>
+		<ModelName>pv48-051/coach.gltf</ModelName>
+		<ModelRotate>-90.0 0.0 0.0</ModelRotate>
+                <ModelShift>0.0 0.0 0.1</ModelShift>
+	</Model>
+
+<!-- Bogies: the same model the TU10 uses, reused from the shared library.
+	     The TU10 (8.7 m) places them at +/-2.5 with Z 0.5; scaled to this
+	     11.2 m carriage that is +/-3.3, keeping the same lift so the wheels
+	     sit on the rail head the way they already do under the locomotive. -->
+	<Model>
+		<ModelName>tu10_bogey/bogey.gltf</ModelName>
+		<ModelShift>0.0 3.3 0.5</ModelShift>
+	</Model>
+
+	<Model>
+		<ModelName>tu10_bogey/bogey.gltf</ModelName>
+		<ModelShift>0.0 -3.3 0.5</ModelShift>
+		<ModelRotate>0.0 0.0 180.0</ModelRotate>
+	</Model>
+
+	<!-- End door panels removed on request: the black rectangle is not to be
+	     covered with a separate panel. It is being dealt with in the texture
+	     instead (pv-tambur.png carries the end face and is 66% dark pixels). -->
+
+
+	<!-- Side doors, generated to match the measured openings.
+	     Same coordinate space as coach.gltf, hence the same rotation
+	     and no shift. -->
+	<Model>
+		<ModelName>pv48-051/side_doors.gltf</ModelName>
+		<ModelRotate>-90.0 0.0 0.0</ModelRotate>
+	</Model>
+
+
+</Config>

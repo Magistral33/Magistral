@@ -110,6 +110,11 @@ public:
     /// Получить профиль пути поезда по его индексу (train_id)
     bool getTrainProfile(int train_id, simulator_train_profile_update_t& out) const;
 
+    /// Получить последние аналоговые сигналы текущей (управляемой) ПЕ.
+    /// Пустой вектор, если данных ещё нет. Сигналы - это "сырые" значения
+    /// модуля ПЕ (см. FeedbackSignalId в tu10-head.h).
+    std::vector<float> getCurrentVehicleSignals() const;
+
 
     VehicleExterior* getVehicle(int index);
 

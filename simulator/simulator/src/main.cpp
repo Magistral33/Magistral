@@ -14,6 +14,7 @@
  */
 
 #include    <main.h>
+#include    "magistral-brand-win.h"
 #include    <crash-handler.h>
 #include    <sim-journal.h>
 
@@ -26,6 +27,9 @@
 //------------------------------------------------------------------------------
 int main(int argc, char *argv[])
 {
+    // Та же группа на панели задач Windows, что у лаунчера/viewer
+    setMagistralAppUserModelId();
+
     setup_crash_handler("../logs/simulator-crash.log");
     init_journal();
 

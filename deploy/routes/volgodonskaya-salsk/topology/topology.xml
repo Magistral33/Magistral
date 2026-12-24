@@ -1,0 +1,5176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+	<Switch>
+		<Name>vol_Н</Name>
+		<bwdPlusTraj>peregon1_103km-vol_6-n</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_n-3</fwdPlusTraj>
+		<SignalLiterFwd>Н</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YG+RY+W_2+2+1_entr</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_3</Name>
+		<bwdPlusTraj>track_vol_n-3</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_3-5</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_1-3</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_5</Name>
+		<bwdPlusTraj>track_vol_3-5</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_5-9</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_5-7</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_9</Name>
+		<bwdPlusTraj>track_vol_5-9</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_9-11</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_9-p1</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_11</Name>
+		<bwdPlusTraj>track_vol_9-11</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_11-p2</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_11-13</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч2</Name>
+		<bwdPlusTraj>track_vol_11-p2</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p2</fwdPlusTraj>
+		<SignalLiterBwd>Ч2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00142</Name>
+		<bwdPlusTraj>route1_0142_2369</bwdPlusTraj>
+		<fwdPlusTraj>route1_0143_2379</fwdPlusTraj>
+		<SignalLiterFwd>13</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00143</Name>
+		<bwdPlusTraj>route1_0143_2379</bwdPlusTraj>
+		<fwdPlusTraj>route1_0144_2389</fwdPlusTraj>
+		<SignalLiterBwd>2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_T_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00144</Name>
+		<bwdPlusTraj>route1_0144_2389</bwdPlusTraj>
+		<fwdPlusTraj>route1_0145_2415</fwdPlusTraj>
+		<SignalLiterFwd>11</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00145</Name>
+		<bwdPlusTraj>route1_0145_2415</bwdPlusTraj>
+		<fwdPlusTraj>route1_0146_2433</fwdPlusTraj>
+		<SignalLiterBwd>4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>9</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00146</Name>
+		<bwdPlusTraj>route1_0146_2433</bwdPlusTraj>
+		<fwdPlusTraj>route1_0147_2450</fwdPlusTraj>
+		<SignalLiterBwd>6</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>7</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00147</Name>
+		<bwdPlusTraj>route1_0147_2450</bwdPlusTraj>
+		<fwdPlusTraj>route1_0148_2478</fwdPlusTraj>
+		<SignalLiterFwd>5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00148</Name>
+		<bwdPlusTraj>route1_0148_2478</bwdPlusTraj>
+		<fwdPlusTraj>route1_0149_2503</fwdPlusTraj>
+		<SignalLiterBwd>8</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00149</Name>
+		<bwdPlusTraj>route1_0149_2503</bwdPlusTraj>
+		<fwdPlusTraj>route1_0150_2510</fwdPlusTraj>
+		<SignalLiterFwd>3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00150</Name>
+		<bwdPlusTraj>route1_0150_2510</bwdPlusTraj>
+		<fwdPlusTraj>route1_0151_2524</fwdPlusTraj>
+		<SignalLiterBwd>10</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_T_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00155</Name>
+		<bwdPlusTraj>route1_0155_2579</bwdPlusTraj>
+		<fwdPlusTraj>route1_0156_2606</fwdPlusTraj>
+		<SignalLiterFwd>19</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00156</Name>
+		<bwdPlusTraj>route1_0156_2606</bwdPlusTraj>
+		<fwdPlusTraj>route1_0157_2639</fwdPlusTraj>
+		<SignalLiterBwd>2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_T_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00157</Name>
+		<bwdPlusTraj>route1_0157_2639</bwdPlusTraj>
+		<fwdPlusTraj>route1_0158_2679</fwdPlusTraj>
+		<SignalLiterBwd>4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>17</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00158</Name>
+		<bwdPlusTraj>route1_0158_2679</bwdPlusTraj>
+		<fwdPlusTraj>route1_0159_2712</fwdPlusTraj>
+		<SignalLiterFwd>15</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00159</Name>
+		<bwdPlusTraj>route1_0159_2712</bwdPlusTraj>
+		<fwdPlusTraj>route1_0160_2736</fwdPlusTraj>
+		<SignalLiterBwd>6</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00160</Name>
+		<bwdPlusTraj>route1_0160_2736</bwdPlusTraj>
+		<fwdPlusTraj>route1_0161_2768</fwdPlusTraj>
+		<SignalLiterBwd>8</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>13</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00161</Name>
+		<bwdPlusTraj>route1_0161_2768</bwdPlusTraj>
+		<fwdPlusTraj>route1_0162_2826</fwdPlusTraj>
+		<SignalLiterFwd>11</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00162</Name>
+		<bwdPlusTraj>route1_0162_2826</bwdPlusTraj>
+		<fwdPlusTraj>route1_0163_2830</fwdPlusTraj>
+		<SignalLiterBwd>10</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00163</Name>
+		<bwdPlusTraj>route1_0163_2830</bwdPlusTraj>
+		<fwdPlusTraj>route1_0164_2845</fwdPlusTraj>
+		<SignalLiterBwd>12</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>9</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00164</Name>
+		<bwdPlusTraj>route1_0164_2845</bwdPlusTraj>
+		<fwdPlusTraj>route1_0165_2884</fwdPlusTraj>
+		<SignalLiterBwd>14</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>7</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00165</Name>
+		<bwdPlusTraj>route1_0165_2884</bwdPlusTraj>
+		<fwdPlusTraj>route1_0166_2906</fwdPlusTraj>
+		<SignalLiterBwd>16</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00166</Name>
+		<bwdPlusTraj>route1_0166_2906</bwdPlusTraj>
+		<fwdPlusTraj>route1_0167_2926</fwdPlusTraj>
+		<SignalLiterBwd>18</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00167</Name>
+		<bwdPlusTraj>route1_0167_2926</bwdPlusTraj>
+		<fwdPlusTraj>route1_0168_2952</fwdPlusTraj>
+		<SignalLiterBwd>20</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_T_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kut_Н</Name>
+		<bwdPlusTraj>route1_0168_2952</bwdPlusTraj>
+		<fwdPlusTraj>track_kut_n-1</fwdPlusTraj>
+		<SignalLiterFwd>Н</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kut_1</Name>
+		<bwdPlusTraj>track_kut_n-1</bwdPlusTraj>
+		<fwdPlusTraj>track_kut_1-p1</fwdPlusTraj>
+		<fwdMinusTraj>track_kut_1-p2</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kut_Ч1</Name>
+		<bwdPlusTraj>track_kut_1-p1</bwdPlusTraj>
+		<fwdPlusTraj>track_kut_p1</fwdPlusTraj>
+		<SignalLiterBwd>Ч1</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kut_Ч2</Name>
+		<bwdPlusTraj>track_kut_1-p2</bwdPlusTraj>
+		<fwdPlusTraj>track_kut_p2</fwdPlusTraj>
+		<SignalLiterBwd>Ч2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kut_Н1</Name>
+		<bwdPlusTraj>track_kut_p1</bwdPlusTraj>
+		<fwdPlusTraj>track_kut_p1-2</fwdPlusTraj>
+		<SignalLiterFwd>Н1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kut_Н2</Name>
+		<bwdPlusTraj>track_kut_p2</bwdPlusTraj>
+		<fwdPlusTraj>track_kut_p2-2</fwdPlusTraj>
+		<SignalLiterFwd>Н2</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kut_2</Name>
+		<bwdPlusTraj>track_kut_p1-2</bwdPlusTraj>
+		<fwdPlusTraj>track_kut_2-ch</fwdPlusTraj>
+		<bwdMinusTraj>track_kut_p2-2</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kut_Ч</Name>
+		<bwdPlusTraj>track_kut_2-ch</bwdPlusTraj>
+		<fwdPlusTraj>route1_0174_2992</fwdPlusTraj>
+		<SignalLiterBwd>Ч</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00174</Name>
+		<bwdPlusTraj>route1_0174_2992</bwdPlusTraj>
+		<fwdPlusTraj>route1_0175_3001</fwdPlusTraj>
+		<SignalLiterFwd>27</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00175</Name>
+		<bwdPlusTraj>route1_0175_3001</bwdPlusTraj>
+		<fwdPlusTraj>route1_0176_3027</fwdPlusTraj>
+		<SignalLiterBwd>2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_T_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00176</Name>
+		<bwdPlusTraj>route1_0176_3027</bwdPlusTraj>
+		<fwdPlusTraj>route1_0177_3036</fwdPlusTraj>
+		<SignalLiterFwd>25</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00177</Name>
+		<bwdPlusTraj>route1_0177_3036</bwdPlusTraj>
+		<fwdPlusTraj>route1_0178_3052</fwdPlusTraj>
+		<SignalLiterBwd>4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>23</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00178</Name>
+		<bwdPlusTraj>route1_0178_3052</bwdPlusTraj>
+		<fwdPlusTraj>route1_0179_3078</fwdPlusTraj>
+		<SignalLiterBwd>6</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>21</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00179</Name>
+		<bwdPlusTraj>route1_0179_3078</bwdPlusTraj>
+		<fwdPlusTraj>route1_0180_3105</fwdPlusTraj>
+		<SignalLiterBwd>8</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>19</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00180</Name>
+		<bwdPlusTraj>route1_0180_3105</bwdPlusTraj>
+		<fwdPlusTraj>route1_0181_3122</fwdPlusTraj>
+		<SignalLiterBwd>10</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>17</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00181</Name>
+		<bwdPlusTraj>route1_0181_3122</bwdPlusTraj>
+		<fwdPlusTraj>route1_0182_3144</fwdPlusTraj>
+		<SignalLiterBwd>12</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>15</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00182</Name>
+		<bwdPlusTraj>route1_0182_3144</bwdPlusTraj>
+		<fwdPlusTraj>route1_0183_3161</fwdPlusTraj>
+		<SignalLiterBwd>14</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>13</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00183</Name>
+		<bwdPlusTraj>route1_0183_3161</bwdPlusTraj>
+		<fwdPlusTraj>route1_0184_3181</fwdPlusTraj>
+		<SignalLiterBwd>16</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>11</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00184</Name>
+		<bwdPlusTraj>route1_0184_3181</bwdPlusTraj>
+		<fwdPlusTraj>route1_0185_3216</fwdPlusTraj>
+		<SignalLiterBwd>18</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>9</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00185</Name>
+		<bwdPlusTraj>route1_0185_3216</bwdPlusTraj>
+		<fwdPlusTraj>route1_0186_3237</fwdPlusTraj>
+		<SignalLiterBwd>20</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>7</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00186</Name>
+		<bwdPlusTraj>route1_0186_3237</bwdPlusTraj>
+		<fwdPlusTraj>route1_0187_3258</fwdPlusTraj>
+		<SignalLiterBwd>22</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00187</Name>
+		<bwdPlusTraj>route1_0187_3258</bwdPlusTraj>
+		<fwdPlusTraj>route1_0188_3277</fwdPlusTraj>
+		<SignalLiterFwd>3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00188</Name>
+		<bwdPlusTraj>route1_0188_3277</bwdPlusTraj>
+		<fwdPlusTraj>route1_0189_3297</fwdPlusTraj>
+		<SignalLiterBwd>24</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00189</Name>
+		<bwdPlusTraj>route1_0189_3297</bwdPlusTraj>
+		<fwdPlusTraj>route1_0190_3318</fwdPlusTraj>
+		<SignalLiterBwd>26</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_НЦ</Name>
+		<bwdPlusTraj>route1_0190_3318</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_nc-101</fwdPlusTraj>
+		<SignalLiterFwd>НЦ</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_101</Name>
+		<bwdPlusTraj>track_kub_nc-101</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_101-p35</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_101-103</fwdMinusTraj>
+		<state_fwd>-1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_103</Name>
+		<bwdPlusTraj>track_kub_n-103</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_103-105</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_101-103</bwdMinusTraj>
+		<state_bwd>-1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_105</Name>
+		<bwdPlusTraj>track_kub_103-105</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_105-p1g</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_105-107</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_107</Name>
+		<bwdPlusTraj>track_kub_nd-107</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_107-p2g</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_105-107</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Ч2Г</Name>
+		<bwdPlusTraj>track_kub_107-p2g</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p2g</fwdPlusTraj>
+		<SignalLiterBwd>Ч2Г</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Ч1Г</Name>
+		<bwdPlusTraj>track_kub_105-p1g</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p1g</fwdPlusTraj>
+		<SignalLiterBwd>Ч1Г</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_НМ2Г</Name>
+		<bwdPlusTraj>track_kub_p2g</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p2g-3</fwdPlusTraj>
+		<SignalLiterFwd>НМ2Г</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_НМ1Г</Name>
+		<bwdPlusTraj>track_kub_p1g</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p1g-1</fwdPlusTraj>
+		<SignalLiterFwd>НМ1Г</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR+YW_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_1</Name>
+		<bwdPlusTraj>track_kub_p1g-1</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_1-7</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_1-3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_3</Name>
+		<bwdPlusTraj>track_kub_p2g-3</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_3-9</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_1-3</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_9</Name>
+		<bwdPlusTraj>track_kub_3-9</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_9-13</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_9-11</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_11</Name>
+		<bwdPlusTraj>track_kub_7-11</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_11-19</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_9-11</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_7</Name>
+		<bwdPlusTraj>track_kub_5-7</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_7-11</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_1-7</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_5</Name>
+		<bwdPlusTraj>track_kub_pm5-5</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_5-7</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_5-25</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_25</Name>
+		<bwdPlusTraj>track_kub_5-25</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_25-35</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_25-57</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_35</Name>
+		<bwdPlusTraj>track_kub_23-35</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_35-37</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_25-35</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_37</Name>
+		<bwdPlusTraj>track_kub_35-37</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_37-43</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_37-41</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_41</Name>
+		<bwdPlusTraj>track_kub_37-41</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_41-p10</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_41-p11</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_43</Name>
+		<bwdPlusTraj>track_kub_37-43</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_43-p7</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_43-45</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_45</Name>
+		<bwdPlusTraj>track_kub_43-45</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_45-p9</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_45-p8</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_М37</Name>
+		<bwdPlusTraj>track_kub_41-p10</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p10</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>kub_М35</Name>
+		<bwdPlusTraj>track_kub_41-p11</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p11</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>kub_М39</Name>
+		<bwdPlusTraj>track_kub_45-p9</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p9</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>kub_М26</Name>
+		<bwdPlusTraj>track_kub_p9</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p9-24</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>kub_ЧМ7</Name>
+		<bwdPlusTraj>track_kub_43-p7</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p7</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ7</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Н7</Name>
+		<bwdPlusTraj>track_kub_p7</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p7-28</fwdPlusTraj>
+		<SignalLiterFwd>Н7</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_ЧМ8</Name>
+		<bwdPlusTraj>track_kub_45-p8</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p8</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ8</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Н8</Name>
+		<bwdPlusTraj>track_kub_p8</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p8-28</fwdPlusTraj>
+		<SignalLiterFwd>Н8</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_28</Name>
+		<bwdPlusTraj>track_kub_p8-28</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_28-24</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_p7-28</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_24</Name>
+		<bwdPlusTraj>track_kub_p9-24</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_24-22</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_28-24</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_22</Name>
+		<bwdPlusTraj>track_kub_24-22</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_22-20</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_26-22</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_М28</Name>
+		<bwdPlusTraj>track_kub_p10</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p10-26</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>kub_М30</Name>
+		<bwdPlusTraj>track_kub_p11</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p11-26</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>kub_26</Name>
+		<bwdPlusTraj>track_kub_p10-26</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_26-22</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_p11-26</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_13</Name>
+		<bwdPlusTraj>track_kub_9-13</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_13-17</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_13-15</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_15</Name>
+		<bwdPlusTraj>track_kub_13-15</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_15-p1</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_15-p4</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_17</Name>
+		<bwdPlusTraj>track_kub_13-17</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_17-p2</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_17-31</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_31</Name>
+		<bwdPlusTraj>track_kub_17-31</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_31-p12</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_31-p13</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_М23</Name>
+		<bwdPlusTraj>track_kub_31-p13</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p13</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>kub_М21</Name>
+		<bwdPlusTraj>track_kub_31-p12</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p12</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>kub_М41</Name>
+		<bwdPlusTraj>track_kub_p13</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p13-49</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>kub_М43</Name>
+		<bwdPlusTraj>track_kub_p12</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p12-49</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>kub_49</Name>
+		<bwdPlusTraj>track_kub_p13-49</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_49-51</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_p12-49</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_19</Name>
+		<bwdPlusTraj>track_kub_11-19</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_19-21</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_19-p3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_21</Name>
+		<bwdPlusTraj>track_kub_19-21</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_21-23</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_21-p5</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_23</Name>
+		<bwdPlusTraj>track_kub_21-23</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_23-35</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_23-p6</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_ЧМ2</Name>
+		<bwdPlusTraj>track_kub_17-p2</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p2-51</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_ЧМ4</Name>
+		<bwdPlusTraj>track_kub_15-p4</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p4</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_ЧМ1</Name>
+		<bwdPlusTraj>track_kub_15-p1</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p1</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_ЧМ3</Name>
+		<bwdPlusTraj>track_kub_19-p3</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p3</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ3</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_ЧМ5</Name>
+		<bwdPlusTraj>track_kub_21-p5</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p5</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ5</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_ЧМ6</Name>
+		<bwdPlusTraj>track_kub_23-p6</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p6</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ6</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_51</Name>
+		<bwdPlusTraj>track_kub_p2-51</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_51-p2</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_49-51</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Н2</Name>
+		<bwdPlusTraj>track_kub_51-p2</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p2-16</fwdPlusTraj>
+		<SignalLiterFwd>Н2</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Н4</Name>
+		<bwdPlusTraj>track_kub_p4</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p4-16</fwdPlusTraj>
+		<SignalLiterFwd>Н4</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Н1</Name>
+		<bwdPlusTraj>track_kub_p1</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p1-14</fwdPlusTraj>
+		<SignalLiterFwd>Н1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Н3</Name>
+		<bwdPlusTraj>track_kub_p3</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p3-18</fwdPlusTraj>
+		<SignalLiterFwd>Н3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Н5</Name>
+		<bwdPlusTraj>track_kub_p5</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p5-18</fwdPlusTraj>
+		<SignalLiterFwd>Н5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Н6</Name>
+		<bwdPlusTraj>track_kub_p6</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_p6-20</fwdPlusTraj>
+		<SignalLiterFwd>Н6</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>kub_20</Name>
+		<bwdPlusTraj>track_kub_p6-20</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_20-12</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_22-20</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_12</Name>
+		<bwdPlusTraj>track_kub_20-12</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_12-10</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_12-30</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_18</Name>
+		<bwdPlusTraj>track_kub_p3-18</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_18-10</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_p5-18</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_10</Name>
+		<bwdPlusTraj>track_kub_18-10</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_10-14</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_12-10</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_16</Name>
+		<bwdPlusTraj>track_kub_p4-16</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_16-6</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_p2-16</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_14</Name>
+		<bwdPlusTraj>track_kub_p1-14</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_14-8</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_10-14</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_6</Name>
+		<bwdPlusTraj>track_kub_16-6</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_6-4</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_8-6</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_8</Name>
+		<bwdPlusTraj>track_kub_14-8</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_8-2</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_8-6</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_4</Name>
+		<bwdPlusTraj>track_kub_6-4</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_4-ch</fwdPlusTraj>
+		<fwdMinusTraj>track_kub_4-2</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>kub_2</Name>
+		<bwdPlusTraj>track_kub_8-2</bwdPlusTraj>
+		<fwdPlusTraj>track_kub_2-chd</fwdPlusTraj>
+		<bwdMinusTraj>track_kub_4-2</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>kub_Ч</Name>
+		<bwdPlusTraj>track_kub_4-ch</bwdPlusTraj>
+		<fwdPlusTraj>route2_0002_3496</fwdPlusTraj>
+		<SignalLiterBwd>Ч</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>kub_ЧД</Name>
+		<bwdPlusTraj>track_kub_2-chd</bwdPlusTraj>
+		<fwdPlusTraj>route1_0198_3496</fwdPlusTraj>
+		<SignalLiterBwd>ЧД</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00198</Name>
+		<bwdPlusTraj>route1_0198_3496</bwdPlusTraj>
+		<fwdPlusTraj>route1_0199_3506</fwdPlusTraj>
+		<SignalLiterFwd>25</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>25</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00199</Name>
+		<bwdPlusTraj>route1_0199_3506</bwdPlusTraj>
+		<fwdPlusTraj>route1_0200_3544</fwdPlusTraj>
+		<SignalLiterFwd>23</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00200</Name>
+		<bwdPlusTraj>route1_0200_3544</bwdPlusTraj>
+		<fwdPlusTraj>route1_0201_3562</fwdPlusTraj>
+		<SignalLiterFwd>21</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00201</Name>
+		<bwdPlusTraj>route1_0201_3562</bwdPlusTraj>
+		<fwdPlusTraj>route1_0202_3613</fwdPlusTraj>
+		<SignalLiterFwd>19</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00202</Name>
+		<bwdPlusTraj>route1_0202_3613</bwdPlusTraj>
+		<fwdPlusTraj>route1_0203_3654</fwdPlusTraj>
+		<SignalLiterFwd>17</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00203</Name>
+		<bwdPlusTraj>route1_0203_3654</bwdPlusTraj>
+		<fwdPlusTraj>route1_0204_3695</fwdPlusTraj>
+		<SignalLiterFwd>15</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00204</Name>
+		<bwdPlusTraj>route1_0204_3695</bwdPlusTraj>
+		<fwdPlusTraj>route1_0205_3711</fwdPlusTraj>
+		<SignalLiterFwd>13</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00205</Name>
+		<bwdPlusTraj>route1_0205_3711</bwdPlusTraj>
+		<fwdPlusTraj>route1_0206_3762</fwdPlusTraj>
+		<SignalLiterFwd>11</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00206</Name>
+		<bwdPlusTraj>route1_0206_3762</bwdPlusTraj>
+		<fwdPlusTraj>route1_0207_3785</fwdPlusTraj>
+		<SignalLiterFwd>9</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00207</Name>
+		<bwdPlusTraj>route1_0207_3785</bwdPlusTraj>
+		<fwdPlusTraj>route1_0208_3809</fwdPlusTraj>
+		<SignalLiterFwd>7</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00208</Name>
+		<bwdPlusTraj>route1_0208_3809</bwdPlusTraj>
+		<fwdPlusTraj>route1_0209_3848</fwdPlusTraj>
+		<SignalLiterFwd>5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00209</Name>
+		<bwdPlusTraj>route1_0209_3848</bwdPlusTraj>
+		<fwdPlusTraj>route1_0210_3909</fwdPlusTraj>
+		<SignalLiterFwd>3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00210</Name>
+		<bwdPlusTraj>route1_0210_3909</bwdPlusTraj>
+		<fwdPlusTraj>route1_0211_3988</fwdPlusTraj>
+		<SignalLiterFwd>1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd></SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>dv_Н</Name>
+		<bwdPlusTraj>route1_0211_3988</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_n-3</fwdPlusTraj>
+		<SignalLiterFwd>Н</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>dv_НД</Name>
+		<bwdPlusTraj>route2_0013_4037</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_nd-5</fwdPlusTraj>
+		<SignalLiterFwd>НД</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_DL_entr</SignalModelFwd>
+		<RelPosVectorFwd>-2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>dv_1</Name>
+		<bwdPlusTraj>track_dv_p10-1</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_1-9</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_1-3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_3</Name>
+		<bwdPlusTraj>track_dv_n-3</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_3-7</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_1-3</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_5</Name>
+		<bwdPlusTraj>track_dv_nd-5</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_5-13</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_5-7</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_7</Name>
+		<bwdPlusTraj>track_dv_3-7</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_7-11</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_5-7</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_11</Name>
+		<bwdPlusTraj>track_dv_7-11</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_11-17</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_11-13</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_13</Name>
+		<bwdPlusTraj>track_dv_5-13</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_13-25</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_11-13</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_17</Name>
+		<bwdPlusTraj>track_dv_11-17</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_17-p1</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_17-19</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_9</Name>
+		<bwdPlusTraj>track_dv_1-9</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_9-19</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_9-15</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_15</Name>
+		<bwdPlusTraj>track_dv_9-15</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_15-p20</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_15-23</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_23</Name>
+		<bwdPlusTraj>track_dv_15-23</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_23-p6</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_23-p19</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_М19</Name>
+		<bwdPlusTraj>track_dv_23-p6</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p6</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>dv_М17</Name>
+		<bwdPlusTraj>track_dv_23-p19</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p19</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>dv_М27</Name>
+		<bwdPlusTraj>track_dv_p6</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p6-39</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>dv_М35</Name>
+		<bwdPlusTraj>track_dv_p19</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p19-39</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>dv_39</Name>
+		<bwdPlusTraj>track_dv_p6-39</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_39-47</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_p19-39</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_47</Name>
+		<bwdPlusTraj>track_dv_39-47</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_47-43</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_47-49</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_43</Name>
+		<bwdPlusTraj>track_dv_47-43</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_43-45</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_43-p12</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_45</Name>
+		<bwdPlusTraj>track_dv_43-45</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_45-101</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_45-p9</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>	
+	<Switch>
+		<Name>dv_101</Name>
+		<bwdPlusTraj>track_dv_45-101</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_101-p15</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_101-107</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>		
+	<Switch>
+		<Name>dv_107</Name>
+		<bwdPlusTraj>track_dv_101-107</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_107-p8</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_107-essk</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>	
+	<Switch>
+		<Name>dv_24</Name>
+		<bwdPlusTraj>track_dv_18-24</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_24-dpks1</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_24-dpks2</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>	
+	<Switch>
+		<Name>dv_25</Name>
+		<bwdPlusTraj>track_dv_13-25</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_25-p2</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_25-35</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_19</Name>
+		<bwdPlusTraj>track_dv_9-19</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_19-27</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_17-19</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_27</Name>
+		<bwdPlusTraj>track_dv_19-27</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_27-p4</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_27-p5</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_33</Name>
+		<bwdPlusTraj>track_dv_21-33</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_33-35</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_33-37</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_35</Name>
+		<bwdPlusTraj>track_dv_33-35</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_35-p3</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_25-35</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_37</Name>
+		<bwdPlusTraj>track_dv_33-37</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_37-p7</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_37-p11</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_Ч3</Name>
+		<bwdPlusTraj>track_dv_35-p3</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p3</fwdPlusTraj>
+		<SignalLiterBwd>Ч3</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>	
+	<Switch>
+		<Name>dv_Н3</Name>
+		<bwdPlusTraj>track_dv_p3</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p3-18</fwdPlusTraj>
+		<SignalLiterFwd>Н3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>dv_Ч4</Name>
+		<bwdPlusTraj>track_dv_27-p4</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p4</fwdPlusTraj>
+		<SignalLiterBwd>Ч4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>	
+	<Switch>
+		<Name>dv_Н4</Name>
+		<bwdPlusTraj>track_dv_p4</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p4-10</fwdPlusTraj>
+		<SignalLiterFwd>Н4</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>dv_Ч2</Name>
+		<bwdPlusTraj>track_dv_25-p2</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p2</fwdPlusTraj>
+		<SignalLiterBwd>Ч2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>	
+	<Switch>
+		<Name>dv_Ч1</Name>
+		<bwdPlusTraj>track_dv_17-p1</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p1</fwdPlusTraj>
+		<SignalLiterBwd>Ч1</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>	
+	<Switch>
+		<Name>dv_Ч5</Name>
+		<bwdPlusTraj>track_dv_27-p5</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p5</fwdPlusTraj>
+		<SignalLiterBwd>Ч5</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>	
+	<Switch>
+		<Name>dv_18</Name>
+		<bwdPlusTraj>track_dv_p3-18</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_18-24</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_18-16</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_16</Name>
+		<bwdPlusTraj>track_dv_p2-16</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_16-8</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_18-16</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_Н2</Name>
+		<bwdPlusTraj>track_dv_p2</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p2-16</fwdPlusTraj>
+		<SignalLiterFwd>Н2</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>dv_Н1</Name>
+		<bwdPlusTraj>track_dv_p1</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_p1-10</fwdPlusTraj>
+		<SignalLiterFwd>Н1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>dv_16</Name>
+		<bwdPlusTraj>track_dv_p2-16</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_16-8</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_18-16</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_10</Name>
+		<bwdPlusTraj>track_dv_p1-10</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_10-6</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_p4-10</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_8</Name>
+		<bwdPlusTraj>track_dv_16-8</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_8-2</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_8-6</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_6</Name>
+		<bwdPlusTraj>track_dv_10-6</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_6-4</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_8-6</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_4</Name>
+		<bwdPlusTraj>track_dv_6-4</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_4-chd</fwdPlusTraj>
+		<fwdMinusTraj>track_dv_4-2</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>dv_2</Name>
+		<bwdPlusTraj>track_dv_8-2</bwdPlusTraj>
+		<fwdPlusTraj>track_dv_2-ch</fwdPlusTraj>
+		<bwdMinusTraj>track_dv_4-2</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>dv_Ч</Name>
+		<bwdPlusTraj>track_dv_2-ch</bwdPlusTraj>
+		<fwdPlusTraj>route2_0017_4119</fwdPlusTraj>
+		<SignalLiterBwd>Ч</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>	
+	<Switch>
+		<Name>dv_ЧД</Name>
+		<bwdPlusTraj>track_dv_4-chd</bwdPlusTraj>
+		<fwdPlusTraj>route1_0215_4119</fwdPlusTraj>
+		<SignalLiterBwd>ЧД</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_DL_entr</SignalModelBwd>
+		<RelPosVectorBwd>-2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>	
+	<Switch>
+		<Name>00215</Name>
+		<bwdPlusTraj>route1_0215_4119</bwdPlusTraj>
+		<fwdPlusTraj>route1_0216_4169</fwdPlusTraj>
+		<SignalLiterFwd>19</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>19</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00216</Name>
+		<bwdPlusTraj>route1_0216_4169</bwdPlusTraj>
+		<fwdPlusTraj>route1_0217_4209</fwdPlusTraj>
+		<SignalLiterFwd>17</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>17</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00217</Name>
+		<bwdPlusTraj>route1_0217_4209</bwdPlusTraj>
+		<fwdPlusTraj>route1_0218_4277</fwdPlusTraj>
+		<SignalLiterFwd>15</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>15</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00218</Name>
+		<bwdPlusTraj>route1_0218_4277</bwdPlusTraj>
+		<fwdPlusTraj>route1_0219_4318</fwdPlusTraj>
+		<SignalLiterFwd>13</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>13</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00219</Name>
+		<bwdPlusTraj>route1_0219_4318</bwdPlusTraj>
+		<fwdPlusTraj>route1_0220_4379</fwdPlusTraj>
+		<SignalLiterFwd>11</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>11</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00220</Name>
+		<bwdPlusTraj>route1_0220_4379</bwdPlusTraj>
+		<fwdPlusTraj>route1_0221_4440</fwdPlusTraj>
+		<SignalLiterFwd>9</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>9</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00221</Name>
+		<bwdPlusTraj>route1_0221_4440</bwdPlusTraj>
+		<fwdPlusTraj>route1_0222_4468</fwdPlusTraj>
+		<SignalLiterFwd>7</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>7</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00222</Name>
+		<bwdPlusTraj>route1_0222_4468</bwdPlusTraj>
+		<fwdPlusTraj>route1_0223_4526</fwdPlusTraj>
+		<SignalLiterFwd>5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>5</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00223</Name>
+		<bwdPlusTraj>route1_0223_4526</bwdPlusTraj>
+		<fwdPlusTraj>route1_0224_4566</fwdPlusTraj>
+		<SignalLiterFwd>3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>3</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00224</Name>
+		<bwdPlusTraj>route1_0224_4566</bwdPlusTraj>
+		<fwdPlusTraj>route1_0225_4616</fwdPlusTraj>
+		<SignalLiterFwd>1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>1</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_Н</Name>
+		<bwdPlusTraj>route1_0225_4616</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_n-1</fwdPlusTraj>
+		<SignalLiterFwd>Н</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_НД</Name>
+		<bwdPlusTraj>route2_0028_4647</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_nd-3</fwdPlusTraj>
+		<SignalLiterFwd>НД</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_DL_entr</SignalModelFwd>
+		<RelPosVectorFwd>-2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_1</Name>
+		<bwdPlusTraj>track_elmt_n-1</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_1-7</fwdPlusTraj>
+		<fwdMinusTraj>track_elmt_1-3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_3</Name>
+		<bwdPlusTraj>track_elmt_nd-3</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_3-5</fwdPlusTraj>
+		<bwdMinusTraj>track_elmt_1-3</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_5</Name>
+		<bwdPlusTraj>track_elmt_3-5</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_5-9</fwdPlusTraj>
+		<fwdMinusTraj>track_elmt_5-7</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_7</Name>
+		<bwdPlusTraj>track_elmt_1-7</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_7-13</fwdPlusTraj>
+		<bwdMinusTraj>track_elmt_5-7</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_9</Name>
+		<bwdPlusTraj>track_elmt_5-9</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_9-p2</fwdPlusTraj>
+		<fwdMinusTraj>track_elmt_9-p4</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_13</Name>
+		<bwdPlusTraj>track_elmt_7-13</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_13-p1</fwdPlusTraj>
+		<fwdMinusTraj>track_elmt_13-p3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_Ч4</Name>
+		<bwdPlusTraj>track_elmt_9-p4</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_p4</fwdPlusTraj>
+		<SignalLiterBwd>Ч4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_Ч2</Name>
+		<bwdPlusTraj>track_elmt_9-p2</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_p2</fwdPlusTraj>
+		<SignalLiterBwd>Ч2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_Ч1</Name>
+		<bwdPlusTraj>track_elmt_13-p1</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_p1</fwdPlusTraj>
+		<SignalLiterBwd>Ч1</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_Ч3</Name>
+		<bwdPlusTraj>track_elmt_13-p3</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_p3-17</fwdPlusTraj>
+		<SignalLiterBwd>Ч3</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_17</Name>
+		<bwdPlusTraj>track_elmt_p3-17</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_17-p3</fwdPlusTraj>
+		<fwdMinusTraj>track_elmt_17-p5</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_Н4</Name>
+		<bwdPlusTraj>track_elmt_p4</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_p4-10</fwdPlusTraj>
+		<SignalLiterFwd>Н4</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_Н2</Name>
+		<bwdPlusTraj>track_elmt_p2</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_p2-10</fwdPlusTraj>
+		<SignalLiterFwd>Н2</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_Н1</Name>
+		<bwdPlusTraj>track_elmt_p1</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_p1-14</fwdPlusTraj>
+		<SignalLiterFwd>Н1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_Н3</Name>
+		<bwdPlusTraj>track_elmt_17-p3</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_p3-14</fwdPlusTraj>
+		<SignalLiterFwd>Н3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_10</Name>
+		<bwdPlusTraj>track_elmt_p2-10</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_10-6</fwdPlusTraj>
+		<bwdMinusTraj>track_elmt_p4-10</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_14</Name>
+		<bwdPlusTraj>track_elmt_p1-14</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_14-8</fwdPlusTraj>
+		<bwdMinusTraj>track_elmt_p3-14</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_6</Name>
+		<bwdPlusTraj>track_elmt_10-6</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_6-4</fwdPlusTraj>
+		<bwdMinusTraj>track_elmt_8-6</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_8</Name>
+		<bwdPlusTraj>track_elmt_14-8</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_8-2</fwdPlusTraj>
+		<fwdMinusTraj>track_elmt_8-6</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_2</Name>
+		<bwdPlusTraj>track_elmt_8-2</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_2-chd</fwdPlusTraj>
+		<bwdMinusTraj>track_elmt_4-2</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_4</Name>
+		<bwdPlusTraj>track_elmt_6-4</bwdPlusTraj>
+		<fwdPlusTraj>track_elmt_4-ch</fwdPlusTraj>
+		<fwdMinusTraj>track_elmt_4-2</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_ЧД</Name>
+		<bwdPlusTraj>track_elmt_2-chd</bwdPlusTraj>
+		<fwdPlusTraj>route1_0231_4745</fwdPlusTraj>
+		<SignalLiterBwd>ЧД</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>elmt_Ч</Name>
+		<bwdPlusTraj>track_elmt_4-ch</bwdPlusTraj>
+		<fwdPlusTraj>route2_0034_4745</fwdPlusTraj>
+		<SignalLiterBwd>Ч</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00231</Name>
+		<bwdPlusTraj>route1_0231_4745</bwdPlusTraj>
+		<fwdPlusTraj>route1_0232_4764</fwdPlusTraj>
+		<SignalLiterFwd>17</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>17</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00232</Name>
+		<bwdPlusTraj>route1_0232_4764</bwdPlusTraj>
+		<fwdPlusTraj>route1_0233_4834</fwdPlusTraj>
+		<SignalLiterFwd>15</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>15</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00233</Name>
+		<bwdPlusTraj>route1_0233_4834</bwdPlusTraj>
+		<fwdPlusTraj>route1_0234_4896</fwdPlusTraj>
+		<SignalLiterFwd>13</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>13</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00234</Name>
+		<bwdPlusTraj>route1_0234_4896</bwdPlusTraj>
+		<fwdPlusTraj>route1_0235_4917</fwdPlusTraj>
+		<SignalLiterFwd>11</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>11</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00235</Name>
+		<bwdPlusTraj>route1_0235_4917</bwdPlusTraj>
+		<fwdPlusTraj>route1_0236_4956</fwdPlusTraj>
+		<SignalLiterFwd>9</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>9</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00236</Name>
+		<bwdPlusTraj>route1_0236_4956</bwdPlusTraj>
+		<fwdPlusTraj>route1_0237_5001</fwdPlusTraj>
+		<SignalLiterFwd>7</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>7</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00237</Name>
+		<bwdPlusTraj>route1_0237_5001</bwdPlusTraj>
+		<fwdPlusTraj>route1_0238_5041</fwdPlusTraj>
+		<SignalLiterFwd>5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>2</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00238</Name>
+		<bwdPlusTraj>route1_0238_5041</bwdPlusTraj>
+		<fwdPlusTraj>route1_0239_5064</fwdPlusTraj>
+		<SignalLiterFwd>3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>3</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00239</Name>
+		<bwdPlusTraj>route1_0239_5064</bwdPlusTraj>
+		<fwdPlusTraj>route1_0240_5084</fwdPlusTraj>
+		<SignalLiterFwd>1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>1</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>prol_Н</Name>
+		<bwdPlusTraj>route1_0240_5084</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_n-9</fwdPlusTraj>
+		<SignalLiterFwd>Н</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>prol_НД</Name>
+		<bwdPlusTraj>route2_0045_5108</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_nd-3</fwdPlusTraj>
+		<SignalLiterFwd>НД</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>prol_1</Name>
+		<bwdPlusTraj>track_prol_pp-1</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_1-5</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_1-3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_3</Name>
+		<bwdPlusTraj>track_prol_nd-3</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_3-7</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_1-3</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>prol_5</Name>
+		<bwdPlusTraj>track_prol_1-5</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_5-21</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_5-p50</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_7</Name>
+		<bwdPlusTraj>track_prol_3-7</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_7-13</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_7-9</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_9</Name>
+		<bwdPlusTraj>track_prol_n-9</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_9-11</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_7-9</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>prol_11</Name>
+		<bwdPlusTraj>track_prol_9-11</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_11-15</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_11-13</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_13</Name>
+		<bwdPlusTraj>track_prol_7-13</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_13-19</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_11-13</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>prol_19</Name>
+		<bwdPlusTraj>track_prol_13-19</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_19-p2</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_19-21</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_21</Name>
+		<bwdPlusTraj>track_prol_5-21</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_21-23</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_19-21</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>prol_15</Name>
+		<bwdPlusTraj>track_prol_11-15</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_15-p1</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_15-17</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_23</Name>
+		<bwdPlusTraj>track_prol_21-23</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_23-p4</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_23-p8</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_17</Name>
+		<bwdPlusTraj>track_prol_p18-17</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_17-p3</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_15-17</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>prol_Ч2</Name>
+		<bwdPlusTraj>track_prol_19-p2</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_p2</fwdPlusTraj>
+		<SignalLiterBwd>Ч2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>prol_Ч1</Name>
+		<bwdPlusTraj>track_prol_15-p1</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_p1</fwdPlusTraj>
+		<SignalLiterBwd>Ч1</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>prol_Ч3</Name>
+		<bwdPlusTraj>track_prol_17-p3</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_p3</fwdPlusTraj>
+		<SignalLiterBwd>Ч3</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>prol_Ч4</Name>
+		<bwdPlusTraj>track_prol_23-p4</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_p4</fwdPlusTraj>
+		<SignalLiterBwd>Ч4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>prol_Н2</Name>
+		<bwdPlusTraj>track_prol_p2</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_p2-12</fwdPlusTraj>
+		<SignalLiterFwd>Н2</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>prol_Н1</Name>
+		<bwdPlusTraj>track_prol_p1</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_p1-18</fwdPlusTraj>
+		<SignalLiterFwd>Н1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>prol_Н4</Name>
+		<bwdPlusTraj>track_prol_p4</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_p4-12</fwdPlusTraj>
+		<SignalLiterFwd>Н4</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>prol_Н3</Name>
+		<bwdPlusTraj>track_prol_p3</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_p3-22</fwdPlusTraj>
+		<SignalLiterFwd>Н3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>prol_24</Name>
+		<bwdPlusTraj>track_prol_p5-24</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_24-26</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_24-22</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_Н5</Name>
+		<bwdPlusTraj>track_prol_p5</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_p5-24</fwdPlusTraj>
+		<SignalLiterFwd>Н5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>prol_22</Name>
+		<bwdPlusTraj>track_prol_24-26</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_26-10</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_28-26</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>prol_26</Name>
+		<bwdPlusTraj>track_prol_p3-22</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_22-20</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_24-22</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>prol_20</Name>
+		<bwdPlusTraj>track_prol_22-20</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_20-10</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_20-18</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_18</Name>
+		<bwdPlusTraj>track_prol_p1-18</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_18-8</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_20-18</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>	
+	<Switch>
+		<Name>prol_12</Name>
+		<bwdPlusTraj>track_prol_p2-12</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_12-6</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_p4-12</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>prol_8</Name>
+		<bwdPlusTraj>track_prol_18-8</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_8-2</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_8-6</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_6</Name>
+		<bwdPlusTraj>track_prol_12-6</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_6-4</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_8-6</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>prol_4</Name>
+		<bwdPlusTraj>track_prol_6-4</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_4-ch</fwdPlusTraj>
+		<fwdMinusTraj>track_prol_4-2</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>prol_2</Name>
+		<bwdPlusTraj>track_prol_8-2</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_2-chd</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_4-2</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>	
+	<Switch>
+		<Name>prol_10</Name>
+		<bwdPlusTraj>track_prol_26-10</bwdPlusTraj>
+		<fwdPlusTraj>track_prol_10-p9</fwdPlusTraj>
+		<bwdMinusTraj>track_prol_20-10</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>	
+	<Switch>
+		<Name>prol_Ч</Name>
+		<bwdPlusTraj>track_prol_4-ch</bwdPlusTraj>
+		<fwdPlusTraj>route2_0048_5183</fwdPlusTraj>
+		<SignalLiterBwd>Ч</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>prol_ЧД</Name>
+		<bwdPlusTraj>track_prol_2-chd</bwdPlusTraj>
+		<fwdPlusTraj>route1_0244_5183</fwdPlusTraj>
+		<SignalLiterBwd>ЧД</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_DL_entr</SignalModelBwd>
+		<RelPosVectorBwd>-2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00244</Name>
+		<bwdPlusTraj>route1_0244_5183</bwdPlusTraj>
+		<fwdPlusTraj>route1_0245_5204</fwdPlusTraj>
+		<SignalLiterFwd>19</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>19</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00245</Name>
+		<bwdPlusTraj>route1_0245_5204</bwdPlusTraj>
+		<fwdPlusTraj>route1_0246_5226</fwdPlusTraj>
+		<SignalLiterFwd>17</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>17</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00246</Name>
+		<bwdPlusTraj>route1_0246_5226</bwdPlusTraj>
+		<fwdPlusTraj>route1_0247_5250</fwdPlusTraj>
+		<SignalLiterFwd>15</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>15</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00247</Name>
+		<bwdPlusTraj>route1_0247_5250</bwdPlusTraj>
+		<fwdPlusTraj>route1_0248_5270</fwdPlusTraj>
+		<SignalLiterFwd>13</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>13</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00248</Name>
+		<bwdPlusTraj>route1_0248_5270</bwdPlusTraj>
+		<fwdPlusTraj>route1_0249_5316</fwdPlusTraj>
+		<SignalLiterFwd>11</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>11</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00249</Name>
+		<bwdPlusTraj>route1_0249_5316</bwdPlusTraj>
+		<fwdPlusTraj>route1_0250_5389</fwdPlusTraj>
+		<SignalLiterFwd>9</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>9</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00250</Name>
+		<bwdPlusTraj>route1_0250_5389</bwdPlusTraj>
+		<fwdPlusTraj>route1_0251_5406</fwdPlusTraj>
+		<SignalLiterFwd>7</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>7</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00251</Name>
+		<bwdPlusTraj>route1_0251_5406</bwdPlusTraj>
+		<fwdPlusTraj>route1_0252_5433</fwdPlusTraj>
+		<SignalLiterFwd>5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>5</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00252</Name>
+		<bwdPlusTraj>route1_0252_5433</bwdPlusTraj>
+		<fwdPlusTraj>route1_0253_5496</fwdPlusTraj>
+		<SignalLiterFwd>3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>3</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00253</Name>
+		<bwdPlusTraj>route1_0253_5496</bwdPlusTraj>
+		<fwdPlusTraj>route1_0254_5516</fwdPlusTraj>
+		<SignalLiterFwd>1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>1</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>shab_Н</Name>
+		<bwdPlusTraj>route1_0254_5516</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_n-1</fwdPlusTraj>
+		<SignalLiterFwd>Н</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>shab_НД</Name>
+		<bwdPlusTraj>route2_0058_5545</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_nd-3</fwdPlusTraj>
+		<SignalLiterFwd>НД</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_DL_entr</SignalModelFwd>
+		<RelPosVectorFwd>-2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>shab_1</Name>
+		<bwdPlusTraj>track_shab_n-1</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_1-11</fwdPlusTraj>
+		<fwdMinusTraj>track_shab_1-3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>shab_3</Name>
+		<bwdPlusTraj>track_shab_nd-3</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_3-5</fwdPlusTraj>
+		<bwdMinusTraj>track_shab_1-3</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>shab_5</Name>
+		<bwdPlusTraj>track_shab_3-5</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_5-9</fwdPlusTraj>
+		<fwdMinusTraj>track_shab_5-p4</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>shab_9</Name>
+		<bwdPlusTraj>track_shab_5-9</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_9-p2</fwdPlusTraj>
+		<fwdMinusTraj>track_shab_9-11</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>shab_11</Name>
+		<bwdPlusTraj>track_shab_1-11</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_11-13</fwdPlusTraj>
+		<bwdMinusTraj>track_shab_9-11</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>shab_13</Name>
+		<bwdPlusTraj>track_shab_11-13</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_13-p1</fwdPlusTraj>
+		<fwdMinusTraj>track_shab_13-p3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>shab_Ч4</Name>
+		<bwdPlusTraj>track_shab_5-p4</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_p4</fwdPlusTraj>
+		<SignalLiterBwd>Ч4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>shab_Ч2</Name>
+		<bwdPlusTraj>track_shab_9-p2</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_p2</fwdPlusTraj>
+		<SignalLiterBwd>Ч2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>shab_Ч1</Name>
+		<bwdPlusTraj>track_shab_13-p1</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_p1</fwdPlusTraj>
+		<SignalLiterBwd>Ч1</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>shab_Ч3</Name>
+		<bwdPlusTraj>track_shab_13-p3</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_p3</fwdPlusTraj>
+		<SignalLiterBwd>Ч3</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>shab_Н4</Name>
+		<bwdPlusTraj>track_shab_p4</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_p4-14</fwdPlusTraj>
+		<SignalLiterFwd>Н4</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>shab_Н2</Name>
+		<bwdPlusTraj>track_shab_p2</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_p2-14</fwdPlusTraj>
+		<SignalLiterFwd>Н2</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>shab_Н1</Name>
+		<bwdPlusTraj>track_shab_p1</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_p1-10</fwdPlusTraj>
+		<SignalLiterFwd>Н1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>shab_Н3</Name>
+		<bwdPlusTraj>track_shab_p3</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_p3-10</fwdPlusTraj>
+		<SignalLiterFwd>Н3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>shab_14</Name>
+		<bwdPlusTraj>track_shab_p2-14</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_14-6</fwdPlusTraj>
+		<bwdMinusTraj>track_shab_p4-14</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>shab_10</Name>
+		<bwdPlusTraj>track_shab_p1-10</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_10-8</fwdPlusTraj>
+		<bwdMinusTraj>track_shab_p3-10</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>shab_8</Name>
+		<bwdPlusTraj>track_shab_10-8</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_8-2</fwdPlusTraj>
+		<fwdMinusTraj>track_shab_8-6</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>shab_6</Name>
+		<bwdPlusTraj>track_shab_14-6</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_6-4</fwdPlusTraj>
+		<bwdMinusTraj>track_shab_8-6</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>shab_4</Name>
+		<bwdPlusTraj>track_shab_6-4</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_4-ch</fwdPlusTraj>
+		<fwdMinusTraj>track_shab_4-2</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>shab_2</Name>
+		<bwdPlusTraj>track_shab_8-2</bwdPlusTraj>
+		<fwdPlusTraj>track_shab_2-chd</fwdPlusTraj>
+		<bwdMinusTraj>track_shab_4-2</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>shab_Ч</Name>
+		<bwdPlusTraj>track_shab_4-ch</bwdPlusTraj>
+		<fwdPlusTraj>route2_0064_5615</fwdPlusTraj>
+		<SignalLiterBwd>Ч</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>shab_ЧД</Name>
+		<bwdPlusTraj>track_shab_2-chd</bwdPlusTraj>
+		<fwdPlusTraj>route1_0258_5615</fwdPlusTraj>
+		<SignalLiterBwd>ЧД</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00258</Name>
+		<bwdPlusTraj>route1_0258_5615</bwdPlusTraj>
+		<fwdPlusTraj>route1_0259_5631</fwdPlusTraj>
+		<SignalLiterFwd>3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>3</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00259</Name>
+		<bwdPlusTraj>route1_0259_5631</bwdPlusTraj>
+		<fwdPlusTraj>route1_0260_5725</fwdPlusTraj>
+		<SignalLiterFwd>1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+		<SignalLiterBwd>1</SignalLiterBwd>
+		<SignalModelBwd>empty_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н</Name>
+		<bwdPlusTraj>route1_0260_5725</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_n-3</fwdPlusTraj>
+		<SignalLiterFwd>Н</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_entr</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НД</Name>
+		<bwdPlusTraj>route2_0066_5737</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_nd-1</fwdPlusTraj>
+		<SignalLiterFwd>НД</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY+W_2+2+1_DL_entr</SignalModelFwd>
+		<RelPosVectorFwd>-2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_1</Name>
+		<bwdPlusTraj>track_salsk_nd-1</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_1-111</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_1-3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_3</Name>
+		<bwdPlusTraj>track_salsk_n-3</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_3-109</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_1-3</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_109</Name>
+		<bwdPlusTraj>track_salsk_3-109</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_109-113</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_109-111</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_111</Name>
+		<bwdPlusTraj>track_salsk_1-111</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_111-7</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_109-111</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_7</Name>
+		<bwdPlusTraj>track_salsk_p4-7</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_7-9</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_111-7</bwdMinusTraj>
+		<state_bwd>-1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_9</Name>
+		<bwdPlusTraj>track_salsk_7-9</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_9-p7s</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_9-11</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Ч7С</Name>
+		<bwdPlusTraj>track_salsk_9-p7s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p7s</fwdPlusTraj>
+		<SignalLiterBwd>Ч7C</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Ч8С</Name>
+		<bwdPlusTraj>track_salsk_21-p8s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p8s</fwdPlusTraj>
+		<SignalLiterBwd>Ч8C</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Ч9С</Name>
+		<bwdPlusTraj>track_salsk_21-p9s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p9s</fwdPlusTraj>
+		<SignalLiterBwd>Ч9C</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_11</Name>
+		<bwdPlusTraj>track_salsk_9-11</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_11-13</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_11-21</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_21</Name>
+		<bwdPlusTraj>track_salsk_11-21</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_21-p8s</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_21-p9s</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_13</Name>
+		<bwdPlusTraj>track_salsk_11-13</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_13-23</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_13-p1s</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_23</Name>
+		<bwdPlusTraj>track_salsk_13-23</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_23-p11s</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_23-p10s</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Ч1С</Name>
+		<bwdPlusTraj>track_salsk_13-p1s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p1s</fwdPlusTraj>
+		<SignalLiterBwd>Ч1C</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Ч10С</Name>
+		<bwdPlusTraj>track_salsk_23-p10s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p10s</fwdPlusTraj>
+		<SignalLiterBwd>Ч10C</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ1С</Name>
+		<bwdPlusTraj>track_salsk_p1s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p1s-61</fwdPlusTraj>
+		<SignalLiterFwd>НМ1С</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR+YW_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_61</Name>
+		<bwdPlusTraj>track_salsk_p1s-61</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_61-69</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_61-63</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_63</Name>
+		<bwdPlusTraj>track_salsk_p24b-63</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_63-71</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_61-63</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_71</Name>
+		<bwdPlusTraj>track_salsk_63-71</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_71-73</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_71-79</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_73</Name>
+		<bwdPlusTraj>track_salsk_71-73</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_73-85</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_73-75x2</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_85</Name>
+		<bwdPlusTraj>track_salsk_73-85</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_85-p11a</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_85-99</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_87</Name>
+		<bwdPlusTraj>track_salsk_77x1-87</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_87-p5b</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_87-89</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_89</Name>
+		<bwdPlusTraj>track_salsk_87-89</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_89-91</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_89-p4b</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_91</Name>
+		<bwdPlusTraj>track_salsk_89-91</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_91-93</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_91-p3b</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_93</Name>
+		<bwdPlusTraj>track_salsk_91-93</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_93-95</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_93-p2b</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_95</Name>
+		<bwdPlusTraj>track_salsk_93-95</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_95-72</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_95-p1b</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ1Б</Name>
+		<bwdPlusTraj>track_salsk_95-p1b</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p1b</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ1Б</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ2Б</Name>
+		<bwdPlusTraj>track_salsk_93-p2b</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p2b</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ2Б</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ3Б</Name>
+		<bwdPlusTraj>track_salsk_91-p3b</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p3b</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ3Б</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ4Б</Name>
+		<bwdPlusTraj>track_salsk_89-p4b</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p4b</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ4Б</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ5Б</Name>
+		<bwdPlusTraj>track_salsk_87-p5b</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p5b</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ5Б</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_69</Name>
+		<bwdPlusTraj>track_salsk_61-69</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_69-81</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>salsk_81</Name>
+		<bwdPlusTraj>track_salsk_69-81</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_81-75x1</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>salsk_75x1</Name>
+		<bwdPlusTraj>track_salsk_81-75x1</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_75x1-77x1</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_75x1-77x2</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_75x2</Name>
+		<bwdPlusTraj>track_salsk_73-75x2</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_75x2-77x2</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_75x2-77x1</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_77x1</Name>
+		<bwdPlusTraj>track_salsk_75x1-77x1</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_77x1-87</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_75x2-77x1</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_77x2</Name>
+		<bwdPlusTraj>track_salsk_75x2-77x2</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_77x2-103</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_75x1-77x2</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_103</Name>
+		<bwdPlusTraj>track_salsk_77x2-103</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_103-105</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_103-74</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_105</Name>
+		<bwdPlusTraj>track_salsk_103-105</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_105-p8b</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_105-74</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_99</Name>
+		<bwdPlusTraj>track_salsk_85-99</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_99-101</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_99-p10a</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_101</Name>
+		<bwdPlusTraj>track_salsk_99-101</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_101-p8a</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_101-p9a</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ8А</Name>
+		<bwdPlusTraj>track_salsk_101-p8a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p8a</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ8А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ9А</Name>
+		<bwdPlusTraj>track_salsk_101-p9a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p9a</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ9А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ10А</Name>
+		<bwdPlusTraj>track_salsk_99-p10a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p10a</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ10А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_79</Name>
+		<bwdPlusTraj>track_salsk_71-79</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_79-97</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_79-83</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_97</Name>
+		<bwdPlusTraj>track_salsk_79-97</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_97-p7a</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_97-p6a</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ7А</Name>
+		<bwdPlusTraj>track_salsk_97-p7a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p7a</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ7А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ6А</Name>
+		<bwdPlusTraj>track_salsk_97-p6a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p6a</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ6А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_83</Name>
+		<bwdPlusTraj>track_salsk_79-83</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_83-55</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_83-47</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_47</Name>
+		<bwdPlusTraj>track_salsk_45-47</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_47-51</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_83-47</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_51</Name>
+		<bwdPlusTraj>track_salsk_47-51</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_51-53</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_49-51</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_53</Name>
+		<bwdPlusTraj>track_salsk_51-53</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_53-57</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_53-55</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_55</Name>
+		<bwdPlusTraj>track_salsk_53-55</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_55-p5a</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_83-55</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ5А</Name>
+		<bwdPlusTraj>track_salsk_55-p5a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p5a</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ5А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR+YW_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_57</Name>
+		<bwdPlusTraj>track_salsk_53-57</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_57-p3a</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_57-p4a</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ4А</Name>
+		<bwdPlusTraj>track_salsk_57-p4a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p4a</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ4А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR+YW_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ3А</Name>
+		<bwdPlusTraj>track_salsk_57-p3a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p3a</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ3А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н3А</Name>
+		<bwdPlusTraj>track_salsk_p3a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p3a-86</fwdPlusTraj>
+		<SignalLiterFwd>Н3А</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н4А</Name>
+		<bwdPlusTraj>track_salsk_p4a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p4a-34</fwdPlusTraj>
+		<SignalLiterFwd>Н4А</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_113</Name>
+		<bwdPlusTraj>track_salsk_109-113</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_113-p2s</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_113-15</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_15</Name>
+		<bwdPlusTraj>track_salsk_113-15</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_15-19</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_15-17</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_19</Name>
+		<bwdPlusTraj>track_salsk_15-19</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_19-p6s</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_19-p5s</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Ч6С</Name>
+		<bwdPlusTraj>track_salsk_19-p6s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p6s</fwdPlusTraj>
+		<SignalLiterBwd>Ч6C</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Ч5С</Name>
+		<bwdPlusTraj>track_salsk_19-p5s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p5s</fwdPlusTraj>
+		<SignalLiterBwd>Ч5C</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_17</Name>
+		<bwdPlusTraj>track_salsk_15-17</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_17-p3s</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_17-p4s</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Ч3С</Name>
+		<bwdPlusTraj>track_salsk_17-p3s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p3s</fwdPlusTraj>
+		<SignalLiterBwd>Ч3C</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Ч4С</Name>
+		<bwdPlusTraj>track_salsk_17-p4s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p4s</fwdPlusTraj>
+		<SignalLiterBwd>Ч4C</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Ч2С</Name>
+		<bwdPlusTraj>track_salsk_113-p2s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p2s</fwdPlusTraj>
+		<SignalLiterBwd>Ч2C</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ2С</Name>
+		<bwdPlusTraj>track_salsk_p2s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p2s-37</fwdPlusTraj>
+		<SignalLiterFwd>НМ2С</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR+YW_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_35</Name>
+		<bwdPlusTraj>track_salsk_p4s-35</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_35-37</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p3s-35</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_45</Name>
+		<bwdPlusTraj>track_salsk_p5s-45</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_45-47</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_33-45</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_33</Name>
+		<bwdPlusTraj>track_salsk_29-33</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_33-45</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_31-33</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_31</Name>
+		<bwdPlusTraj>track_salsk_p10s-31</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_31-33</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_27-31</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_27</Name>
+		<bwdPlusTraj>track_salsk_p8s-27</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_27-31</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p9s-27</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_29</Name>
+		<bwdPlusTraj>track_salsk_p7s-29</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_29-33</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p6s-29</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ5С</Name>
+		<bwdPlusTraj>track_salsk_p5s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p5s-45</fwdPlusTraj>
+		<SignalLiterFwd>НМ5С</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ10С</Name>
+		<bwdPlusTraj>track_salsk_p10s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p10s-31</fwdPlusTraj>
+		<SignalLiterFwd>НМ10С</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ6С</Name>
+		<bwdPlusTraj>track_salsk_p6s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p6s-29</fwdPlusTraj>
+		<SignalLiterFwd>НМ6С</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ7С</Name>
+		<bwdPlusTraj>track_salsk_p7s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p7s-29</fwdPlusTraj>
+		<SignalLiterFwd>НМ7С</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ8С</Name>
+		<bwdPlusTraj>track_salsk_p8s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p8s-27</fwdPlusTraj>
+		<SignalLiterFwd>НМ8С</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ9С</Name>
+		<bwdPlusTraj>track_salsk_p9s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p9s-27</fwdPlusTraj>
+		<SignalLiterFwd>НМ9С</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ3С</Name>
+		<bwdPlusTraj>track_salsk_p3s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p3s-35</fwdPlusTraj>
+		<SignalLiterFwd>НМ3С</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ4С</Name>
+		<bwdPlusTraj>track_salsk_p4s</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p4s-35</fwdPlusTraj>
+		<SignalLiterFwd>НМ4С</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_37</Name>
+		<bwdPlusTraj>track_salsk_p2s-37</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_37-39</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_35-37</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_39</Name>
+		<bwdPlusTraj>track_salsk_37-39</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_39-49</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_39-41</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_219</Name>
+		<bwdPlusTraj>track_salsk_213-219</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_219-43</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_215-219</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_213</Name>
+		<bwdPlusTraj>track_salsk_p4-213</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_213-219</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_211-213</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_215</Name>
+		<bwdPlusTraj>track_salsk_p3-215</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_215-p5</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_215-219</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_211</Name>
+		<bwdPlusTraj>track_salsk_p1-211</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_211-213</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p2-211</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_43</Name>
+		<bwdPlusTraj>track_salsk_219-43</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_43-41</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_43-p13a</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_41</Name>
+		<bwdPlusTraj>track_salsk_43-41</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_41-p1a</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_39-41</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_49</Name>
+		<bwdPlusTraj>track_salsk_39-49</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_49-p2a</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_49-51</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ2А</Name>
+		<bwdPlusTraj>track_salsk_49-p2a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p2a-82</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ2А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR+YW_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_ЧМ1А</Name>
+		<bwdPlusTraj>track_salsk_41-p1a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p1a-76</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ1А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR+YW_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_76</Name>
+		<bwdPlusTraj>track_salsk_p1a-76</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_76-p1a</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_76-78</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ1В</Name>
+		<bwdPlusTraj>track_salsk_76-p1a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p1a-94</fwdPlusTraj>
+		<SignalLiterFwd>НМ1В</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR+YW_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_94</Name>
+		<bwdPlusTraj>track_salsk_p1a-94</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_94-84</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_94-92</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_92</Name>
+		<bwdPlusTraj>track_salsk_94-92</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_92-pt1</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_92-pt2</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_84</Name>
+		<bwdPlusTraj>track_salsk_94-84</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_84-44</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_84-82</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_82</Name>
+		<bwdPlusTraj>track_salsk_p2a-82</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_82-p2a</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_84-82</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_44</Name>
+		<bwdPlusTraj>track_salsk_84-44</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_44-42</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_p19a</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_88</Name>
+		<bwdPlusTraj>track_salsk_p2a-88</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_88-40</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_88-86</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_86</Name>
+		<bwdPlusTraj>track_salsk_p3a-86</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_86-34</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_88-86</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_42</Name>
+		<bwdPlusTraj>track_salsk_44-42</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_42-n1</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_42-40</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_40</Name>
+		<bwdPlusTraj>track_salsk_88-40</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_40-n2</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_42-40</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_34</Name>
+		<bwdPlusTraj>track_salsk_86-34</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_34-30</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p4a-34</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_30</Name>
+		<bwdPlusTraj>track_salsk_34-30</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_30-26</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_32-30</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_32</Name>
+		<bwdPlusTraj>track_salsk_p5a-32</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_32-30</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p6a-32</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н5А</Name>
+		<bwdPlusTraj>track_salsk_p5a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p5a-32</fwdPlusTraj>
+		<SignalLiterFwd>Н5А</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н6А</Name>
+		<bwdPlusTraj>track_salsk_p6a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p6a-32</fwdPlusTraj>
+		<SignalLiterFwd>Н6А</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_26</Name>
+		<bwdPlusTraj>track_salsk_30-26</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_26-28</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_26-24</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_28</Name>
+		<bwdPlusTraj>track_salsk_26-28</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_28-16</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_36-28</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_36</Name>
+		<bwdPlusTraj>track_salsk_38-36</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_36-28</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p7a-36</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н7А</Name>
+		<bwdPlusTraj>track_salsk_p7a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p7a-36</fwdPlusTraj>
+		<SignalLiterFwd>Н7А</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_38</Name>
+		<bwdPlusTraj>track_salsk_46-38</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_38-36</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p8a-38</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_46</Name>
+		<bwdPlusTraj>track_salsk_p9a-46</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_46-38</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_48-46</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_48</Name>
+		<bwdPlusTraj>track_salsk_52-48</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_48-50</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_48-46</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_60</Name>
+		<bwdPlusTraj>track_salsk_64-60</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_60-52</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_62-60</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_62</Name>
+		<bwdPlusTraj>track_salsk_p4b-62</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_62-60</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p5b-62</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н4Б</Name>
+		<bwdPlusTraj>track_salsk_p4b</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p4b-62</fwdPlusTraj>
+		<SignalLiterFwd>Н4Б</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н5Б</Name>
+		<bwdPlusTraj>track_salsk_p5b</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p5b-62</fwdPlusTraj>
+		<SignalLiterFwd>Н5Б</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_52</Name>
+		<bwdPlusTraj>track_salsk_58-52</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_52-48</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_60-52</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_58</Name>
+		<bwdPlusTraj>track_salsk_p10a-58</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_58-52</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_68-58</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_68</Name>
+		<bwdPlusTraj>track_salsk_p3b-68</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_68-58</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_70-68</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_70</Name>
+		<bwdPlusTraj>track_salsk_72-70</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_70-68</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p2b-70</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_74</Name>
+		<bwdPlusTraj>track_salsk_103-74</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_74-66</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_105-74</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_66</Name>
+		<bwdPlusTraj>track_salsk_66-64</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_64-60</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_104-64</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_64</Name>
+		<bwdPlusTraj>track_salsk_p18b-66</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_66-64</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_74-66</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_72</Name>
+		<bwdPlusTraj>track_salsk_95-72</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_72-70</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p1b-72</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н1Б</Name>
+		<bwdPlusTraj>track_salsk_p1b</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p1b-72</fwdPlusTraj>
+		<SignalLiterFwd>Н1Б</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н2Б</Name>
+		<bwdPlusTraj>track_salsk_p2b</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p2b-70</fwdPlusTraj>
+		<SignalLiterFwd>Н2Б</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н3Б</Name>
+		<bwdPlusTraj>track_salsk_p3b</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p3b-68</fwdPlusTraj>
+		<SignalLiterFwd>Н3Б</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н10А</Name>
+		<bwdPlusTraj>track_salsk_p10a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p10a-58</fwdPlusTraj>
+		<SignalLiterFwd>Н10А</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н9А</Name>
+		<bwdPlusTraj>track_salsk_p9a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p9a-46</fwdPlusTraj>
+		<SignalLiterFwd>Н9А</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н8А</Name>
+		<bwdPlusTraj>track_salsk_p8a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p8a-38</fwdPlusTraj>
+		<SignalLiterFwd>Н8А</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_24</Name>
+		<bwdPlusTraj>track_salsk_n2-24</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_24-20</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_26-24</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_16</Name>
+		<bwdPlusTraj>track_salsk_28-16</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_16-90</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_16-14</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_14</Name>
+		<bwdPlusTraj>track_salsk_20-14</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_14-12</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_16-14</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_22</Name>
+		<bwdPlusTraj>track_salsk_n1-22</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_22-18</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_p19a</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_20</Name>
+		<bwdPlusTraj>track_salsk_24-20</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_20-14</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_20-18</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_18</Name>
+		<bwdPlusTraj>track_salsk_22-18</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_18-10</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_20-18</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_12</Name>
+		<bwdPlusTraj>track_salsk_14-12</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_12-chd</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_12-10</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_10</Name>
+		<bwdPlusTraj>track_salsk_18-10</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_10-8</fwdPlusTraj>
+		<bwdMinusTraj>track_salsk_12-10</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н2</Name>
+		<bwdPlusTraj>track_salsk_40-n2</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_n2-24</fwdPlusTraj>
+		<SignalLiterFwd>Н2</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_Н1</Name>
+		<bwdPlusTraj>track_salsk_42-n1</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_n1-22</fwdPlusTraj>
+		<SignalLiterFwd>Н1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_НМ2В</Name>
+		<bwdPlusTraj>track_salsk_82-p2a</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_p2a-88</fwdPlusTraj>
+		<SignalLiterFwd>НМ2В</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM1_YGR+YW_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_50</Name>
+		<bwdPlusTraj>track_salsk_48-50</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_50-176</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>salsk_176</Name>
+		<bwdPlusTraj>track_salsk_50-176</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_176-172</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>salsk_172</Name>
+		<bwdPlusTraj>track_salsk_176-172</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_172-170</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_172-174</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_174</Name>
+		<bwdPlusTraj>track_salsk_172-174</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_174-178</fwdPlusTraj>
+	</Switch>
+	<Switch>
+		<Name>salsk_178</Name>
+		<bwdPlusTraj>track_salsk_174-178</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_178-psb4</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_178-psb5</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_170</Name>
+		<bwdPlusTraj>track_salsk_172-170</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_170-p9t</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_170-166</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_166</Name>
+		<bwdPlusTraj>track_salsk_170-166</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_166-164</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_166-162</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_162</Name>
+		<bwdPlusTraj>track_salsk_166-162</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_162-p7t</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_162-p6t</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_164</Name>
+		<bwdPlusTraj>track_salsk_166-164</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_164-160</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_164-p5t</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_160</Name>
+		<bwdPlusTraj>track_salsk_164-160</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_160-156</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_160-158</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_158</Name>
+		<bwdPlusTraj>track_salsk_160-158</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_158-p3t</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_158-p4t</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>salsk_156</Name>
+		<bwdPlusTraj>track_salsk_160-156</bwdPlusTraj>
+		<fwdPlusTraj>track_salsk_156-p2t</fwdPlusTraj>
+		<fwdMinusTraj>track_salsk_156-154</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>00269</Name>
+		<bwdPlusTraj>route2_0002_3496</bwdPlusTraj>
+		<fwdPlusTraj>route2_0003_3550</fwdPlusTraj>
+		<SignalLiterBwd>2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>2</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00270</Name>
+		<bwdPlusTraj>route2_0003_3550</bwdPlusTraj>
+		<fwdPlusTraj>route2_0004_3613</fwdPlusTraj>
+		<SignalLiterBwd>4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>4</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00271</Name>
+		<bwdPlusTraj>route2_0004_3613</bwdPlusTraj>
+		<fwdPlusTraj>route2_0005_3685</fwdPlusTraj>
+		<SignalLiterBwd>6</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>6</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00272</Name>
+		<bwdPlusTraj>route2_0005_3685</bwdPlusTraj>
+		<fwdPlusTraj>route2_0006_3712</fwdPlusTraj>
+		<SignalLiterBwd>8</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>8</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00273</Name>
+		<bwdPlusTraj>route2_0006_3712</bwdPlusTraj>
+		<fwdPlusTraj>route2_0007_3768</fwdPlusTraj>
+		<SignalLiterBwd>10</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>10</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00274</Name>
+		<bwdPlusTraj>route2_0007_3768</bwdPlusTraj>
+		<fwdPlusTraj>route2_0008_3804</fwdPlusTraj>
+		<SignalLiterBwd>12</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>12</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00275</Name>
+		<bwdPlusTraj>route2_0008_3804</bwdPlusTraj>
+		<fwdPlusTraj>route2_0009_3842</fwdPlusTraj>
+		<SignalLiterBwd>14</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>14</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00276</Name>
+		<bwdPlusTraj>route2_0009_3842</bwdPlusTraj>
+		<fwdPlusTraj>route2_0010_3896</fwdPlusTraj>
+		<SignalLiterBwd>16</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>16</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00277</Name>
+		<bwdPlusTraj>route2_0010_3896</bwdPlusTraj>
+		<fwdPlusTraj>route2_0011_3928</fwdPlusTraj>
+		<SignalLiterBwd>18</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>18</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00278</Name>
+		<bwdPlusTraj>route2_0011_3928</bwdPlusTraj>
+		<fwdPlusTraj>route2_0012_3984</fwdPlusTraj>
+		<SignalLiterBwd>20</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>20</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00279</Name>
+		<bwdPlusTraj>route2_0012_3984</bwdPlusTraj>
+		<fwdPlusTraj>route2_0013_4037</fwdPlusTraj>
+		<SignalLiterBwd>22</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>22</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00284</Name>
+		<bwdPlusTraj>route2_0017_4119</bwdPlusTraj>
+		<fwdPlusTraj>route2_0018_4174</fwdPlusTraj>
+		<SignalLiterBwd>2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>2</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00285</Name>
+		<bwdPlusTraj>route2_0018_4174</bwdPlusTraj>
+		<fwdPlusTraj>route2_0019_4237</fwdPlusTraj>
+		<SignalLiterBwd>4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>4</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00286</Name>
+		<bwdPlusTraj>route2_0019_4237</bwdPlusTraj>
+		<fwdPlusTraj>route2_0020_4311</fwdPlusTraj>
+		<SignalLiterBwd>6</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>6</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00287</Name>
+		<bwdPlusTraj>route2_0020_4311</bwdPlusTraj>
+		<fwdPlusTraj>route2_0021_4401</fwdPlusTraj>
+		<SignalLiterBwd>8</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>8</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00288</Name>
+		<bwdPlusTraj>route2_0021_4401</bwdPlusTraj>
+		<fwdPlusTraj>route2_0022_4457</fwdPlusTraj>
+		<SignalLiterBwd>10</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>10</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00289</Name>
+		<bwdPlusTraj>route2_0022_4457</bwdPlusTraj>
+		<fwdPlusTraj>route2_0023_4474</fwdPlusTraj>
+		<SignalLiterBwd>12</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>12</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00290</Name>
+		<bwdPlusTraj>route2_0023_4474</bwdPlusTraj>
+		<fwdPlusTraj>route2_0024_4526</fwdPlusTraj>
+		<SignalLiterBwd>14</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>14</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00291</Name>
+		<bwdPlusTraj>route2_0024_4526</bwdPlusTraj>
+		<fwdPlusTraj>route2_0025_4542</fwdPlusTraj>
+		<SignalLiterBwd>16</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>16</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00292</Name>
+		<bwdPlusTraj>route2_0025_4542</bwdPlusTraj>
+		<fwdPlusTraj>route2_0026_4603</fwdPlusTraj>
+		<SignalLiterBwd>18</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>18</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00293</Name>
+		<bwdPlusTraj>route2_0026_4603</bwdPlusTraj>
+		<fwdPlusTraj>route2_0027_4621</fwdPlusTraj>
+		<SignalLiterBwd>20</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>20</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00294</Name>
+		<bwdPlusTraj>route2_0027_4621</bwdPlusTraj>
+		<fwdPlusTraj>route2_0028_4647</fwdPlusTraj>
+		<SignalLiterBwd>22</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>00301</Name>
+		<bwdPlusTraj>route2_0034_4745</bwdPlusTraj>
+		<fwdPlusTraj>route2_0035_4786</fwdPlusTraj>
+		<SignalLiterBwd>2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>2</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00302</Name>
+		<bwdPlusTraj>route2_0035_4786</bwdPlusTraj>
+		<fwdPlusTraj>route2_0036_4832</fwdPlusTraj>
+		<SignalLiterBwd>4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>4</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00303</Name>
+		<bwdPlusTraj>route2_0036_4832</bwdPlusTraj>
+		<fwdPlusTraj>route2_0037_4899</fwdPlusTraj>
+		<SignalLiterBwd>6</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>6</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00304</Name>
+		<bwdPlusTraj>route2_0037_4899</bwdPlusTraj>
+		<fwdPlusTraj>route2_0038_4940</fwdPlusTraj>
+		<SignalLiterBwd>8</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>8</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00305</Name>
+		<bwdPlusTraj>route2_0038_4940</bwdPlusTraj>
+		<fwdPlusTraj>route2_0039_4983</fwdPlusTraj>
+		<SignalLiterBwd>10</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>10</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00306</Name>
+		<bwdPlusTraj>route2_0039_4983</bwdPlusTraj>
+		<fwdPlusTraj>route2_0040_5004</fwdPlusTraj>
+		<SignalLiterBwd>12</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>12</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00307</Name>
+		<bwdPlusTraj>route2_0040_5004</bwdPlusTraj>
+		<fwdPlusTraj>route2_0041_5037</fwdPlusTraj>
+		<SignalLiterBwd>14</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>14</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00308</Name>
+		<bwdPlusTraj>route2_0041_5037</bwdPlusTraj>
+		<fwdPlusTraj>route2_0042_5051</fwdPlusTraj>
+		<SignalLiterBwd>16</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>16</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00309</Name>
+		<bwdPlusTraj>route2_0042_5051</bwdPlusTraj>
+		<fwdPlusTraj>route2_0043_5069</fwdPlusTraj>
+		<SignalLiterBwd>18</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>18</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00310</Name>
+		<bwdPlusTraj>route2_0043_5069</bwdPlusTraj>
+		<fwdPlusTraj>route2_0044_5084</fwdPlusTraj>
+		<SignalLiterBwd>20</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>20</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00311</Name>
+		<bwdPlusTraj>route2_0044_5084</bwdPlusTraj>
+		<fwdPlusTraj>route2_0045_5108</fwdPlusTraj>
+		<SignalLiterBwd>22</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>22</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00315</Name>
+		<bwdPlusTraj>route2_0048_5183</bwdPlusTraj>
+		<fwdPlusTraj>route2_0049_5214</fwdPlusTraj>
+		<SignalLiterBwd>2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>2</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00316</Name>
+		<bwdPlusTraj>route2_0049_5214</bwdPlusTraj>
+		<fwdPlusTraj>route2_0050_5237</fwdPlusTraj>
+		<SignalLiterBwd>4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>4</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00317</Name>
+		<bwdPlusTraj>route2_0050_5237</bwdPlusTraj>
+		<fwdPlusTraj>route2_0051_5260</fwdPlusTraj>
+		<SignalLiterBwd>6</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>6</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00318</Name>
+		<bwdPlusTraj>route2_0051_5260</bwdPlusTraj>
+		<fwdPlusTraj>route2_0052_5293</fwdPlusTraj>
+		<SignalLiterBwd>8</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>8</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00319</Name>
+		<bwdPlusTraj>route2_0052_5293</bwdPlusTraj>
+		<fwdPlusTraj>route2_0053_5352</fwdPlusTraj>
+		<SignalLiterBwd>10</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>10</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00320</Name>
+		<bwdPlusTraj>route2_0053_5352</bwdPlusTraj>
+		<fwdPlusTraj>route2_0054_5396</fwdPlusTraj>
+		<SignalLiterBwd>12</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>12</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00321</Name>
+		<bwdPlusTraj>route2_0054_5396</bwdPlusTraj>
+		<fwdPlusTraj>route2_0055_5421</fwdPlusTraj>
+		<SignalLiterBwd>14</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>14</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00322</Name>
+		<bwdPlusTraj>route2_0055_5421</bwdPlusTraj>
+		<fwdPlusTraj>route2_0056_5441</fwdPlusTraj>
+		<SignalLiterBwd>16</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>16</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00323</Name>
+		<bwdPlusTraj>route2_0056_5441</bwdPlusTraj>
+		<fwdPlusTraj>route2_0057_5503</fwdPlusTraj>
+		<SignalLiterBwd>18</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>18</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00324</Name>
+		<bwdPlusTraj>route2_0057_5503</bwdPlusTraj>
+		<fwdPlusTraj>route2_0058_5545</fwdPlusTraj>
+		<SignalLiterBwd>20</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>20</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00331</Name>
+		<bwdPlusTraj>route2_0064_5615</bwdPlusTraj>
+		<fwdPlusTraj>route2_0065_5634</fwdPlusTraj>
+		<SignalLiterBwd>2</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_T_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>2</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00332</Name>
+		<bwdPlusTraj>route2_0065_5634</bwdPlusTraj>
+		<fwdPlusTraj>route2_0066_5737</fwdPlusTraj>
+		<SignalLiterBwd>4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM1_YGR_3_line</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+		<SignalLiterFwd>4</SignalLiterFwd>
+		<SignalModelFwd>empty_line</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч1</Name>
+		<bwdPlusTraj>track_vol_9-p1</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p1</fwdPlusTraj>
+		<SignalLiterBwd>Ч1</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_GR+YW_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ1</Name>
+		<bwdPlusTraj>track_vol_p1</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p1-82</fwdPlusTraj>
+		<SignalLiterFwd>НМ1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR+YW_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_82</Name>
+		<bwdPlusTraj>track_vol_p1-82</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_82-80</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_84-82</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_1</Name>
+		<bwdPlusTraj>track_vol_p301</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_1-p4b</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_1-3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_7</Name>
+		<bwdPlusTraj>track_vol_37-7</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_7-17</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_5-7</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_39</Name>
+		<bwdPlusTraj>track_vol_41-39</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_39-37</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_p278-39</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_37</Name>
+		<bwdPlusTraj>track_vol_p22-37</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_37-7</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_39-37</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_17</Name>
+		<bwdPlusTraj>track_vol_7-17</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_17-13</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_17-19</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_13</Name>
+		<bwdPlusTraj>track_vol_17-13</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_13-15</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_11-13</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_15</Name>
+		<bwdPlusTraj>track_vol_13-15</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_15-p3</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_15-p4</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч3</Name>
+		<bwdPlusTraj>track_vol_15-p3</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p3</fwdPlusTraj>
+		<SignalLiterBwd>Ч3</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ3</Name>
+		<bwdPlusTraj>track_vol_p3</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p3-76</fwdPlusTraj>
+		<SignalLiterFwd>НМ3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR+YW_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_76</Name>
+		<bwdPlusTraj>track_vol_p3-76</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_76-62</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_76-74</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_62</Name>
+		<bwdPlusTraj>track_vol_76-62</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_62-50</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_64-62</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_50</Name>
+		<bwdPlusTraj>track_vol_62-50</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_50-44</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_50-48</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_44</Name>
+		<bwdPlusTraj>track_vol_50-44</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_44-42</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_46-44</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_42</Name>
+		<bwdPlusTraj>track_vol_44-42</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_42-p23a</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_42-40</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_ЧМ23А</Name>
+		<bwdPlusTraj>track_vol_42-p23a</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p23a</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ23А</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR+YW_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ23А</Name>
+		<bwdPlusTraj>track_vol_p23a</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p23a-28</fwdPlusTraj>
+		<SignalLiterFwd>НМ23А</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR+YW_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_28</Name>
+		<bwdPlusTraj>track_vol_p23a-28</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_28-p23b</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_30-28</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_ЧМ23Б</Name>
+		<bwdPlusTraj>track_vol_28-p23b</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p23b</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ23Б</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR+YW_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Н23Б</Name>
+		<bwdPlusTraj>track_vol_p23b</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p23b-6</fwdPlusTraj>
+		<SignalLiterFwd>Н23Б</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_6</Name>
+		<bwdPlusTraj>track_vol_p23b-6</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_6-chz</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_8-6</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Чз</Name>
+		<bwdPlusTraj>track_vol_6-chz</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_chz-pchz</fwdPlusTraj>
+		<SignalLiterBwd>Чз</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч4</Name>
+		<bwdPlusTraj>track_vol_15-p4</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p4</fwdPlusTraj>
+		<SignalLiterBwd>Ч4</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ4</Name>
+		<bwdPlusTraj>track_vol_p4</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p4-74</fwdPlusTraj>
+		<SignalLiterFwd>НМ4</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_74</Name>
+		<bwdPlusTraj>track_vol_p4-74</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_74-72</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_76-74</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_72</Name>
+		<bwdPlusTraj>track_vol_74-72</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_72-64</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_78-72</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_64</Name>
+		<bwdPlusTraj>track_vol_72-64</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_64-66</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_64-62</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_66</Name>
+		<bwdPlusTraj>track_vol_64-66</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_66-58</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_p7-66</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>	
+	<Switch>
+		<Name>vol_58</Name>
+		<bwdPlusTraj>track_vol_66-58</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_58-52</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_p8-58</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>		
+	<Switch>
+		<Name>vol_52</Name>
+		<bwdPlusTraj>track_vol_58-52</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_52-46</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_54-52</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>	
+	<Switch>
+		<Name>vol_46</Name>
+		<bwdPlusTraj>track_vol_52-46</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_46-8</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_46-44</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ2</Name>
+		<bwdPlusTraj>track_vol_p2</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p2-80</fwdPlusTraj>
+		<SignalLiterFwd>НМ2</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR+YW_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_80</Name>
+		<bwdPlusTraj>track_vol_p2-80</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_80-48</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_82-80</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_48</Name>
+		<bwdPlusTraj>track_vol_80-48</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_48-40</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_50-48</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_40</Name>
+		<bwdPlusTraj>track_vol_48-40</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_40-p2b</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_42-40</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_ЧМ2Б</Name>
+		<bwdPlusTraj>track_vol_40-p2b</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p2b</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ2Б</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR+YW_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ2Б</Name>
+		<bwdPlusTraj>track_vol_p2b</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p2b-p2v</fwdPlusTraj>
+		<SignalLiterFwd>НМ2Б</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YGR+YW_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_ЧМ2В</Name>
+		<bwdPlusTraj>track_vol_p2b-p2v</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p2v</fwdPlusTraj>
+		<SignalLiterBwd>ЧМ2В</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YGR+YW_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Н2В</Name>
+		<bwdPlusTraj>track_vol_p2v</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p2v-8</fwdPlusTraj>
+		<SignalLiterFwd>Н2В</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_8</Name>
+		<bwdPlusTraj>track_vol_p2v-8</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_8-ch</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_8-6</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч</Name>
+		<bwdPlusTraj>track_vol_8-ch</bwdPlusTraj>
+		<fwdPlusTraj>route1_0142_2369</fwdPlusTraj>
+		<SignalLiterBwd>Ч</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>sal_Н</Name>
+		<bwdPlusTraj>route1_0151_2524</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_n-5</fwdPlusTraj>
+		<SignalLiterFwd>Н</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YG+RY+W_2+2+1_entr</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>sal_5</Name>
+		<bwdPlusTraj>track_sal_n-5</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_5-p1</fwdPlusTraj>
+		<fwdMinusTraj>track_sal_5-11</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>sal_Ч1</Name>
+		<bwdPlusTraj>track_sal_5-p1</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_p1</fwdPlusTraj>
+		<SignalLiterBwd>Ч1</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YG+RY_2+2_exit</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>sal_Н1</Name>
+		<bwdPlusTraj>track_sal_p1</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_p1-4</fwdPlusTraj>
+		<SignalLiterFwd>Н1</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>00369</Name>
+		<bwdPlusTraj>track_sal_p1-4</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_4-2</fwdPlusTraj>
+		<bwdMinusTraj>track_sal_8-4</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>sal_2</Name>
+		<bwdPlusTraj>track_sal_4-2</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_2-ch</fwdPlusTraj>
+		<fwdMinusTraj>track_sal_2-10</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>sal_Ч</Name>
+		<bwdPlusTraj>track_sal_2-ch</bwdPlusTraj>
+		<fwdPlusTraj>route1_0155_2579</fwdPlusTraj>
+		<SignalLiterBwd>Ч</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_MM2_YG+RY+W_2+2+1_entr</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>sal_11</Name>
+		<bwdPlusTraj>track_sal_5-11</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_11-p5</fwdPlusTraj>
+		<fwdMinusTraj>track_sal_11-p3</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>sal_8</Name>
+		<bwdPlusTraj>track_sal_p3-8</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_8-4</fwdPlusTraj>
+		<bwdMinusTraj>track_sal_p5-8</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>sal_Н3</Name>
+		<bwdPlusTraj>track_sal_p3</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_p3-8</fwdPlusTraj>
+		<SignalLiterFwd>Н3</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>sal_Н5</Name>
+		<bwdPlusTraj>track_sal_p5</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_p5-8</fwdPlusTraj>
+		<SignalLiterFwd>Н5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_MM2_YG+RY_2+2_exit</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>sal_Ч5</Name>
+		<bwdPlusTraj>track_sal_11-p5</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_p5</fwdPlusTraj>
+		<SignalLiterBwd>Ч5</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>sal_Ч3</Name>
+		<bwdPlusTraj>track_sal_11-p3</bwdPlusTraj>
+		<fwdPlusTraj>track_sal_p3</fwdPlusTraj>
+		<SignalLiterBwd>Ч3</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_19</Name>
+		<bwdPlusTraj>track_vol_17-19</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_19-21</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_19-p5</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_21</Name>
+		<bwdPlusTraj>track_vol_19-21</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_21-23</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_21-p6</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_23</Name>
+		<bwdPlusTraj>track_vol_p25-23</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_23-25</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_21-23</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_25</Name>
+		<bwdPlusTraj>track_vol_23-25</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_25-27</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_25-29</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_27</Name>
+		<bwdPlusTraj>track_vol_25-27</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_27-p7</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_27-31</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>	
+	<Switch>
+		<Name>vol_31</Name>
+		<bwdPlusTraj>track_vol_27-31</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_31-p9</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_31-p8</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>		
+	<Switch>
+		<Name>vol_29</Name>
+		<bwdPlusTraj>track_vol_25-29</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_29-p10</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_29-33</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>			
+	<Switch>
+		<Name>vol_33</Name>
+		<bwdPlusTraj>track_vol_29-33</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_33-p13</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_33-35</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>			
+	<Switch>
+		<Name>vol_35</Name>
+		<bwdPlusTraj>track_vol_33-35</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_35-p12</fwdPlusTraj>
+		<fwdMinusTraj>track_vol_35-p11</fwdMinusTraj>
+		<state_fwd>1</state_fwd>
+	</Switch>
+	<Switch>
+		<Name>vol_78</Name>
+		<bwdPlusTraj>track_vol_p6-78</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_78-72</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_p5-78</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_54</Name>
+		<bwdPlusTraj>track_vol_56-54</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_54-52</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_60-54</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_60</Name>
+		<bwdPlusTraj>track_vol_70-60</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_60-54</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_p13-60</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_70</Name>
+		<bwdPlusTraj>track_vol_p11-70</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_70-60</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_p12-70</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_56</Name>
+		<bwdPlusTraj>track_vol_p9-56</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_56-54</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_p10-56</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ13</Name>
+		<bwdPlusTraj>track_vol_p13</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p13-60</fwdPlusTraj>
+		<SignalLiterFwd>НМ13</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ12</Name>
+		<bwdPlusTraj>track_vol_p12</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p12-70</fwdPlusTraj>
+		<SignalLiterFwd>НМ12</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ11</Name>
+		<bwdPlusTraj>track_vol_p11</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p11-70</fwdPlusTraj>
+		<SignalLiterFwd>НМ11</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ10</Name>
+		<bwdPlusTraj>track_vol_p10</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p10-56</fwdPlusTraj>
+		<SignalLiterFwd>НМ10</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ9</Name>
+		<bwdPlusTraj>track_vol_p9</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p9-56</fwdPlusTraj>
+		<SignalLiterFwd>НМ9</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ8</Name>
+		<bwdPlusTraj>track_vol_p8</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p8-58</fwdPlusTraj>
+		<SignalLiterFwd>НМ8</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ7</Name>
+		<bwdPlusTraj>track_vol_p7</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p7-66</fwdPlusTraj>
+		<SignalLiterFwd>НМ7</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ6</Name>
+		<bwdPlusTraj>track_vol_p6</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p6-78</fwdPlusTraj>
+		<SignalLiterFwd>НМ6</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_НМ5</Name>
+		<bwdPlusTraj>track_vol_p5</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p5-78</fwdPlusTraj>
+		<SignalLiterFwd>НМ5</SignalLiterFwd>
+		<SignalModelFwd>RM_sig_P_KM1_GR+YW_2+2_rout</SignalModelFwd>
+		<RelPosVectorFwd>2.5 -2.75 0.0</RelPosVectorFwd>
+		<RelRotVectorFwd>0.0 0.0 0.0</RelRotVectorFwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч5</Name>
+		<bwdPlusTraj>track_vol_19-p5</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p5</fwdPlusTraj>
+		<SignalLiterBwd>Ч5</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч6</Name>
+		<bwdPlusTraj>track_vol_21-p6</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p6</fwdPlusTraj>
+		<SignalLiterBwd>Ч6</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч7</Name>
+		<bwdPlusTraj>track_vol_27-p7</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p7</fwdPlusTraj>
+		<SignalLiterBwd>Ч7</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч8</Name>
+		<bwdPlusTraj>track_vol_31-p8</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p8</fwdPlusTraj>
+		<SignalLiterBwd>Ч8</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч9</Name>
+		<bwdPlusTraj>track_vol_31-p9</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p9</fwdPlusTraj>
+		<SignalLiterBwd>Ч9</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч10</Name>
+		<bwdPlusTraj>track_vol_29-p10</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p10</fwdPlusTraj>
+		<SignalLiterBwd>Ч10</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч11</Name>
+		<bwdPlusTraj>track_vol_35-p11</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p11</fwdPlusTraj>
+		<SignalLiterBwd>Ч11</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч12</Name>
+		<bwdPlusTraj>track_vol_35-p12</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p12</fwdPlusTraj>
+		<SignalLiterBwd>Ч12</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_Ч13</Name>
+		<bwdPlusTraj>track_vol_33-p13</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_p13</fwdPlusTraj>
+		<SignalLiterBwd>Ч13</SignalLiterBwd>
+		<SignalModelBwd>RM_sig_P_KM1_YGY+WR_3+2_rout</SignalModelBwd>
+		<RelPosVectorBwd>2.5 -2.75 0.0</RelPosVectorBwd>
+		<RelRotVectorBwd>0.0 0.0 0.0</RelRotVectorBwd>
+	</Switch>
+	<Switch>
+		<Name>vol_84</Name>
+		<bwdPlusTraj>track_vol_p21-84</bwdPlusTraj>
+		<fwdPlusTraj>track_vol_84-82</fwdPlusTraj>
+		<bwdMinusTraj>track_vol_p19-84</bwdMinusTraj>
+		<state_bwd>1</state_bwd>
+	</Switch>
+</Config>

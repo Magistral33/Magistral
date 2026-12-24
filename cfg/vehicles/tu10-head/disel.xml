@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Device>
+        <Order>3</Order>
+        <SubStepNum>1</SubStepNum>
+        <Solver>euler</Solver>
+
+        <!-- Параметры дизеля ЯМЗ-6563.10 по инструкции ТУ10:
+             230 л.с. (169 кВт), момент 882 Н·м при 1100...1300 об/мин,
+             холостой ход 600±50, номинальные 1900, максимум без нагрузки 2150.
+             omega = об/мин * 2*pi/60:  600 -> 62.8,  2150 -> 225.1 -->
+        <Mc>882.0</Mc>
+        <J>10.0</J>
+        <omega_min>62.8</omega_min>
+        <omega_max>225.1</omega_max>
+        <start_time>4.0</start_time>
+        <Qmax>0.125</Qmax>
+
+        <K0>0.125</K0>
+        <K1>3e-4</K1>
+        <K2>0.3</K2>
+        <K3>7.0e4</K3>
+        <K4>0.01</K4>
+    </Device>
+</Config>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+	<!-- Кран вспомогательного тормоза №254 (штатная модель kvt254).
+	     Пять ступеней рукоятки: 0 - отпуск, 1 - 1,3; 2 - 2,0; 3 - 3,0;
+	     4 - 4,0 кгс/см2. SignalID 10 - FS_KRAN_LOCO (0..1). -->
+	<AnalogRotation>
+		<SignalID>10</SignalID>
+		<Duration>10.0</Duration>
+		<Axis>0.0 1.0 0.0</Axis>
+	</AnalogRotation>
+
+	<KeyPoint>
+		<Param>0.0</Param>
+		<Value>0.0</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>0.325</Param>
+		<Value>32.6</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>0.5</Param>
+		<Value>45.0</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>0.752</Param>
+		<Value>67.3</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>1.0</Param>
+		<Value>90.0</Value>
+	</KeyPoint>
+
+</Config>

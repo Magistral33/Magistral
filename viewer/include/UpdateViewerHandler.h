@@ -77,6 +77,10 @@ public:
 
     void changeCurrentVehicle();
 
+    /// Активна ли камера из кабины (F1/F2 - взгляд из кабины управляемой ПЕ).
+    /// Используется HUD: подсказки кабины показываются только после входа в кабину.
+    bool isCabineView() const;
+
     void setKeyboard(vsg::ref_ptr<vsg::Keyboard> keyboard)
     {
         _keyboard = keyboard;

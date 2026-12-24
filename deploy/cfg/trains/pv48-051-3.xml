@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Common>
+        <ChargingPressure>0.5</ChargingPressure>
+        <InitMainResPressure>0.8</InitMainResPressure>
+        <NoAir>0</NoAir>
+        <Title>Состав PV48-051 (3 вагона)</Title>
+        <Description>Три пассажирских вагона PV48-051 на станции Волгодонская.</Description>
+    </Common>
+    <Vehicle>
+        <ModuleDir>passcar</ModuleDir>
+        <Module>passcar</Module>
+        <ModuleConfigDir>pv48-051</ModuleConfigDir>
+        <ModuleConfig>pv48-051</ModuleConfig>
+        <IsOrientationForward>1</IsOrientationForward>
+        <Count>3</Count>
+        <PayloadCoeff>0</PayloadCoeff>
+    </Vehicle>
+</Config>

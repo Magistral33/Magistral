@@ -33,6 +33,9 @@ private:
 
     vsg::ref_ptr<vsg::MatrixTransform> transform_node = nullptr;
 
+    int dbg_budget = 6;
+    float dbg_last_signal = -999.0f;
+
     void update(float current_signal) override;
 
     bool load_config(CfgReader &cfg) override;

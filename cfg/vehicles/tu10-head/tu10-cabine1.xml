@@ -1,0 +1,619 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <!--
+        Органы управления кабины 1 ТУ10.
+        ObjectName должен совпадать с именем МЕША в модели tu10/tu10.gltf
+        (именно имя меша возвращает picker; у мешей есть суффикс .001/.002/.004,
+        у узлов-осей суффикса нет).
+        Значения ID читает модуль tu10-head (control_inputs):
+          100 - контроллер машиниста (КМ):  удерживать ЛКМ - набор тяги
+          101 - реверсор:                   клик - переключить ход 0 -> +1 -> -1 -> 0
+          102 - кран тормоза (254):         удерживать ЛКМ - набор торможения
+          103 - кран локомотива (394):      удерживать ЛКМ - отпуск тормоза
+          104 - пуск дизеля (кнопка):       клик
+          105 - стоп дизеля (кнопка):       клик
+        Остальные ID (106..123) оставлены, чтобы vl60-iocontroller не терял свои
+        контролы, но к объектам модели не привязаны.
+    -->
+    <!--
+        «Холодный» запуск (панель №4: кнопки «Пуск», «Стоп», «Диагностика»;
+        тумблеры АБ/ЭСУД/Приборная панель/Управление - с клавиатуры):
+          Shift+7 - АКБ «Масса» (АБ), питание приборов появляется только после неё
+          Shift+1 - АВ «ЭСУД» (только после «Массы»)
+          Shift+2 - АВ «Приборная панель»
+          Shift+3 - тумблер «Управление» (после «Массы» и «ЭСУД»)
+          Shift+4 - кнопка «Пуск» дизеля (после самотеста ЭСУД 2 с; реверсор в «0»)
+          Shift+5 - кнопка «Стоп» дизеля
+          Shift+6 - кнопка «Диагностика» (повторный самотест)
+          S       - пуск дизеля (дублирование кнопки «Пуск» панели)
+          R       - реверсор: 0 -> +1 -> -1 -> 0 (пуск только при «0»)
+          W / A   - контроллер: набор / сброс тяги
+        ЭПК и КЛУБ-У:
+          F       - тумблер ЭПК (питание только от АБ; только после зарядки ТМ)
+          C       - РБ: подтверждение бдительности (взводит ЭПК)
+          правый Shift - второе РБ (дублирует C)
+          O       - питание КЛУБ-У (только от АБ)
+          K       - бдительность КЛУБ-У (кнопка «К»)
+        Отладка:
+          X       - быстрый пуск дизеля (если разрешён в tu10-test.xml)
+          H / F1  - подсказка курсанта (в viewer)
+        Тормоза (порядок приёмки: сначала зарядка ТМ и отпуск 254, потом ЭПК):
+          T       - кран 395 -> II (поездное, зарядка ТМ до ~5 атм)
+          [ / ]   - кран 254: ступень вниз (к отпуску 0) / вверх (к полному торможению)
+          Space / - - кран 395: шаг вверх (к VI) / шаг вниз (к I)
+          B       - кран 395 -> VI (экстренное торможение)
+          G       - продувка тормозной магистрали
+          ЭПК (F) включается только после зарядки ТМ и отпуска крана 254,
+          иначе автостоп разрядит пустую магистраль.
+    -->
+
+    <Control>
+        <ID>100</ID>
+        <Name>Tu10_Kontroller</Name>
+        <Description>Контроллер машиниста (КМ): удерживать ЛКМ - набор тяги</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_U</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName>CAB1_KM_MAIN_HANDLE_POS.002</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>101</ID>
+        <Name>Tu10_Reversor</Name>
+        <Description>Реверсор: клик - переключить ход</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_I</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName>CAB1_IS_REVERS_HANDLE.001</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>102</ID>
+        <Name>Tu10_Kran395</Name>
+        <Description>Кран машиниста 395: клик - следующее положение (I отпуск ... V экстренное)</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_O</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName>CAB1_BRAKE_CRANE_HANDLE_POS.004</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>103</ID>
+        <Name>Tu10_Kran254</Name>
+        <Description>Кран вспомогательного тормоза 254: клик - следующее положение (0..5)</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_P</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName>CAB1_LOCO_CRANE_HANDLE_POS.001</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>104</ID>
+        <Name>Tu10_StartLegacy</Name>
+        <Description>Резерв (пуск - кнопка на панели №4, ID 110)</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_P</KeyName>
+        <KeyModOnName>Alt</KeyModOnName>
+        <KeyModOffName>Alt</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>105</ID>
+        <Name>Tu10_StopLegacy</Name>
+        <Description>Резерв (стоп - кнопка на панели №4, ID 111)</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_T</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Shift</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <!-- Далее - контролы vl60-iocontroller без привязки к модели ТУ10 -->
+
+    <!-- Панель №4 временно убрана из модели: геометрия и привязки удалены.
+         ID 106..112 оставлены как резерв, чтобы не сдвигать нумерацию.
+         Цепочка «холодного» пуска по инструкции соблюдается клавиатурой:
+           Shift+7 - АКБ «Масса»
+           Shift+1 - АВ «ЭСУД»
+           Shift+2 - АВ «Приборная панель»
+           Shift+3 - тумблер «Управление» (только после «Массы» и «ЭСУД»)
+           Shift+4 - кнопка «Пуск» (только после самотеста ЭСУД, 2 с)
+           Shift+5 - кнопка «Стоп»
+           Shift+6 - кнопка «Диагностика» (повторный самотест) -->
+
+    <Control>
+        <ID>106</ID>
+        <Name>Tu10_Mass</Name>
+        <Description>АКБ «Масса» (Shift+7) - начало цепочки пуска</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_7</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>107</ID>
+        <Name>Tu10_Esud</Name>
+        <Description>АВ «ЭСУД» (Shift+1) - после «Массы»</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_1</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>108</ID>
+        <Name>Tu10_PribPanel</Name>
+        <Description>АВ «Приборная панель» (Shift+2) - после «Массы» и «ЭСУД»</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_2</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>109</ID>
+        <Name>Tu10_Upravlenie</Name>
+        <Description>Тумблер «Управление» (Shift+3) - только при «Массе» и «ЭСУД»</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_3</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>110</ID>
+        <Name>Tu10_StartDiesel</Name>
+        <Description>Кнопка «Пуск» дизеля (Shift+4) - после самотеста ЭСУД (2 с)</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_4</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>111</ID>
+        <Name>Tu10_StopDiesel</Name>
+        <Description>Кнопка «Стоп» дизеля (Shift+5)</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_5</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>112</ID>
+        <Name>Tu10_Diagnostika</Name>
+        <Description>Кнопка «Диагностика» (Shift+6) - повторный самотест ЭСУД</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_6</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+
+    <Control>
+        <ID>113</ID>
+        <Name>Tu10_Unused_CU</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Y</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>114</ID>
+        <Name>Tu10_Unused_SpotHigh</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_H</KeyName>
+        <KeyModOnName>Alt</KeyModOnName>
+        <KeyModOffName>Alt</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>115</ID>
+        <Name>Tu10_Unused_SpotLow</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_H</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>116</ID>
+        <Name>Tu10_Unused_CabLightLow</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_K</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>117</ID>
+        <Name>Tu10_Unused_CabLightHigh</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_K</KeyName>
+        <KeyModOnName>Alt</KeyModOnName>
+        <KeyModOffName>Alt</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>118</ID>
+        <Name>Tu10_Unused_LightDevices</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_L</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>119</ID>
+        <Name>Tu10_Unused_BufLightL</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_G</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>120</ID>
+        <Name>Tu10_Unused_BufLightR</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_J</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>121</ID>
+        <Name>Tu10_Unused_BufColorL</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_G</KeyName>
+        <KeyModOnName>Alt</KeyModOnName>
+        <KeyModOffName>Alt</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>122</ID>
+        <Name>Tu10_Unused_BufColorR</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_J</KeyName>
+        <KeyModOnName>Alt</KeyModOnName>
+        <KeyModOffName>Alt</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+    <Control>
+        <ID>123</ID>
+        <Name>Tu10_Unused_EPB</Name>
+        <Description>резерв</Description>
+        <Type>Toggle</Type>
+        <value>0.0</value>
+        <KeyName>KEY_V</KeyName>
+        <KeyModOnName>Shift</KeyModOnName>
+        <KeyModOffName>Control</KeyModOffName>
+        <ObjectName></ObjectName>
+    </Control>
+
+
+    <!-- ================= Клавиатура КЛУБ-У (БИП-УТ) =================
+         Клавиши нарисованы в текстуре панели; в модели над ними лежат
+         плоские четырёхугольники KLUB_KEY_* (выступают на 2 мм).
+         ID читает модуль tu10-head.
+    -->
+
+    <Control>
+        <ID>150</ID>
+        <Name>Tu10_Klub_5</Name>
+        <Description>КЛУБ-У: цифра 5</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_5</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>151</ID>
+        <Name>Tu10_Klub_6</Name>
+        <Description>КЛУБ-У: цифра 6</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_6</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>152</ID>
+        <Name>Tu10_Klub_7</Name>
+        <Description>КЛУБ-У: цифра 7</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_7</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>153</ID>
+        <Name>Tu10_Klub_8</Name>
+        <Description>КЛУБ-У: цифра 8</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_8</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>154</ID>
+        <Name>Tu10_Klub_9</Name>
+        <Description>КЛУБ-У: цифра 9</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_9</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>155</ID>
+        <Name>Tu10_Klub_0</Name>
+        <Description>КЛУБ-У: цифра 0</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_0</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>156</ID>
+        <Name>Tu10_Klub_1</Name>
+        <Description>КЛУБ-У: цифра 1</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_1</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>157</ID>
+        <Name>Tu10_Klub_2</Name>
+        <Description>КЛУБ-У: цифра 2</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_2</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>158</ID>
+        <Name>Tu10_Klub_3</Name>
+        <Description>КЛУБ-У: цифра 3</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_3</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>159</ID>
+        <Name>Tu10_Klub_4</Name>
+        <Description>КЛУБ-У: цифра 4</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_4</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>160</ID>
+        <Name>Tu10_Klub_PLUS</Name>
+        <Description>КЛУБ-У: увеличить набранное число</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_PLUS</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>161</ID>
+        <Name>Tu10_Klub_MINUS</Name>
+        <Description>КЛУБ-У: уменьшить набранное число</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_MINUS</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>162</ID>
+        <Name>Tu10_Klub_P</Name>
+        <Description>КЛУБ-У: индикатор "П"</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_P</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>163</ID>
+        <Name>Tu10_Klub_L</Name>
+        <Description>КЛУБ-У: проверка ламп (все ячейки)</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_L</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>164</ID>
+        <Name>Tu10_Klub_VK</Name>
+        <Description>КЛУБ-У: ввод набранного числа (поправка координаты)</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_VK</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>165</ID>
+        <Name>Tu10_Klub_I</Name>
+        <Description>КЛУБ-У: кассета</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_I</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>166</ID>
+        <Name>Tu10_Klub_K</Name>
+        <Description>КЛУБ-У: бдительность</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_K</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>167</ID>
+        <Name>Tu10_Klub_RMP</Name>
+        <Description>КЛУБ-У: запрет отпуска</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_RMP</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>168</ID>
+        <Name>Tu10_Klub_POVT</Name>
+        <Description>КЛУБ-У: повтор (мигание зелёных ячеек)</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_POVT</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>169</ID>
+        <Name>Tu10_Klub_OTM</Name>
+        <Description>КЛУБ-У: направление прямо/бок</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_OTM</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>170</ID>
+        <Name>Tu10_Klub_OS</Name>
+        <Description>КЛУБ-У: сброс поправки координаты</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_OS</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>171</ID>
+        <Name>Tu10_Klub_K20</Name>
+        <Description>КЛУБ-У: индикатор "М"</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_K20</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>172</ID>
+        <Name>Tu10_Klub_CANCEL</Name>
+        <Description>КЛУБ-У: очистить набранное число</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_CANCEL</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>173</ID>
+        <Name>Tu10_Klub_UP</Name>
+        <Description>КЛУБ-У: следующее ограничение +5 км/ч</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_UP</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>174</ID>
+        <Name>Tu10_Klub_DOWN</Name>
+        <Description>КЛУБ-У: следующее ограничение -5 км/ч</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_DOWN</ObjectName>
+    </Control>
+
+    <Control>
+        <ID>175</ID>
+        <Name>Tu10_Klub_F</Name>
+        <Description>КЛУБ-У: самоконтроль индикации</Description>
+        <Type>Button</Type>
+        <value>0.0</value>
+        <KeyName>KEY_Undefined</KeyName>
+        <ObjectName>KLUB_KEY_F</ObjectName>
+    </Control>
+
+</Config>

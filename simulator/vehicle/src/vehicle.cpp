@@ -1,4 +1,4 @@
-﻿//------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
 //
 //      Vehicle base class
 //      (c) maisvendoo, 03/09/2018
@@ -624,6 +624,13 @@ void Vehicle::integrationProcess(const simulator_time_t& t, const double& dt)
         {
             pressed_keys.insert(pressed_keys_at_cab.begin(), pressed_keys_at_cab.end());
         }
+
+        // «Сырые» (VK) клавиши - тоже объединяем по всем кабинам
+        pressed_raw_mask = 0;
+        for (const raw_keys_mask_t mask_at_cab : pressed_raw_masks_by_cabine)
+        {
+            pressed_raw_mask |= mask_at_cab;
+        }
     }
 
     process(t, dt);
@@ -698,6 +705,55 @@ void Vehicle::setKeyboardControl(const uint8_t& cab_num, const std::vector<uint1
 
     std::lock_guard lock(keyboard_mutex);
     pressed_keys_by_cabine[cab_num].insert(pressed_keys.begin(), pressed_keys.end());
+
+    // VK-коды (0x01..0x3F, например VK_V = 0x56) в сетевом сообщении
+    // приходят вместе с буквенными keyBase; запоминаем их отдельно,
+    // чтобы тангента рации работала при любой раскладке клавиатуры.
+    for (const uint16_t key : pressed_keys)
+    {
+        if (key < 64)
+        {
+            pressed_raw_masks_by_cabine[cab_num] |= rawMask(key);
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+void Vehicle::setRawKeyboardControl(const std::uint8_t& cab_num, raw_keys_mask_t mask)
+{
+    if (cab_num >= pressed_raw_masks_by_cabine.size())
+        return;
+
+    std::lock_guard lock(keyboard_mutex);
+    pressed_raw_masks_by_cabine[cab_num] |= mask;
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+void Vehicle::resetRawKeyboardControl(const std::uint8_t& cab_num)
+{
+    if (cab_num >= pressed_raw_masks_by_cabine.size())
+        return;
+
+    std::lock_guard lock(keyboard_mutex);
+    pressed_raw_masks_by_cabine[cab_num] = 0;
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
+bool Vehicle::isRawKeyPressed(std::uint16_t vk) const
+{
+    if (vk >= 64)
+    {
+        return false;
+    }
+
+    std::lock_guard<std::mutex> lock(const_cast<Vehicle *>(this)->keyboard_mutex);
+    return (pressed_raw_mask & rawMask(vk)) != 0;
 }
 
 //------------------------------------------------------------------------------
@@ -710,6 +766,7 @@ void Vehicle::resetKeyboardControl(const uint8_t& cab_num)
 
     std::lock_guard lock(keyboard_mutex);
     pressed_keys_by_cabine[cab_num].clear();
+    pressed_raw_masks_by_cabine[cab_num] = 0;
 }
 
 //------------------------------------------------------------------------------

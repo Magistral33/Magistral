@@ -46,7 +46,10 @@ void ProcDisplayAnimation::anim_step(float t, float dt)
     if (display)
     {
         // Обновляем сигналы внутри дисплейного модуля
-        if (server_signals && (server_signals != prev_signals))
+        // Передаём дисплею свежие сигналы ТС каждый кадр: вектор сигналов
+        // переиспользуется, поэтому сравнение указателей не работало
+        // и дисплей навсегда застревал на первом кадре.
+        if (server_signals)
         {
             display->setInputSignals(*server_signals);
             prev_signals = server_signals;
@@ -69,6 +72,19 @@ void ProcDisplayAnimation::anim_step(float t, float dt)
             if (is_emissive_repaint)
             {
                 image_emissive->data->dirty();
+            }
+
+            // Отладочный дамп кадра дисплея (раз в 2 с)
+            // для проверки отрисовки без 3D-сцены.
+            if (qEnvironmentVariableIsSet("RRS_DISPLAY_DUMP"))
+            {
+                static double dump_timer = 0.0;
+                dump_timer += dt;
+                if (dump_timer >= 2.0)
+                {
+                    dump_timer = 0.0;
+                    qimage.save("display_dump.png");
+                }
             }
         }
     }

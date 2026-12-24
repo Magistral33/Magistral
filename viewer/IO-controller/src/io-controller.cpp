@@ -2,6 +2,13 @@
 #include    <io-controller-keymap.h>
 #include    <CfgReader.h>
 
+#include    <QVector>
+#include    <QTimer>
+
+// Минимальная длительность нажатия кнопки, мс. Клик мышью короче шага
+// симуляции, поэтому отпускание значения откладывается.
+static const int MIN_BUTTON_HOLD_MS = 150;
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
@@ -131,6 +138,46 @@ bool IOController::findControl(const std::string &node_name, io_control_input_t 
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
+void IOController::releaseButtons(uint32_t button)
+{
+    if (button != IO_CTRL_LEFT_MOUSE_BUTTON)
+    {
+        return;
+    }
+
+    // Сначала собираем идентификаторы: обновление значений идёт по тому же
+    // контейнеру, менять его во время обхода нельзя.
+    QVector<uint16_t> pressed;
+
+    for (const auto &[key1, key2, value] : io_control_inputs.getAll())
+    {
+        (void) key2;
+
+        if ((value.type == "Button") && (value.value > 0.0f))
+        {
+            pressed.append(key1);
+        }
+    }
+
+    for (auto id : pressed)
+    {
+        auto io_ctrl = io_control_inputs.getByKey1(id);
+
+        if (!io_ctrl.has_value())
+        {
+            continue;
+        }
+
+        io_ctrl->value = 0.0f;
+        io_control_inputs.updateByKey1(id, io_ctrl.value());
+
+        emit sigSendVehicleControlCommand(io_ctrl->serialize());
+    }
+}
+
+//------------------------------------------------------------------------------
+//
+//------------------------------------------------------------------------------
 void IOController::mouseProcessTumbler(io_control_input_t input,
                                        uint32_t button,
                                        bool is_pressed)
@@ -164,6 +211,11 @@ void IOController::mouseProcessButton(io_control_input_t input,
 {
     auto io_ctrl = io_control_inputs.getByKey1(input.id);
 
+    if (!io_ctrl.has_value())
+    {
+        return;
+    }
+
     if (is_pressed)
     {
         if (input.type == "Button")
@@ -182,9 +234,30 @@ void IOController::mouseProcessButton(io_control_input_t input,
         {
             if (button == IO_CTRL_LEFT_MOUSE_BUTTON)
             {
-                io_ctrl->value = 0.0f;
-                io_control_inputs.updateByKey1(input.id, io_ctrl.value());
-                emit sigSendVehicleControlCommand(io_ctrl->serialize());
+                // Короткий клик мышью может быть короче шага симуляции:
+                // модуль ПЕ не увидит нажатие, если сбросить значение сразу.
+                // Поэтому отпускание откладывается на MIN_BUTTON_HOLD_MS.
+                const uint16_t id = input.id;
+
+                QTimer::singleShot(MIN_BUTTON_HOLD_MS, this, [this, id]()
+                {
+                    auto ctrl = io_control_inputs.getByKey1(id);
+
+                    if (!ctrl.has_value())
+                    {
+                        return;
+                    }
+
+                    if (ctrl->value < 0.5f)
+                    {
+                        return;     // уже сброшено (releaseButtons)
+                    }
+
+                    ctrl->value = 0.0f;
+                    io_control_inputs.updateByKey1(id, ctrl.value());
+
+                    emit sigSendVehicleControlCommand(ctrl->serialize());
+                });
             }
         }
     }
@@ -340,6 +413,15 @@ void IOController::processKeyBoardInput()
             }
 
             pressed_keys.insert(key);
+
+            // Раскладконезависимая тангента: для буквенной клавиши шлём ещё и
+            // виртуальный код Windows (для 'v'/'м' это VK_V = 0x56). Модуль
+            // ТУ10 читает VK для рации ДСП, поэтому V срабатывает при любой
+            // раскладке клавиатуры.
+            if ((key >= KEY_A) && (key <= KEY_Z))
+            {
+                pressed_keys.insert(static_cast<uint16_t>(key - KEY_A + 'A'));
+            }
         }
     }
 

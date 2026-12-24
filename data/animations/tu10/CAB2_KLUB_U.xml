@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+	<Display>
+		<SignalID>144</SignalID>
+		<!-- Яркость экрана: постоянно 1.0. Раньше стоял SignalID 145,
+		     которого в массиве сигналов ТУ10 нет, поэтому экран был чёрным. -->
+		<FixedSignal>1.0</FixedSignal>
+		<Duration>10.0</Duration>
+		<EmissionColor>1.0 1.0 1.0</EmissionColor>
+		<Color>1.0 1.0 1.0</Color>
+		<RepaintColor>0</RepaintColor>
+		<RepaintEmissive>1</RepaintEmissive>
+		<ModuleDir>ep1m</ModuleDir>
+		<Module>club-u-display</Module>
+		<ModuleConfigDir>vehicles</ModuleConfigDir>
+		<ModuleConfigSubDir>ep1m</ModuleConfigSubDir>
+	</Display>
+</Config>

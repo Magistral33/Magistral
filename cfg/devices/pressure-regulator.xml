@@ -4,10 +4,10 @@
         <Order>0</Order>
 
         <!-- Давление сигнала на включение компрессора -->
-        <Min_pressure>0.75</Min_pressure>
+        <Min_pressure>0.70</Min_pressure>
 
         <!-- Давление сигнала на отключение компрессора -->
-        <Max_pressure>0.9</Max_pressure>
+        <Max_pressure>0.84</Max_pressure>
 
     </Device>
 </Config>

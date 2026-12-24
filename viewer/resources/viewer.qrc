@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/images">
+        <file>MAGISTRAL_logo.ico</file>
+    </qresource>
+</RCC>

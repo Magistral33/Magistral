@@ -81,6 +81,7 @@ private:
     bool    is_running      = false;
     bool    start_command   = false;
     bool    stop_command    = false;
+    bool    cranking        = false;    // идёт прокрутка (пуск), не сбрасывается при отпускании клавиши
     double  start_timer     = 0.0;
     double  target_omega    = 0.0;
 

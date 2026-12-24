@@ -5,6 +5,7 @@
 #include "KeyBinding.h"
 
 #include <vsg/ui/KeyEvent.h>
+#include <vsg/ui/WindowEvent.h>
 
 #include <cstdint>
 
@@ -21,6 +22,16 @@ void KeyboardHandler::apply(vsg::KeyPressEvent& keyPress)
 void KeyboardHandler::apply(vsg::KeyReleaseEvent& keyRelease)
 {
     key_state_bits_.set(keyRelease.keyBase, false);
+}
+
+void KeyboardHandler::apply(vsg::FocusOutEvent& focusOut)
+{
+    clear();
+}
+
+void KeyboardHandler::clear()
+{
+    key_state_bits_.reset();
 }
 
 bool KeyboardHandler::get_key_state(vsg::KeySymbol key) const

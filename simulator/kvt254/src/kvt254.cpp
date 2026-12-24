@@ -1,6 +1,8 @@
 #include    "kvt254.h"
 
 #include    <sstream>
+#include    <cmath>
+#include    <algorithm>
 
 #include    "key-symbols.h"
 #include    "core/get_module.h"
@@ -185,57 +187,79 @@ void LocoCrane254::load_config(CfgReader &cfg)
 void LocoCrane254::stepKeysControl(double t, double dt)
 {
     Q_UNUSED(t)
+    Q_UNUSED(dt)
 
-    double new_pos = pos;
+    // Пошаговое переключение рукоятки: [ - шаг вниз (к отпуску), ] - шаг вверх
+    // (к торможению). Одно нажатие = ровно одна фиксированная ступень (фронт
+    // нажатия, без автоповтора), чтобы рукоятка не проскакивала при удержании.
+    // Упирается в крайние ступени (0 и 4) без закольцовки.
+    static bool prev_dec = false;
+    static bool prev_inc = false;
 
-    // Непрерывное движение ручки в сторону отпуска
-    if (getKeyState(pressed_keys, KEY_Leftbracket))
-        new_pos = max(min_pos, pos - pos_duration * dt);
-    else
+    const double max_step = *(step_pressures.end() - 1);
+
+    // Текущая ступень 0..4 -> значение pos
+    auto step_to_pos = [&](int step) -> double
     {
-        // Возврат из отпускного положения
-        if ( (pos < 0.0) && (!static_cast<bool>(is_release)) )
-            new_pos = 0.0;
-        else
+        step = std::clamp(step, 0, static_cast<int>(NUM_STEPS) - 1);
+        return step_pressures[static_cast<size_t>(step)] / max_step;
+    };
+
+    // Определяем текущую ступень по pos (ближайшая канавка)
+    int cur_step = 0;
+    double best = 1.0e9;
+    for (int i = 0; i < static_cast<int>(NUM_STEPS); ++i)
+    {
+        double d = std::abs(pos - step_to_pos(i));
+        if (d < best)
         {
-            // Непрерывное движение ручки в сторону торможения
-            if (getKeyState(pressed_keys, KEY_Rightbracket))
-                new_pos = min(max_pos, pos + pos_duration * dt);
+            best = d;
+            cur_step = i;
         }
     }
 
-    // Дискретное движение от кнопок
-    double max_step = *(step_pressures.end() - 1);
+    bool cur_dec = getKeyState(pressed_keys, KEY_Leftbracket);
+    if (cur_dec && !prev_dec)
+    {
+        setHandlePosition(step_to_pos(cur_step - 1));   // шаг вниз, упирается в 0
+    }
+    prev_dec = cur_dec;
 
+    bool cur_inc = getKeyState(pressed_keys, KEY_Rightbracket);
+    if (cur_inc && !prev_inc)
+    {
+        setHandlePosition(step_to_pos(cur_step + 1));   // шаг вверх, упирается в 4
+    }
+    prev_inc = cur_inc;
+
+    // Дискретное движение от кнопок (прямой выбор ступени)
     if (isModifier(pressed_keys, MODIFIER_OnlyAlt))
     {
         if (getKeyState(pressed_keys, KEY_8))
         {
-            new_pos = step_pressures[0] / max_step;
+            setHandlePosition(step_pressures[0] / max_step);
         }
 
         if (getKeyState(pressed_keys, KEY_9))
         {
-            new_pos = step_pressures[1] / max_step;
+            setHandlePosition(step_pressures[1] / max_step);
         }
 
         if (getKeyState(pressed_keys, KEY_0))
         {
-            new_pos = step_pressures[2] / max_step;
+            setHandlePosition(step_pressures[2] / max_step);
         }
 
         if (getKeyState(pressed_keys, KEY_Minus))
         {
-            new_pos = step_pressures[3] / max_step;
+            setHandlePosition(step_pressures[3] / max_step);
         }
 
         if (getKeyState(pressed_keys, KEY_Equals))
         {
-            new_pos = step_pressures[4] / max_step;
+            setHandlePosition(step_pressures[4] / max_step);
         }
     }
-
-    setHandlePosition(new_pos);
 
     stepSound();
 }

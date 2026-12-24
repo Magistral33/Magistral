@@ -144,11 +144,6 @@ void CameraHandler::apply(vsg::ScrollWheelEvent& scrollWheel)
 
 void CameraHandler::apply(vsg::FrameEvent&)
 {
-    if (!mouse_handler->get_is_rmb_pressed())
-    {
-        return;
-    }
-
     const double move_speed = camera_settings.move_speed *
         delta_time;
 

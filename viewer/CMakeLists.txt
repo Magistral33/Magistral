@@ -3,7 +3,8 @@ set (TARGET viewer)
 project (${TARGET})
 
 set(CMAKE_AUTOMOC ON)
-# set(CMAKE_AUTORCC ON)
+# ресурсы Qt (иконка) для runtime-иконки окна
+set(CMAKE_AUTORCC ON)
 # set(CMAKE_AUTOUIC ON)
 
 set (EXECUTABLE_OUTPUT_PATH "../../bin")
@@ -14,8 +15,17 @@ find_package(vsgXchange REQUIRED)
 find_package(vsgImGui REQUIRED)
 
 file(GLOB TARGET_SOURCES include/*.h src/*.cpp)
+# ресурсы Qt (иконка в :/images)
+file(GLOB TARGET_RESOURCES resources/*.qrc)
 
-add_executable(${TARGET} ${TARGET_SOURCES})
+add_executable(${TARGET} ${TARGET_SOURCES} ${TARGET_RESOURCES})
+
+# .rc с иконкой приложения/окна IDI_ICON1 (Windows)
+if (WIN32)
+    target_sources(${TARGET} PRIVATE resources/viewer.rc)
+    # DwmSetWindowAttribute: стандартная тёмная шапка окна (DWM)
+    target_link_libraries(${TARGET} PRIVATE dwmapi)
+endif()
 
 # Optimization flags
 target_compile_options(${TARGET} PRIVATE
@@ -36,6 +46,7 @@ target_compile_options(${TARGET} PRIVATE
 add_subdirectory (display)
 add_subdirectory (display-player)
 add_subdirectory (IO-controller)
+
 
 target_link_libraries(${TARGET} PRIVATE
     Qt6::Widgets

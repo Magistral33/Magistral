@@ -2,7 +2,7 @@
 <Config>
 	<Solver>
 		<Method>euler</Method>
-		<StartTime>0</StartTime>
+		<StartTime>43200</StartTime>
 		<StopTime>1e7</StopTime>
 		<MaxStep>0.003</MaxStep>
 		<InitStep>0.003</InitStep>

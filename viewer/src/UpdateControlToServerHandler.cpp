@@ -5,6 +5,36 @@
 #include "controlled-struct.h"
 #include <cstddef>
 
+namespace
+{
+
+//------------------------------------------------------------------------------
+/// Дополнить массив управляющих клавиш виртуальными кодами Windows (VK_*):
+/// латинские строчные 'a'..'z' -> 'A'..'Z' (VK_A = 0x41 ... VK_Z = 0x5A).
+/// Раскладка (рус/англ) меняет keyBase у vsg/Qt, у VK-кода она не важна -
+/// поэтому тангента рации (V) в кабине срабатывает в любой раскладке.
+/// Цифры, numpad и функциональные клавиши не дублируем.
+//------------------------------------------------------------------------------
+void appendRawVirtualKeys(std::set<std::uint16_t>& keys)
+{
+    if (keys.empty())
+    {
+        return;
+    }
+
+    std::set<std::uint16_t> raw;
+    for (const std::uint16_t key : keys)
+    {
+        if ((key >= KEY_A) && (key <= KEY_Z))
+        {
+            raw.insert(static_cast<std::uint16_t>(key - KEY_A + 'A'));
+        }
+    }
+    keys.insert(raw.begin(), raw.end());
+}
+
+} // namespace
+
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
@@ -139,6 +169,31 @@ void UpdateControlToServerHandler::sendControlToServer()
             continue;
         }
         controlled.pressed_keys.push_back(key);
+    }
+
+    // Раскладконезависимая передача: вместе с keyBase ('v', 'м'...) шлём
+    // виртуальный код Windows (VK_V = 0x56). Модуль ТУ10 читает его для
+    // тангенты рации, кабина переключает статус карточки на ПЕРЕДАЧА сразу.
+    {
+        std::set<std::uint16_t> with_raw(_pressed_keys.begin(), _pressed_keys.end());
+        appendRawVirtualKeys(with_raw);
+
+        controlled_t routed;
+        routed.current_vehicle = _current_idx;
+        routed.controlled_vehicle = _controlled_idx;
+        routed.controlled_cabine_idx = _controlled_cabine_idx;
+        routed.need_debug_msg = _is_needed_debug_msg;
+
+        for (const std::uint16_t key : with_raw)
+        {
+            if ((key >= KEY_F1) && (key <= KEY_F12) && (modifiers_size == 0))
+            {
+                continue;
+            }
+            routed.pressed_keys.push_back(key);
+        }
+
+        controlled = routed;
     }
 
     _tcp_client->sendVehicleControl(controlled.serialize());

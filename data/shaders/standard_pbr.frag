@@ -572,5 +572,13 @@ void main()
 #endif
     color += emissive;
 
+    // RTS Magistral flat-glass v2: полупрозрачные пиксели рисуем без PBR-френеля
+    // (стёкла: alpha 0.2..0.5 равномерная — flat pass; листва: alpha ~0 или ~1 — сюда не попадёт)
+    if (baseColor.a > 0.22 && baseColor.a < 0.45)
+    {
+        outColor = vec4(0.0, 0.0, 0.0, 0.0);
+        return;
+    }
+
     outColor = vec4(color, baseColor.a);
 }

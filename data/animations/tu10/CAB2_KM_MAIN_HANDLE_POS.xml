@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Контроллер машиниста ТУ10 (кабина 2): 3 позиции тяги, нейтраль,
+	3 позиции торможения.
+
+	Сигнал FS_THROTTLE (SignalID 2) модуля tu10-head:
+	  -1.00 - Тормоз 3 (назад, 100% торможения);
+	  -0.66 - Тормоз 2 (70%);
+	  -0.33 - Тормоз 1 (35%);
+	   0.00 - нейтраль, рукоятка строго вертикально (0 град.);
+	  +0.33 - Ход 1 (35% тяги, ~950 об/мин);
+	  +0.66 - Ход 2 (70%, ~1400 об/мин);
+	  +1.00 - Ход 3 (100%, ~1900 об/мин), наклон вперёд.
+
+	Ключевые точки заданы для каждой ступени, поэтому рукоятка встаёт
+	ровно на 3 фиксированных угла вперёд и 3 назад. Duration задаёт время
+	плавной перекладки между позициями (как в ProcRotationAnimation).
+-->
+<Config>
+	<AnalogRotation>
+		<SignalID>2</SignalID>
+		<Duration>0.45</Duration>
+		<Axis>0.0 -1.0 0.0</Axis>
+	</AnalogRotation>
+
+	<!-- Зона торможения «Тормоз»: назад от вертикали -->
+	<KeyPoint>
+		<Param>-1.0</Param>
+		<Value>-35.0</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>-0.6667</Param>
+		<Value>-23.3</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>-0.3333</Param>
+		<Value>-11.7</Value>
+	</KeyPoint>
+
+	<!-- Нейтраль (0): строго вертикально -->
+	<KeyPoint>
+		<Param>0.0</Param>
+		<Value>0.0</Value>
+	</KeyPoint>
+
+	<!-- Зона тяги «Ход»: наклон вперёд -->
+	<KeyPoint>
+		<Param>0.3333</Param>
+		<Value>18.3</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>0.6667</Param>
+		<Value>36.7</Value>
+	</KeyPoint>
+
+	<KeyPoint>
+		<Param>1.0</Param>
+		<Value>55.0</Value>
+	</KeyPoint>
+
+</Config>

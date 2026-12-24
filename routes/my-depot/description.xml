@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>
+    <Route>
+        <Title>Испытательный полигон 2.0</Title>
+        <Description>Тестовый маршрут для обкатки подвижного состава. Автор: Александр Мищенко (Ulovskii2017)</Description>
+        <Latitude>55.7</Latitude>
+        <Longitude>37.6</Longitude>
+    </Route>
+</Config>

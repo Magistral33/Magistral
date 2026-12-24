@@ -7,6 +7,7 @@
 #include <vsg/core/Inherit.h>
 #include <vsg/core/Visitor.h>
 #include <vsg/ui/KeyEvent.h>
+#include <vsg/ui/WindowEvent.h>
 
 #include <bitset>
 #include <cstdint>
@@ -19,6 +20,9 @@ public:
 
     virtual void apply(vsg::KeyPressEvent& keyPress) override;
     virtual void apply(vsg::KeyReleaseEvent& keyRelease) override;
+    virtual void apply(vsg::FocusOutEvent& focusOut) override;
+
+    void clear();
 
     bool get_key_state(vsg::KeySymbol key) const;
     bool get_shift_state() const;
