@@ -72,3 +72,4 @@ deploy/docs/
 *.glb
 *.fbx
 *.dds
+!docs/github_banner.png
