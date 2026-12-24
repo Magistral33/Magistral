@@ -1,26 +1,83 @@
-# Russian Railway Simulator (RRS)
+# МАГИСТРАЛЬ — Интеллектуальный тренажёр узкоколейного тепловоза ТУ10М-001
 
-This project is a free, open-source railway simulator of Russian mainline locomotives and trains. The game features an original train physics engine that accounts for longitudinal dynamics, wheel–rail interaction, and the operation of pneumatic and electrical systems on both locomotives and railcars. Players can take on roles such as locomotive engineer, assistant engineer, dispatcher, or rolling stock maintenance personnel.
+**МАГИСТРАЛЬ** — учебный железнодорожный симулятор для Детских железных дорог, созданный на базе открытого проекта RRS. Тренажёр воспроизводит рабочее место машиниста узкоколейного тепловоза **ТУ10М-001**, учит правилам приёмки локомотива, ведения поезда, работы с тормозами и приборами безопасности, а также тренирует радиообмен с дежурным по станции и машинистом-инструктором.
 
-![](https://habrastorage.org/webt/nj/zq/gs/njzqgs4bdi8i73r5emhjm7b-ock.jpeg)
+## Ключевые возможности
 
-The game's graphics are built upon the latest [VulkanSceneGraph](https://github.com/vsg-dev/VulkanSceneGraph) rendering library and utilize the open [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) model format with support for PBR (Physically Based Rendering) materials.
+- **Физика и кабина ТУ10М-001**: холодный пуск дизеля, электрические цепи, пневматика, краны №395 и №254, контроллер, реверсор, КЛУБ-У, ЭПК и РБ.
+- **Голосовой ИИ-инструктор и ДСП**: распознавание речи через **faster-whisper**, синтез речи через **Silero TTS**, локальные ответы через **Ollama** с надёжным резервным движком правил.
+- **Живой учебный рейс**: маршрут Волгодонская — Саловский, пошаговый чек-лист приёмки, контроль скорости, ограничение 20 км/ч на подходе к станции, событийные реплики и разбор ошибок.
+- **Интеграция с ВКонтакте**: отправка сводок о рейсах и связь с сообществом проекта через `vk_bot.py`.
+- **Автоматический разбор рейса**: оценка, балл, начисление EXP, сильные стороны, замечания и рекомендации от ИИ-инструктора.
+- **Автономная поставка**: переносимый Python 3.11, локальные модели Whisper и Silero TTS, автономный лаунчер и автообновление через GitHub Releases.
+- **Удобный запуск**: установщик ярлыка на рабочий стол и однократное предложение создать ярлык при первом запуске лаунчера.
 
-Main languge for this game development is C++17. You must ensure that your C++ compiler supports this language standard. It is expected that for building on unix-like operating systems, the GCC compiler will be used, and for Windows builds, the MinGW compiler version 13.1.0 or higher will be used.
+## Быстрая установка (полная версия)
 
-The game is distributed together with an SDK containing header files, libraries, and CMake configurations for developing custom locomotive, railcar, and equipment modules. You can find it in sdk/ directory of game.
+1. Скачайте **полный автономный архив** `Magistral-RRS-v1.0.0-FULL.zip` со страницы релизов:
+   <https://github.com/Magistral33/Magistral/releases>
+2. Распакуйте архив в удобную папку, например `C:\Games\Magistral\`. Внутри должна оказаться папка `deploy\`.
+3. Запустите `deploy\bin\launcher.exe`.
+4. При первом запуске лаунчер предложит создать ярлык на рабочем столе — согласитесь, чтобы запускать тренажёр в один клик. При необходимости ярлык можно создать вручную скриптом `deploy\Установить_ярлык_на_рабочий_стол.bat`.
+5. В лаунчере выберите рейс и нажмите «Запуск». Для связи с ИИ-инструктором требуется микрофон; голосовые ответы идут через локальный TTS.
 
-Dependencies:
+> Компактный архив `Magistral-RRS-v1.0.0.zip` предназначен для автообновления уже установленной игры и не содержит тяжёлые каталоги `deploy\routes` и `deploy\data`. Для первой установки используйте полный архив.
 
-* [Qt6](https://www.qt.io/development/qt-framework/qt6) - crossplatform framework for C++ development
-* [VulkanSceneGraph](https://github.com/vsg-dev/VulkanSceneGraph), [vsgXchange](https://github.com/vsg-dev/vsgXchange), [vsgImGui](https://github.com/maisvendoo/vsgImGui) – components for graphics rendering, model handling, and user interface creation
-* [glslang](https://github.com/KhronosGroup/glslang) – shader compiler
-* [OpenAL](https://github.com/kcat/openal-soft) – audio library
-* [FreeType2](https://gitlab.freedesktop.org/freetype/freetype) – font rendering library
-* [assimp](https://github.com/assimp/assimp) – library for loading 3D models and images
-* [SFML](https://github.com/SFML/SFML) – used for interfacing with joysticks and controls that simulate locomotive cab instruments
-* [Lua](https://github.com/maisvendoo/lua-cmake) – scripting language for writing game scenarios
-* [sol2](https://github.com/maisvendoo/sol2) – C++ binding library for Lua integration
-* [KTX-Software](https://github.com/khronosgroup/ktx-software) - libraries and soft for a work with Khronos Textures (KTX)
+## Запуск и ярлык
 
-For more information, you can visit our [official website](https://rusrailsim.ru) as well as our group on the [VK social network](https://vk.com/rusrailsim) (both in Russian). They also contain a [detailed guide for building the game on Windows](https://www.rusrailsim.ru/support/developer_guide/#windows_10/11_64-bit) and include add-ons that extend the game's functionality.
+- Основной запуск: `deploy\bin\launcher.exe`.
+- Создать ярлык вручную: запустите `deploy\Установить_ярлык_на_рабочий_стол.bat`.
+- На рабочем столе появится ярлык **«МАГИСТРАЛЬ — Тренажёр ТУ10М-001»** с рабочей папкой `deploy\bin`.
+- При первом запуске лаунчер однократно предлагает создать ярлык; отказ записывается в `deploy\cfg\launcher.xml` (`DesktopShortcutOffered=1`), повторно окно не появляется.
+
+## Автообновление через GitHub Releases
+
+Лаунчер читает `deploy\bin\update_config.json`:
+
+```json
+{
+    "branch": "main",
+    "current_version": "1.0.0",
+    "github_repo": "Magistral33/Magistral"
+}
+```
+
+При нажатии «Обновить» лаунчер:
+
+1. Запрашивает последний релиз через GitHub API (`/repos/Magistral33/Magistral/releases/latest`).
+2. Находит в релизе `.zip`-ассет и проверяет его целостность по полю `digest` (`sha256:...`).
+3. Распаковывает архив и обновляет `deploy`, сохраняя пользовательские данные (`profile_history.json`, `vk_token.txt`, `update_config.json`, баннеры и настройки).
+
+## Сборка релиза
+
+Для выпуска новой версии подготовлен скрипт `scripts\build_release.py`:
+
+```bat
+python scripts\build_release.py 1.0.1
+```
+
+Скрипт:
+
+1. Обновляет `current_version` в `deploy\bin\update_config.json`.
+2. Очищает `deploy` от временных и персональных файлов, не трогая `deploy\python` и `deploy\ai\models`.
+3. Собирает в `F:\Archive\magistral_rrs\`:
+   - `Magistral-RRS-v<версия>.zip` — компактный архив для GitHub Releases (< 2 ГБ, без `deploy\routes` и `deploy\data`);
+   - `Magistral-RRS-v<версия>-FULL.zip` — полный автономный архив для переноса игры.
+4. Выводит SHA-256 обоих архивов и готовый текст для публикации релиза.
+
+## Состав проекта
+
+- `launcher\` — лаунчер МАГИСТРАЛЬ: выбор рейса, профиль курсанта, настройки, автообновление и предложение ярлыка.
+- `addons\tu10\` — модуль тепловоза ТУ10М-001 и оборудование кабины.
+- `simulator\`, `viewer\`, `route_editor\` — ядро симуляции, визуализация и редакторы.
+- `deploy\ai\` — `radio_dsp.py` (ДСП и голосовой ИИ), `instructor.py` (разбор рейсов), `vk_bot.py` (ВКонтакте), `requirements.txt`.
+- `deploy\python\` — автономный переносимый Python 3.11 со всеми зависимостями (в поставке).
+- `deploy\ai\models\` — локальные модели faster-whisper и Silero TTS (в поставке).
+- `deploy\routes\volgodonskaya-salsk\scenarios\magistral-tu10\` — учебный сценарий рейса.
+- `scripts\build_release.py` — автоматический сборщик релизов.
+
+## Обратная связь
+
+Репозиторий проекта: <https://github.com/Magistral33/Magistral>
+
+Проект развивается как учебный тренажёр для Детских железных дорог и творческого изучения устройства локомотива, правил безопасности и радиорегламента.

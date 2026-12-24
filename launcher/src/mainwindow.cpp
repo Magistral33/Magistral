@@ -63,6 +63,7 @@
 #include    <QSaveFile>
 #include    <QRandomGenerator>
 #include    <QClipboard>
+#include    <QMessageBox>
 #include    <functional>
 
 #include    "filesystem.h"
@@ -91,6 +92,109 @@
 #    include <windows.h>
 #    include <tlhelp32.h>
 #endif
+
+//------------------------------------------------------------------------------
+// Ярлык на рабочем столе: путь к launcher.xml, проверка/установка флага
+// DesktopShortcutOffered и запуск deploy\Установить_ярлык_на_рабочий_стол.bat.
+//------------------------------------------------------------------------------
+static QString magistralDeployDir()
+{
+    return QDir::cleanPath(QDir(QCoreApplication::applicationDirPath())
+                           .absoluteFilePath(QStringLiteral("..")));
+}
+
+static QString magistralLauncherXmlPath()
+{
+    return QDir(magistralDeployDir()).absoluteFilePath(QStringLiteral("cfg/launcher.xml"));
+}
+
+static QString magistralDesktopShortcutPath()
+{
+    const QString desktop = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
+    if (desktop.isEmpty())
+        return QString();
+    return QDir(desktop).absoluteFilePath(
+        QString::fromUtf8("МАГИСТРАЛЬ — Тренажёр ТУ10М-001.lnk"));
+}
+
+static bool desktopShortcutOffered()
+{
+    QFile f(magistralLauncherXmlPath());
+    if (!f.open(QIODevice::ReadOnly))
+        return false;
+    const QString xml = QString::fromUtf8(f.readAll());
+    f.close();
+    const QRegularExpression re(QStringLiteral(
+        "<DesktopShortcutOffered>\\s*1\\s*</DesktopShortcutOffered>"));
+    return re.match(xml).hasMatch();
+}
+
+static void markDesktopShortcutOffered()
+{
+    const QString path = magistralLauncherXmlPath();
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly))
+        return;
+    QString xml = QString::fromUtf8(f.readAll());
+    f.close();
+    const QRegularExpression re(QStringLiteral(
+        "<DesktopShortcutOffered>\\s*[^<]*\\s*</DesktopShortcutOffered>"));
+    if (re.match(xml).hasMatch())
+    {
+        xml.replace(re, QStringLiteral("<DesktopShortcutOffered>1</DesktopShortcutOffered>"));
+    }
+    else if (xml.contains(QStringLiteral("</Launcher>")))
+    {
+        xml.replace(QStringLiteral("</Launcher>"),
+                    QStringLiteral("        <DesktopShortcutOffered>1</DesktopShortcutOffered>\n    </Launcher>"));
+    }
+    else
+    {
+        return;
+    }
+    QSaveFile out(path);
+    if (out.open(QIODevice::WriteOnly))
+    {
+        out.write(xml.toUtf8());
+        out.commit();
+    }
+}
+
+static bool createDesktopShortcut(QString *error)
+{
+    const QString deploy = magistralDeployDir();
+    const QString script = QDir(deploy).absoluteFilePath(
+        QString::fromUtf8("Установить_ярлык_на_рабочий_стол.bat"));
+    if (!QFileInfo::exists(script))
+    {
+        if (error) *error = QString::fromUtf8(
+            "Не найден сценарий создания ярлыка: ") + QDir::toNativeSeparators(script);
+        return false;
+    }
+    QProcess cmd;
+    configureQuietProcess(cmd);
+    cmd.setWorkingDirectory(deploy);
+    cmd.setProgram(QStringLiteral("cmd.exe"));
+    cmd.setArguments(QStringList() << QStringLiteral("/c") << script);
+    cmd.start();
+    if (!cmd.waitForStarted(5000))
+    {
+        if (error) *error = QString::fromUtf8("Не удалось запустить сценарий создания ярлыка.");
+        return false;
+    }
+    if (!cmd.waitForFinished(15000))
+    {
+        cmd.kill();
+        if (error) *error = QString::fromUtf8("Сценарий создания ярлыка не завершился вовремя.");
+        return false;
+    }
+    if (cmd.exitStatus() != QProcess::NormalExit || cmd.exitCode() != 0)
+    {
+        if (error) *error = QString::fromUtf8("Не удалось создать ярлык на рабочем столе.");
+        return false;
+    }
+    return true;
+}
 
 const   QString MainWindow::WIDTH = "Width";
 const   QString MainWindow::HEIGHT = "Height";
@@ -1042,6 +1146,41 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     }
     setupUpdateButton();
     setupStartupAuth();
+
+    // Первый запуск после распаковки: однократно и ненавязчиво предложить
+    // создать ярлык на рабочем столе. Флаг DesktopShortcutOffered=1
+    // сохраняется в deploy\cfg\launcher.xml, чтобы не спрашивать повторно.
+    if (!desktopShortcutOffered())
+    {
+        QTimer::singleShot(800, this, [this]()
+        {
+            const QString lnk = magistralDesktopShortcutPath();
+            if (!lnk.isEmpty() && QFileInfo::exists(lnk))
+            {
+                markDesktopShortcutOffered();
+                return;
+            }
+            QMessageBox box(this);
+            box.setWindowTitle(QString::fromUtf8("МАГИСТРАЛЬ"));
+            box.setIcon(QMessageBox::Question);
+            box.setText(QString::fromUtf8(
+                "Создать ярлык «МАГИСТРАЛЬ — Тренажёр ТУ10М-001» на рабочем столе?"));
+            box.setInformativeText(QString::fromUtf8(
+                "Ярлык позволит запускать тренажёр в один клик с рабочего стола."));
+            QPushButton *yes = box.addButton(QString::fromUtf8("Создать ярлык"),
+                                             QMessageBox::AcceptRole);
+            box.addButton(QString::fromUtf8("Не сейчас"), QMessageBox::RejectRole);
+            box.setDefaultButton(yes);
+            box.exec();
+            markDesktopShortcutOffered();
+            if (box.clickedButton() == yes)
+            {
+                QString err;
+                if (!createDesktopShortcut(&err) && !err.isEmpty())
+                    QMessageBox::warning(this, QString::fromUtf8("МАГИСТРАЛЬ"), err);
+            }
+        });
+    }
 }
 
 //------------------------------------------------------------------------------
