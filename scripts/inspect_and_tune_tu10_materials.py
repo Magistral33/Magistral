@@ -179,10 +179,12 @@ def main():
     else:
         print(f"Резервная копия уже существует: {backup_path}")
 
-    GLTF_PATH.write_text(
-        json.dumps(gltf, ensure_ascii=False, separators=(",", ":")),
-        encoding="utf-8",
-    )
+    # Сохранение в том же формате, что исходный Blender-экспорт:
+    # отступ 2 пробела, кириллица в UTF-8, переводы строк CRLF
+    text = json.dumps(gltf, ensure_ascii=False, indent=2)
+    text = text.replace("\r\n", "\n").replace("\n", "\r\n") + "\r\n"
+    with open(GLTF_PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
     print(f"Сохранено: {GLTF_PATH} (материалов изменено: {len(changed)})")
     return 0
 

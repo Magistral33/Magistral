@@ -160,8 +160,9 @@ def draw_gauge(filename, spec):
 
     out = TEX_DIR / filename
     backup(out)
-    img.convert("RGB").save(out, "PNG")
-    print(f"  отрисован {filename}: {size}x{size}")
+    # Стандартный 8-bit RGBA PNG
+    img.convert("RGBA").save(out, "PNG")
+    print(f"  отрисован {filename}: {size}x{size} (RGBA 8-bit)")
 
 
 def draw_msud():
@@ -224,17 +225,18 @@ def upscale_and_sharpen(filename, new_size):
     """Безопасный апскейл без изменения UV-раскладки."""
     out = TEX_DIR / filename
     src = Image.open(out)
-    mode = src.mode
-    src = src.convert("RGBA" if mode == "RGBA" else "RGB")
+    src = src.convert("RGBA")
     if src.size != (new_size, new_size):
         src = src.resize((new_size, new_size), Image.LANCZOS)
     src = src.filter(ImageFilter.UnsharpMask(radius=2.0, percent=120, threshold=2))
     backup(out)
     if out.suffix.lower() == ".png":
-        src.save(out, "PNG")
+        # Стандартный 8-bit RGBA PNG
+        src.convert("RGBA").save(out, "PNG")
     else:
-        src.save(out, "JPEG", quality=95)
-    print(f"  апскейл+резкость {filename}: {new_size}x{new_size}")
+        # Чистый RGB без альфа-канала
+        src.convert("RGB").save(out, "JPEG", quality=95)
+    print(f"  апскейл+резкость {filename}: {new_size}x{new_size} (RGBA/RGB 8-bit)")
 
 
 SPECS = {
