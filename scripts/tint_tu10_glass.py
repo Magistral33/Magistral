@@ -80,6 +80,7 @@ for sg in (1, -1):
             by0 = Y0 + min(ys) * S - 0.15; by1 = Y0 + (max(ys) + 1) * S + 0.15
             zz = sorted(abs(p[2]) for t in wall for p in t if bx0 <= p[0] <= bx1 and by0 <= p[1] <= by1)
             zg = min((zz[len(zz) // 2] if zz else 1.77) - 0.02, 1.70)
+            cs = list({(c[0] + dx, c[1] + dy) for c in cs for dx in (-1, 0, 1) for dy in (-1, 0, 1) if 0 <= c[0] + dx < NX and 0 <= c[1] + dy < NY})
             rows = {}
             for c in cs:
                 rows.setdefault(c[1], []).append(c[0])
