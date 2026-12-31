@@ -73,7 +73,7 @@ for sg in (1, -1):
                 for n in nb(c):
                     if n not in G and n not in out and n not in seen:
                         seen.add(n); st.append(n)
-            if len(cs) < 8:
+            if len(cs) < 8 and (len(cs) < 3 or not print('????? ?????', sg, len(cs), 'X', round(X0 + cs[0][0] * S, 2), 'Y ???', round(Y0 + cs[0][1] * S + YW, 2))):
                 continue
             xs = [c[0] for c in cs]; ys = [c[1] for c in cs]
             bx0 = X0 + min(xs) * S - 0.15; bx1 = X0 + (max(xs) + 1) * S + 0.15
@@ -124,7 +124,7 @@ if len(sys.argv) > 1 and sys.argv[1] == 'write' and V:
     an = len(acc) - 1
     acc.append({'bufferView': xb, 'componentType': 5125, 'count': len(T), 'type': 'SCALAR'})
     ai = len(acc) - 1
-    g['materials'].append({'name': 'TU10_GLASS_TINT', 'pbrMetallicRoughness': {'baseColorFactor': [0.10, 0.14, 0.13, 0.36], 'roughnessFactor': 0.05, 'metallicFactor': 0.20}, 'alphaMode': 'BLEND', 'doubleSided': True})
+    g['materials'].append({'name': 'TU10_GLASS_TINT', 'pbrMetallicRoughness': {'baseColorFactor': [0.06, 0.09, 0.08, 0.65], 'roughnessFactor': 0.04, 'metallicFactor': 0.25}, 'alphaMode': 'BLEND', 'doubleSided': True})
     mat = len(g['materials']) - 1
     g['meshes'].append({'name': 'TU10_GLASS_MESH', 'primitives': [{'attributes': {'POSITION': ap, 'NORMAL': an}, 'indices': ai, 'material': mat, 'mode': 4}]})
     me = len(g['meshes']) - 1
