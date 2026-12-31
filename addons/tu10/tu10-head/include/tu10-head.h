@@ -241,6 +241,12 @@ protected:
     double  brake_cyl_pressure  = 0.00;     // МПа - тормозные цилиндры
     double  traction_current    = 0.0;      // А   - ток ТЭД
 
+    // --- Приборы левого щитка кабины №1 (analogSignal 209..212) ---
+    double  gauge_volt_bs       = 0.0;      // В   - напряжение бортовой сети
+    double  gauge_oil_ymz       = 0.0;      // МПа - давление масла ЯМЗ
+    double  gauge_water_temp    = 20.0;     // °C  - температура воды ЯМЗ
+    double  gauge_voith_temp    = 20.0;     // °C  - температура масла ГМП VOITH
+
     // --- Управление органами кабины (IOController -> control_inputs) ---
     bool    prev_ctrl_km    = false;    // ID 100 - контроллер машиниста (клик - ступень)
     bool    prev_ctrl_rvs   = false;    // ID 101 - реверсор

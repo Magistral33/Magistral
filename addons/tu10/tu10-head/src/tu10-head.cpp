@@ -388,6 +388,10 @@ void Tu10Head::setColdState()
     for (int i = 0; i < 16; ++i) prev_azv[i] = false;
     azv_click_edge = false;
     mass_on        = false;
+    gauge_volt_bs    = 0.0;
+    gauge_oil_ymz    = 0.0;
+    gauge_water_temp = 20.0;
+    gauge_voith_temp = 20.0;
     esud_on        = false;
     prib_panel_on  = false;
     control_on     = false;
@@ -589,6 +593,35 @@ void Tu10Head::process(const simulator_time_t &t, const double &dt)
         // Тахометр на месте «ТОК»: 0..2150 об/мин
         if (as->size() > (size_t)FS_CURRENT)
             (*as)[FS_CURRENT] = static_cast<float>(qBound(0.0, (diesel ? diesel->getRPM() : 0.0) / 2150.0, 1.0));
+
+        // Приборы левого щитка: напряжение БС, давление масла, температуры воды и VOITH.
+        // Сигналы 209 (БС, 0..36 В), 210 (масло, 0..1 МПа),
+        // 211 (вода, 40..120 °C), 212 (VOITH, 40..140 °C) нормируются в 0..1.
+        {
+            const bool g_run = diesel && diesel->isRunning();
+            const double g_rpm = diesel ? diesel->getRPM() : 0.0;
+            const double g_rpm_n = qBound(0.0, g_rpm / 2150.0, 1.0);
+            const double g_load = qMax(traction_level, qBound(0.0, qAbs(velocity) * 3.6 / 60.0, 1.0));
+
+            // Напряжение: 0 при выключенной массе, 24.2 В от АКБ, 28.0 В при работе дизеля
+            const double volt_target = !mass_on ? 0.0 : (g_run ? 28.0 : 24.2);
+            gauge_volt_bs += (volt_target - gauge_volt_bs) * qMin(1.0, dt * 1.5);
+
+            // Давление масла: 0 при заглушенном дизеле, 0.35..0.65 МПа по оборотам
+            const double oil_target = g_run ? 0.35 + 0.30 * g_rpm_n : 0.0;
+            gauge_oil_ymz += (oil_target - gauge_oil_ymz) * qMin(1.0, dt * 0.8);
+
+            // Температуры: прогрев до 82 °C (вода) и 88 °C (VOITH) под нагрузкой, остывание до 20 °C
+            const double water_target = g_run ? 70.0 + 12.0 * g_load : 20.0;
+            const double voith_target = g_run ? 60.0 + 28.0 * g_load : 20.0;
+            gauge_water_temp += (water_target - gauge_water_temp) * qMin(1.0, dt * (g_run ? 0.02 : 0.004));
+            gauge_voith_temp += (voith_target - gauge_voith_temp) * qMin(1.0, dt * (g_run ? 0.015 : 0.004));
+
+            if (as->size() > 209) (*as)[209] = static_cast<float>(qBound(0.0, gauge_volt_bs / 36.0, 1.0));
+            if (as->size() > 210) (*as)[210] = static_cast<float>(qBound(0.0, gauge_oil_ymz / 1.0, 1.0));
+            if (as->size() > 211) (*as)[211] = static_cast<float>(qBound(0.0, (gauge_water_temp - 40.0) / 80.0, 1.0));
+            if (as->size() > 212) (*as)[212] = static_cast<float>(qBound(0.0, (gauge_voith_temp - 40.0) / 100.0, 1.0));
+        }
 
         // Уравнительный резервуар (УР) крана 395: 0..1.0 МПа
         if (as->size() > (size_t)FS_ER_PRESSURE)
