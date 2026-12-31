@@ -157,6 +157,41 @@ def draw_faces():
         print('%-22s %s %s %s' % (fn, chk.size, chk.mode, chk.format))
 
 
+ANIM_DIR = os.path.join(D, '..', '..', 'animations', 'tu10')
+
+# Прибор, новый циферблат, старая стрелка, новое имя стрелки, analogSignal, лишние стрелки
+FACE_MAP = [
+    ('GAUGE_SPEED', 'gauge_oil.png', 'CAB1_NEEDLE_SPEED', 'CAB1_NEEDLE_OIL', 210, []),
+    ('GAUGE_CURRENT', 'gauge_temp_water.png', 'CAB1_NEEDLE_CURRENT', 'CAB1_NEEDLE_WATER', 211, []),
+    ('GAUGE_MAIN', 'gauge_temp_voith.png', 'CAB1_NEEDLE_MAIN', 'CAB1_NEEDLE_VOITH', 212, ['CAB1_NEEDLE_MAIN_2']),
+    ('GAUGE_BRAKE', 'gauge_volt.png', 'CAB1_NEEDLE_BRAKE', 'CAB1_NEEDLE_VOLT', 209, ['CAB1_NEEDLE_BRAKE_2']),
+]
+
+
+def retarget(j):
+    """Новые циферблаты, имена стрелок и XML-анимации под новые сигналы."""
+    import re
+    for gauge, png, old, new, sig, extra in FACE_MAP:
+        g = node(j, gauge)
+        prim = j['meshes'][g['mesh']]['primitives'][0]
+        mat = j['materials'][prim['material']]
+        tex = j['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]
+        im = dict(j['images'][tex['source']])
+        im['uri'] = png
+        j['images'].append(im)
+        tex['source'] = len(j['images']) - 1
+        node(j, old)['name'] = new
+        node(j, old + '_MESH')['name'] = new + '_MESH'
+        for e in extra:
+            node(j, e)['children'] = []
+        src = os.path.join(ANIM_DIR, old + '.xml')
+        xml = open(src, encoding='utf-8', newline='').read()
+        xml = re.sub(r'<SignalID>\s*\d+\s*</SignalID>', '<SignalID>%d</SignalID>' % sig, xml)
+        with open(os.path.join(ANIM_DIR, new + '.xml'), 'w', encoding='utf-8', newline='') as f:
+            f.write(xml)
+        print('%-20s -> %-20s текстура %s сигнал %d' % (gauge, new, png, sig))
+
+
 def main():
     if '--faces' in sys.argv:
         draw_faces()
@@ -167,6 +202,7 @@ def main():
     if dump(j) != body:
         raise SystemExit('Форматирование tu10.gltf.bak_gauges не воспроизводится json.dumps, запись отменена')
     shift_gauges(j)
+    retarget(j)
     with open(GLTF, 'w', encoding='utf-8', newline='') as f:
         f.write(dump(j) + tail)
     print('tu10.gltf записан')
