@@ -108,5 +108,123 @@ def main():
     print('запись не выполнялась')
 
 
+LOGO_OUT = 'tu10_side_logo.png'
+LW = 4.2
+CY = 2.2
+CZ = -0.1
+GAP = 0.004
+BAKG = GLTF + '.bak_logo'
+BAKB = BIN + '.bak_logo'
+
+
+def add_acc(j, out, raw, target, ct, typ, cnt, mm=None):
+    '''Дописывает данные в конец буфера со смещением, кратным 4.'''
+    while len(out) % 4:
+        out.append(0)
+    off = len(out)
+    out.extend(raw)
+    while len(out) % 4:
+        out.append(0)
+    j['bufferViews'].append({'buffer': 0, 'byteOffset': off, 'byteLength': len(raw), 'target': target})
+    a = {'bufferView': len(j['bufferViews']) - 1, 'componentType': ct, 'count': cnt, 'type': typ}
+    if mm is not None:
+        a['min'] = mm.min(0).astype(float).tolist()
+        a['max'] = mm.max(0).astype(float).tolist()
+    j['accessors'].append(a)
+    return len(j['accessors']) - 1
+
+
+def surface_x(sf, sg):
+    '''Внешняя поверхность серого борта под окнами: |X| по граням в зоне логотипа.'''
+    xs = []
+    for t in sf['Material__KUZOV']:
+        c = t[2]
+        m = (t[1] == sg) & (np.abs(c[:, 2] - CZ) < LW / 2) & (np.abs(c[:, 1] - CY) < 0.6)
+        xs.append(c[m][:, 0] * sg)
+    xs = np.concatenate(xs)
+    if len(xs) < 5:
+        raise SystemExit('Мало граней борта в зоне логотипа: %d' % len(xs))
+    print('борт %+d: граней %d, |X| min %.3f мед %.3f max %.3f' % (sg, len(xs), xs.min(), np.median(xs), xs.max()))
+    return float(np.percentile(xs, 90))
+
+
+def add_decal(j, out, sf, sg, name, mat, H):
+    '''Плоская декаль на борту sg (+1: X+, -1: X-), нормаль наружу, UV с переворотом V.'''
+    x = sg * (surface_x(sf, sg) + GAP)
+    r = -sg
+    zl = CZ - r * LW / 2
+    zr = CZ + r * LW / 2
+    y0 = CY - H / 2
+    y1 = CY + H / 2
+    P = np.array([[x, y0, zl], [x, y0, zr], [x, y1, zr], [x, y1, zl]], '<f4')
+    Nn = np.tile(np.array([sg, 0, 0], '<f4'), (4, 1))
+    UV = np.array([[0, 1], [1, 1], [1, 0], [0, 0]], '<f4')
+    I = np.array([0, 1, 2, 0, 2, 3], '<u2')
+    at = {
+        'POSITION': add_acc(j, out, P.tobytes(), 34962, 5126, 'VEC3', 4, P),
+        'NORMAL': add_acc(j, out, Nn.tobytes(), 34962, 5126, 'VEC3', 4),
+        'TEXCOORD_0': add_acc(j, out, UV.tobytes(), 34962, 5126, 'VEC2', 4),
+    }
+    ii = add_acc(j, out, I.tobytes(), 34963, 5123, 'SCALAR', 6)
+    j['meshes'].append({'name': name, 'primitives': [{'attributes': at, 'indices': ii, 'material': mat, 'mode': 4}]})
+    j['nodes'].append({'name': name, 'mesh': len(j['meshes']) - 1})
+    j['scenes'][j.get('scene', 0)]['nodes'].append(len(j['nodes']) - 1)
+    print('%s: X=%.4f, Y %.3f..%.3f, Z %.3f..%.3f, размер %.2f x %.2f м' % (name, x, y0, y1, zl, zr, LW, H))
+
+
+def main_write():
+    import shutil
+    if not os.path.exists(BAKG):
+        shutil.copyfile(GLTF, BAKG)
+    if not os.path.exists(BAKB):
+        shutil.copyfile(BIN, BAKB)
+    lp = find_logo()
+    if not lp:
+        raise SystemExit('Логотип не найден')
+    text = open(BAKG, encoding='utf-8', newline='').read()
+    if text.startswith('\ufeff'):
+        raise SystemExit('BOM в tu10.gltf.bak_logo')
+    j = json.loads(text)
+    nl = '\r\n' if '\r\n' in text[:2000] else '\n'
+    body = text.rstrip('\r\n')
+    tail = text[len(body):]
+    dump = lambda: json.dumps(j, indent=2, ensure_ascii=False).replace('\n', nl)
+    if dump() != body:
+        raise SystemExit('Форматирование не воспроизводится json.dumps, запись отменена')
+    if len(j['buffers']) != 1 or j['buffers'][0]['uri'] != 'tu10.bin':
+        raise SystemExit('Ожидался один буфер tu10.bin')
+    b0 = open(BAKB, 'rb').read()
+    out = bytearray(b0)
+    sf = side_faces(j, b0)
+
+    im = Image.open(lp).convert('RGBA')
+    w = 1024
+    h = round(im.height * w / im.width)
+    im.resize((w, h), Image.LANCZOS).save(os.path.join(D, LOGO_OUT), 'PNG')
+    print('%s %dx%d RGBA' % (LOGO_OUT, w, h))
+    j['images'].append({'uri': LOGO_OUT})
+    tx = {'source': len(j['images']) - 1}
+    if j.get('samplers'):
+        tx['sampler'] = 0
+    j['textures'].append(tx)
+    j['materials'].append({'name': 'Material_SideLogo', 'pbrMetallicRoughness': {'baseColorTexture': {'index': len(j['textures']) - 1}, 'metallicFactor': 0.1, 'roughnessFactor': 0.45}, 'alphaMode': 'BLEND', 'doubleSided': False})
+    mi = len(j['materials']) - 1
+    H = LW * h / w
+    add_decal(j, out, sf, 1, 'SIDE_LOGO_LEFT', mi, H)
+    add_decal(j, out, sf, -1, 'SIDE_LOGO_RIGHT', mi, H)
+    bad = [k for k, v in enumerate(j['bufferViews']) if v.get('byteOffset', 0) % 4]
+    if bad:
+        raise SystemExit('Смещения не кратны 4: %s' % bad[:5])
+    j['buffers'][0]['byteLength'] = len(out)
+    with open(BIN, 'wb') as f:
+        f.write(out)
+    with open(GLTF, 'w', encoding='utf-8', newline='') as f:
+        f.write(dump() + tail)
+    print('tu10.bin: %d -> %d байт, материал %d' % (len(b0), len(out), mi))
+
+
 if __name__ == '__main__':
-    main()
+    if 'write' in sys.argv:
+        main_write()
+    else:
+        main()
