@@ -36,6 +36,42 @@ def lin(h):
     return [round(x, 4) for x in c] + [1.0]
 
 
+ORM_NAME = 'tu10_body_ORM.png'
+
+
+def make_orm(path):
+    """ORM-карта 2048x2048, режим RGB: R - AO (без затемнения), G - шероховатость, B - металличность."""
+    import numpy as np
+    from PIL import Image
+    S = 2048
+    rng = np.random.default_rng(10)
+
+    def octave(n):
+        a = (rng.random((n, n)) * 255).astype('u1')
+        return np.asarray(Image.fromarray(a).resize((S, S), Image.BICUBIC), dtype='f4') / 255.0
+
+    low = (octave(16) + octave(64)) / 2.0
+    fine = octave(512)
+    rough = 0.88 + 0.12 * (0.6 * low + 0.4 * fine)
+    metal = 0.80 + 0.20 * (0.5 * low + 0.5 * fine)
+    rgb = np.stack([np.full((S, S), 255.0), rough * 255.0, metal * 255.0], axis=-1)
+    Image.fromarray(np.clip(rgb, 0, 255).astype('u1'), 'RGB').save(path, 'PNG')
+    chk = Image.open(path)
+    print('%s %s %s' % (os.path.basename(path), chk.size, chk.mode))
+
+
+def attach_orm(j):
+    """Подключает ORM-карту как metallicRoughnessTexture к перекрашенным материалам кузова."""
+    make_orm(os.path.join(D, ORM_NAME))
+    j['images'].append({'uri': ORM_NAME})
+    j['textures'].append({'sampler': 0, 'source': len(j['images']) - 1})
+    ti = len(j['textures']) - 1
+    for m in j['materials']:
+        if m.get('name') in PAINT:
+            m['pbrMetallicRoughness']['metallicRoughnessTexture'] = {'index': ti}
+    print('ORM-текстура %d подключена к материалам: %s' % (ti, ', '.join(sorted(PAINT))))
+
+
 def main():
     if not os.path.exists(BAK):
         shutil.copyfile(GLTF, BAK)
@@ -78,6 +114,8 @@ def main():
         m = j['materials'][k] if k is not None else {}
         pbr = m.get('pbrMetallicRoughness', {})
         print('%s %-26s bc=%s mf=%s rf=%s узлы=%s' % (k, m.get('name'), pbr.get('baseColorFactor'), pbr.get('metallicFactor'), pbr.get('roughnessFactor'), sorted(names)[:5]))
+
+    attach_orm(j)
 
     with open(GLTF, 'w', encoding='utf-8', newline='') as f:
         f.write(dump() + tail)
