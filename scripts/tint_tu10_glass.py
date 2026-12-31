@@ -79,7 +79,7 @@ for sg in (1, -1):
             bx0 = X0 + min(xs) * S - 0.15; bx1 = X0 + (max(xs) + 1) * S + 0.15
             by0 = Y0 + min(ys) * S - 0.15; by1 = Y0 + (max(ys) + 1) * S + 0.15
             zz = sorted(abs(p[2]) for t in wall for p in t if bx0 <= p[0] <= bx1 and by0 <= p[1] <= by1)
-            zg = min((zz[len(zz) // 2] if zz else 1.77) - 0.02, 1.70)
+            zg = min((zz[len(zz) // 2] if zz else 1.77) - 0.02, 1.685)
             rows = {}
             for c in cs:
                 rows.setdefault(c[1], []).append(c[0])
