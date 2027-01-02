@@ -19,7 +19,7 @@
 для возврата используется и прежняя копия launcher.before-dark-ui.bak.
 Не копируйте DLL вручную до установки, иначе исходные версии не попадут в копию.
 
-Исходники лаунчера https://github.com/Magistral33/Magistral/tree/015d6cb19e1a2839da904261d268db4b42e1875f
+Исходники лаунчера https://github.com/Magistral33/Magistral/tree/1760807e22f07536a70c4ae8794bc421f134a0a7
 Qt 6.8.2 © The Qt Company Ltd и участники проекта. Динамические библиотеки
 и плагины распространяются по LGPLv3. Тексты лицензий в Licenses.
 Исходники Qt https://download.qt.io/archive/qt/6.8/6.8.2/submodules/
