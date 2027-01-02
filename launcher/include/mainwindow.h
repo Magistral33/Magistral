@@ -233,14 +233,11 @@ private:
     /// Записать update_config.json атомарно (QSaveFile)
     bool saveUpdateConfig(const QJsonObject &cfg);
 
-    /// Создать кнопку «Обновить», вставить её слева от «Запуск»
     void setupNavigation();
+    void setupHome();
     void setupUpdateButton();
-
-    /// Привести «Запуск» к тому же объёму, высоте и скруглению, что у
-    /// «Обновить» (фиксированные 240x46, QSS с height/min/max-height и
-    /// border-radius 8 px)
-    void setupStartButton();
+    class QComboBox *departureTime = nullptr;
+    QLabel *tripStatus = nullptr;
 
     /// Карточка «В этот день» слева от «Обновить»: дата и событие из
     /// deploy\bin\rail_events.txt
@@ -264,11 +261,6 @@ private:
 
     /// Обновить текст карточки «В этот день» по текущей дате
     void refreshRailEventsCard();
-
-    /// Выровнять нижнюю панель по вертикальным границам трёх верхних
-    /// колонок: карточка - под «Маршрут + Поезд» (2 части), кнопки
-    /// «Обновить» и «Запуск» - под «Сценарий» (по 1 части)
-    void alignActionRowToColumns();
 
     /// Переключить вид кнопки: «Обновить» / «Проверка...» (клик блокируется)
     void setUpdateButtonBusy(bool busy);

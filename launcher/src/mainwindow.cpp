@@ -61,6 +61,9 @@
 #include    <QLocale>
 #include    <QSignalBlocker>
 #include    <QSaveFile>
+#include <QDomDocument>
+#include <QMenu>
+#include <QDialog>
 #include    <QRandomGenerator>
 #include    <QClipboard>
 #include    <QMessageBox>
@@ -227,7 +230,7 @@ const   QString MainWindow::STARTUP_SCN_SUBDIR = "startup";
 const   QString MainWindow::AUTO_START_VIEWER = "AutoStartViewer";
 const   QString MainWindow::AUTO_START_ROUTE_MAP = "AutoStartRouteMap";
 
-// Время начала учебного рейса: всегда 14:00 (ясное дневное освещение)
+// Время начала учебного рейса: по умолчанию 14:00 (ясное дневное освещение)
 static constexpr int MAGISTRAL_START_HOUR = 14;
 
 // Единственный маршрут в списке «Одиночной игры»: «Центральная детская
@@ -487,28 +490,6 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
 
     if (watched != ui->pbProfileSiteBanner)
     {
-        // Нижняя панель «Одиночной игры»: при показе страницы, смене вкладки
-        // и изменении размера ряда края карточки и кнопок заново
-        // выравниваются по реальным координатам трёх верхних колонок
-        if (railEventsCard != nullptr && updateButton != nullptr
-            && (watched == ui->tab_local_server
-                || watched == railEventsCard->parentWidget()
-                || watched == this))
-        {
-            switch (event->type())
-            {
-                case QEvent::Resize:
-                case QEvent::Show:
-                case QEvent::LayoutRequest:
-                case QEvent::PolishRequest:
-                    alignActionRowToColumns();
-                    break;
-
-                default:
-                    break;
-            }
-        }
-
         return QMainWindow::eventFilter(watched, event);
     }
 
@@ -1137,7 +1118,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     loadProfileSiteBanner();
     createToolsMenu();
 
-    // Автообновление с GitHub: кнопка «Обновить» строго слева от «Запуск».
+    // Автообновление с GitHub.
     // update_config.json читается при запуске; если файла нет - он создаётся
     // с настройками по умолчанию (owner/magistral-rrs, main, 1.0.0)
     {
@@ -1146,6 +1127,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     }
     setupUpdateButton();
     setupNavigation();
+    setupHome();
     setupStartupAuth();
 
     // Первый запуск после распаковки: однократно и ненавязчиво предложить
@@ -2140,10 +2122,6 @@ void MainWindow::resizeEvent(QResizeEvent *event)
     QMainWindow::resizeEvent(event);
     updateTrainPhoto();
 
-    // Нижняя панель «Одиночной игры»: карточка и кнопки выравниваются по
-    // фактическим координатам верхних колонок после новой раскладки
-    alignActionRowToColumns();
-
     // Размер правой колонки изменился: баннер сайта перерисовывается
     // по новому размеру с сохранением пропорций
     if (ui != nullptr && ui->pbProfileSiteBanner != nullptr)
@@ -2160,8 +2138,6 @@ void MainWindow::showEvent(QShowEvent *event)
     QMainWindow::showEvent(event);
     updateTrainPhoto();
 
-    // Верхние колонки уже разложены: нижняя панель встаёт по их координатам
-    alignActionRowToColumns();
 }
 
 //------------------------------------------------------------------------------
@@ -2902,17 +2878,14 @@ void MainWindow::startSimulator()
 
     args << "--route=" + selectedRouteDirName;
 
-    // Время старта фиксировано на 14:00 — учебный рейс всегда начинается
-    // при ясном дневном освещении. Дата остаётся текущей, но без часов,
-    // минут, секунд и миллисекунд.
+    const QTime departure = departureTime->currentData().toTime();
     QDate start_date_now = QDate::currentDate();
     server_date_t start_date = server_date_t(
         static_cast<int16_t>(start_date_now.year()),
         static_cast<uint8_t>(start_date_now.month()),
         static_cast<uint8_t>(start_date_now.day()));
     server_time_t start_time = server_time_t(
-        MAGISTRAL_START_HOUR,
-        0, 0, 0);
+        departure.hour(), departure.minute(), 0, 0);
     std::int64_t start_datetime = simulator_time_t(start_date, start_time).data();
 
     args << "--start=" + QString::number(start_datetime);
@@ -3641,7 +3614,7 @@ void MainWindow::slotSimulatorFinished(int exitCode, QProcess::ExitStatus exitSt
     is_start_button_to_stop_server = false;
     ui->pbStartServer->setProperty("state", QVariant());
     repolish(ui->pbStartServer);
-    ui->pbStartServer->setText(tr("Запуск"));
+    ui->pbStartServer->setText(tr("В путь"));
 
     if (active_trains.empty() || (ui->lwRoutes->currentRow() < 0))
     {
@@ -5772,4 +5745,198 @@ bool MainWindow::terminateProcess(QProcess *proc) const
     }
 
     return true;
+}
+
+namespace {
+class TrainBanner final : public QWidget
+{
+    const QPixmap train{":/images/images/magnistral_train.png"};
+
+    void paintEvent(QPaintEvent *) override
+    {
+        QPainter p(this);
+        p.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
+        QPainterPath clip;
+        clip.addRoundedRect(rect(), 16, 16);
+        p.setClipPath(clip);
+        QLinearGradient sky(0, 0, 0, height());
+        sky.setColorAt(0, QColor("#343742"));
+        sky.setColorAt(.42, QColor("#936554"));
+        sky.setColorAt(.55, QColor("#393439"));
+        sky.setColorAt(1, QColor("#18191D"));
+        p.fillRect(rect(), sky);
+        if (!train.isNull())
+        {
+            const QSize size = train.size().scaled(width()*9/10, height()*4/5, Qt::KeepAspectRatio);
+            p.drawPixmap(QRect(width()-size.width()-width()/12, height()/30, size.width(), size.height()), train);
+        }
+        QLinearGradient shade(0, 0, 0, height());
+        shade.setColorAt(.28, QColor(10,11,14,0));
+        shade.setColorAt(.72, QColor(10,11,14,215));
+        shade.setColorAt(1, QColor("#0B0C0F"));
+        p.fillRect(rect(), shade);
+    }
+};
+
+QDomElement readLauncher(QDomDocument &doc)
+{
+    QFile file(magistralLauncherXmlPath());
+    if (!file.open(QIODevice::ReadOnly) || !doc.setContent(&file)) return {};
+    return doc.documentElement().firstChildElement("Launcher");
+}
+}
+
+void MainWindow::setupHome()
+{
+    auto *layout = ui->mainLayout;
+    layout->setContentsMargins(0,0,0,0);
+    // В окне подробностей остаются исходные списки, описания и настройки поездов.
+    auto *details = new QDialog(this);
+    details->setWindowTitle(tr("Параметры рейса"));
+    details->resize(1100,620);
+    layout->removeItem(ui->topRow);
+    auto *body = new QVBoxLayout(details);
+    body->addLayout(ui->topRow);
+    body->addWidget(railEventsCard);
+    layout->removeItem(ui->actionLayout);
+
+    auto makeRow = [layout](int index) {
+        auto *panel = new QFrame;
+        panel->setProperty("card", true);
+        auto *row = new QHBoxLayout(panel);
+        row->setContentsMargins(20,12,12,12);
+        row->setSpacing(10);
+        layout->insertWidget(index, panel);
+        return row;
+    };
+    auto *info = makeRow(0);
+    auto *state = new QLabel;
+    auto refresh = [this,state] {
+        QDir dir(radioAIDir());
+        state->setText(dir.exists("instructor.py") && dir.exists("radio_dsp.py")
+            ? tr("●   ИИ-инструктор и ДСП установлены") : tr("●   Проверьте файлы ИИ в папке ai"));
+    };
+    refresh();
+    connect(&simulatorProc, &QProcess::stateChanged, state, refresh);
+    info->addWidget(state,1);
+    info->addWidget(new QLabel(tr("GitHub")));
+    info->addWidget(updateButton);
+
+    auto *hero = new TrainBanner;
+    layout->insertWidget(1, hero, 1);
+    auto *grid = new QGridLayout(hero);
+    grid->setContentsMargins(26,24,26,28);
+    grid->setHorizontalSpacing(12);
+    grid->setVerticalSpacing(8);
+    grid->setRowStretch(0,1);
+    auto *title = new QLabel(tr("МАГИСТРАЛЬ — Тренажёр ТУ10М-001"));
+    title->setStyleSheet("background:transparent;color:#F3F4F6;font-size:32px;font-weight:700;border:none;padding:0 0 14px;");
+    grid->addWidget(title,1,0,1,4);
+    auto field = [grid](int col, const QString &name) {
+        auto *label = new QLabel(name);
+        label->setProperty("field",true);
+        grid->addWidget(label,2,col);
+        auto *box = new QComboBox;
+        box->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+        box->setMinimumContentsLength(5);
+        box->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Fixed);
+        box->setFixedHeight(44);
+        box->setStyleSheet("QComboBox{background:#18191D;color:#F3F4F6;border:1px solid #343741;border-radius:10px;padding:0 12px;}"
+                           "QComboBox:hover,QComboBox:focus{border-color:#2563EB;}"
+                           "QComboBox::drop-down{border:none;width:28px;}"
+                           "QComboBox::down-arrow{image:url(:/images/images/arrow-down.png);width:12px;height:8px;}"
+                           "QAbstractItemView{background:#18191D;color:#F3F4F6;selection-background-color:#2563EB;}");
+        grid->addWidget(box,3,col);
+        grid->setColumnStretch(col, col==0 ? 9 : col==1 ? 6 : col==2 ? 5 : 4);
+        label->setBuddy(box);
+        return box;
+    };
+    auto bind = [](QComboBox *box, QListWidget *list) {
+        box->setModel(list->model());
+        box->setCurrentIndex(list->currentRow());
+        QObject::connect(box,&QComboBox::currentIndexChanged,list,qOverload<int>(&QListWidget::setCurrentRow));
+        QObject::connect(list,&QListWidget::currentRowChanged,box,&QComboBox::setCurrentIndex);
+    };
+    auto *route = field(0,tr("Маршрут"));
+    bind(route,ui->lwRoutes);
+    auto *scenario = field(1,tr("Сценарий"));
+    scenario->setModel(ui->cbScenario->model());
+    scenario->setCurrentIndex(ui->cbScenario->currentIndex());
+    connect(scenario,&QComboBox::currentIndexChanged,ui->cbScenario,&QComboBox::setCurrentIndex);
+    connect(ui->cbScenario,&QComboBox::currentIndexChanged,scenario,&QComboBox::setCurrentIndex);
+    auto *train = field(2,tr("Состав"));
+    bind(train,ui->lwTrains);
+    departureTime = field(3,tr("Время старта"));
+    for (int i=0; i<48; ++i)
+    {
+        QTime time(i/2, i%2*30);
+        departureTime->addItem(time.toString("HH:mm"),time);
+    }
+    QDomDocument doc;
+    const auto trip = readLauncher(doc).firstChildElement("Trip");
+    const int time = departureTime->findText(trip.attribute("time"));
+    departureTime->setCurrentIndex(time<0 ? MAGISTRAL_START_HOUR*2 : time);
+    for (int i=0; i<route->count(); ++i)
+        if (routes_info[i].route_dir_name == trip.attribute("route")) route->setCurrentIndex(i);
+    for (int i=0; i<train->count(); ++i)
+        if (trains_info[i].train_config_path == trip.attribute("train")) train->setCurrentIndex(i);
+    const int saved = scenario->findData(trip.attribute("scenario"));
+    if (saved>=0) scenario->setCurrentIndex(saved);
+
+    auto save = [this] {
+        QDomDocument config;
+        auto root = readLauncher(config);
+        if (root.isNull()) return;
+        auto node = root.firstChildElement("Trip");
+        if (node.isNull()) node = root.appendChild(config.createElement("Trip")).toElement();
+        node.setAttribute("route",selectedRouteDirName);
+        node.setAttribute("train",selectedTrain);
+        node.setAttribute("scenario",ui->cbScenario->currentData().toString());
+        node.setAttribute("time",departureTime->currentText());
+        QSaveFile file(magistralLauncherXmlPath());
+        const auto xml = config.toByteArray(4);
+        if (!file.open(QIODevice::WriteOnly) || file.write(xml)!=xml.size() || !file.commit())
+            qWarning() << file.errorString();
+    };
+    for (auto *box : {route,scenario,train,departureTime})
+        connect(box,&QComboBox::currentIndexChanged,this,save,Qt::QueuedConnection);
+
+    auto *footer = makeRow(layout->count());
+    tripStatus = new QLabel;
+    tripStatus->setStyleSheet("color:#F3F4F6;font-size:16px;font-weight:600;");
+    auto status = [this] {
+        tripStatus->setText(is_start_button_to_stop_server ? tr("Рейс выполняется") :
+            ui->pbStartServer->isEnabled() ? tr("Тренажёр готов к рейсу") : tr("Выберите параметры рейса"));
+    };
+    status();
+    connect(&simulatorProc,&QProcess::started,tripStatus,status);
+    connect(&simulatorProc,&QProcess::finished,tripStatus,status);
+    connect(scenario,&QComboBox::currentIndexChanged,tripStatus,status);
+    footer->addWidget(tripStatus,1);
+    auto *more = new QPushButton("•••");
+    more->setAccessibleName(tr("Действия"));
+    more->setFixedSize(44,44);
+    more->setStyleSheet("QPushButton{padding:0;} QPushButton::menu-indicator{image:none;}");
+    auto *menu = new QMenu(more);
+    more->setMenu(menu);
+    menu->addAction(tr("Параметры рейса"),details,&QDialog::exec);
+    auto *check = menu->addAction(tr("Проверить обновления"),updateButton,&QPushButton::click);
+    connect(menu,&QMenu::aboutToShow,menu,[this,check]{ check->setEnabled(updateButton->isEnabled()); });
+    menu->addAction(tr("Ярлык на рабочий стол"),this,[this] {
+        QString error;
+        if (!createDesktopShortcut(&error) && !error.isEmpty())
+            QMessageBox::warning(this,tr("МАГИСТРАЛЬ"),error);
+    });
+    menu->addAction(tr("Остановить процессы"),this,[this] {
+        for (auto *proc : {&simulatorProc,&viewerProc,&mapProc})
+            if (proc->state()!=QProcess::NotRunning) terminateProcess(proc);
+    });
+    footer->addWidget(more);
+    auto *start = ui->pbStartServer;
+    start->setText(tr("В путь"));
+    start->setFixedSize(200,52);
+    start->setStyleSheet("QPushButton{background:#2563EB;color:white;border:none;border-radius:10px;font-size:17px;font-weight:600;padding:0;}"
+                          "QPushButton:hover{background:#1D4ED8;} QPushButton:disabled{background:#252830;color:#9CA3AF;}");
+    footer->addWidget(start);
+    delete ui->actionLayout;
 }
