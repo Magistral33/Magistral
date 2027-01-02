@@ -4520,7 +4520,7 @@ void MainWindow::setupStartupAuth()
         QWidget#startupAuthOverlay { background:rgba(9,10,13,212); }
         QFrame#authCard { background:#18191D; border:1px solid #26282F; border-radius:16px; }
         QFrame#authCard QLabel { background:transparent; border:none; padding:0; }
-        QLabel#authHeading { color:#F3F4F6; font-size:18px; font-weight:600; }
+        QLabel#authHeading { color:#F3F4F6; font-size:24px; font-weight:700; }
         QLabel#authText { color:#9CA3AF; font-size:13px; }
         QLabel#authCode { color:#F3F4F6; font-size:30px; font-weight:700; letter-spacing:4px; }
         QFrame#authCard QPushButton {
@@ -4559,8 +4559,8 @@ void MainWindow::setupStartupAuth()
     authTitle = new QLabel(tr("Авторизация курсанта"), card);
     authTitle->setObjectName(QStringLiteral("authHeading"));
     authTitle->setAlignment(Qt::AlignCenter);
-    authMessage = new QLabel(tr("Войдите через ВКонтакте для синхронизации званий,\n"
-                                "достижений и разборов рейсов от ИИ-инструктора"), card);
+    authMessage = new QLabel(card);
+    authMessage->hide();
     authMessage->setObjectName(QStringLiteral("authText"));
     authMessage->setWordWrap(true);
     authMessage->setAlignment(Qt::AlignCenter);
@@ -4582,7 +4582,7 @@ void MainWindow::setupStartupAuth()
     box->addSpacing(12);
     box->addWidget(authTitle);
     box->addWidget(authMessage);
-    box->addSpacing(10);
+    box->addSpacing(12);
     box->addWidget(authCode);
     box->addWidget(authVkButton);
     box->addWidget(authCopyButton);
@@ -4598,6 +4598,7 @@ void MainWindow::setupStartupAuth()
         authCode->setVisible(true);
         authCopyButton->setVisible(true);
         authMessage->setText(QStringLiteral("Отправьте этот код боту в ВК. Ожидание подтверждения…"));
+        authMessage->show();
         authVkButton->setText(QStringLiteral("Открыть диалог VK"));
     });
     connect(authCopyButton, &QPushButton::clicked, this, [this]()
