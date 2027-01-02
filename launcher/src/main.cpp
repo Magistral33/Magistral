@@ -28,12 +28,11 @@
 #include    "quiet-process.h"
 #include    <QStringList>
 #include    <QPainter>
-#include    <QPainterPath>
-#include    <QTimer>
+#include    <QEasingCurve>
+#include    <QVariantAnimation>
 #include    <QScreen>
 #include    <QGuiApplication>
 #include    <QPropertyAnimation>
-#include    <cmath>
 
 #ifdef Q_OS_WIN
 #    include <windows.h>
@@ -42,54 +41,66 @@
 class MagistralSplash final : public QWidget
 {
 public:
-    MagistralSplash() : QWidget(nullptr)
+    MagistralSplash()
     {
         setWindowFlags(Qt::SplashScreen | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
         setAttribute(Qt::WA_TranslucentBackground);
-        setFixedSize(560, 260);
+        setFixedSize(640, 240);
         if (auto *screen = QGuiApplication::primaryScreen())
-            move(screen->geometry().center() - rect().center());
-        timer.setInterval(16);
-        connect(&timer, &QTimer::timeout, this, [this]() {
-            elapsed += 16;
-            if (elapsed >= 2000) { timer.stop(); close(); return; }
-            update();
-        });
+            move(screen->availableGeometry().center() - rect().center());
+
+        // В оригинале поезд под буквами. Разрез проходит по прозрачной полосе.
+        const QPixmap logo(QStringLiteral(":/images/logo_magistral_wide.png"));
+        constexpr int splitY = 264;
+        const qreal scale = 520.0 / logo.width();
+        const QRectF target((width() - logo.width() * scale) / 2,
+                            (height() - logo.height() * scale) / 2,
+                            logo.width() * scale, logo.height() * scale);
+        textRect = target;
+        textRect.setHeight(splitY * scale);
+        trainRect = target;
+        trainRect.setTop(textRect.bottom());
+
+        // Уменьшаем один раз с учётом плотности экрана, сохраняя исходные цвета.
+        const int pixels = qRound(target.width() * devicePixelRatioF());
+        letters = logo.copy(0, 0, logo.width(), splitY)
+                      .scaledToWidth(pixels, Qt::SmoothTransformation);
+        train = logo.copy(0, splitY, logo.width(), logo.height() - splitY)
+                    .scaledToWidth(pixels, Qt::SmoothTransformation);
+
+        timeline.setDuration(1550);
+        timeline.setStartValue(0);
+        timeline.setEndValue(timeline.duration());
+        connect(&timeline, &QVariantAnimation::valueChanged, this, [this] { update(); });
     }
-    void start() { show(); timer.start(); }
+
+    QVariantAnimation timeline;
+
 protected:
     void paintEvent(QPaintEvent *) override
     {
         QPainter p(this);
-        p.setRenderHint(QPainter::Antialiasing);
-        const qreal fadeIn = qMin<qreal>(1.0, elapsed / 250.0);
-        const qreal opacity = (elapsed > 1700 ? 1.0 - (elapsed - 1700) / 300.0 : 1.0) * fadeIn;
-        setWindowOpacity(qMax<qreal>(0.0, opacity));
-        p.setOpacity(opacity);
-        p.setPen(QPen(QColor("#262E3B"), 1)); p.setBrush(QColor("#0D1117"));
-        p.drawRoundedRect(QRectF(1, 1, 558, 258), 16, 16);
-        const qreal intro = qMin<qreal>(1.0, elapsed / 450.0);
-        p.setOpacity(opacity * intro);
-        const QPixmap splashLogo(QStringLiteral(":/images/images/logo_splash.png"));
-        if (!splashLogo.isNull())
-        {
-            const QRectF logoArea(72, 35 + (1-intro)*10, 416, 112);
-            const QPixmap scaledLogo = splashLogo.scaled(
-                logoArea.size().toSize(), Qt::KeepAspectRatio,
-                Qt::SmoothTransformation);
-            const QPointF logoPos(logoArea.center().x() - scaledLogo.width() / 2.0,
-                                  logoArea.center().y() - scaledLogo.height() / 2.0);
-            p.drawPixmap(logoPos, scaledLogo);
-        }
-        p.setOpacity(opacity); p.setPen(QPen(QColor("#354052"), 2));
-        p.drawLine(QPointF(48, 212), QPointF(512, 212)); p.drawLine(QPointF(48, 224), QPointF(512, 224));
-        for (int i = 0; i < 13; ++i) { const qreal x = 56 + i * 38; p.setPen(QPen(QColor("#262E3B"), 3)); p.drawLine(QPointF(x, 207), QPointF(x+5, 229)); }
-        const qreal pulse = std::fmod(elapsed * 0.34, 464.0);
-        p.setPen(QPen(QColor("#E2231A"), 4, Qt::SolidLine, Qt::RoundCap));
-        p.drawLine(QPointF(qMax<qreal>(48, 48+pulse-42), 218), QPointF(48+pulse, 218));
+        p.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
+        p.setPen(QPen(QColor("#26282F"), 1));
+        p.setBrush(QColor("#111215"));
+        p.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 16, 16);
+
+        const int ms = timeline.currentTime();
+        const qreal textProgress = qBound(0.0, ms / 750.0, 1.0);
+        const qreal trainProgress = qBound(0.0, (ms - 550) / 800.0, 1.0);
+        p.setOpacity(fade.valueForProgress(textProgress));
+        p.drawPixmap(textRect.translated(0, 9 * (1 - movement.valueForProgress(textProgress))),
+                     letters, letters.rect());
+        p.setOpacity(fade.valueForProgress(trainProgress));
+        p.drawPixmap(trainRect.translated(54 * (1 - movement.valueForProgress(trainProgress)), 0),
+                     train, train.rect());
     }
+
 private:
-    QTimer timer; int elapsed = 0;
+    QPixmap letters, train;
+    QRectF textRect, trainRect;
+    const QEasingCurve fade{QEasingCurve::InOutSine};
+    const QEasingCurve movement{QEasingCurve::OutCubic};
 };
 
 /*!
@@ -272,8 +283,7 @@ int main(int argc, char *argv[])
     w.setMinimumSize(1280, 760);
     w.setWindowOpacity(0.0);
     w.showMaximized();
-    splash.start();
-    QTimer::singleShot(2000, &w, [&w, &splash]() {
+    QObject::connect(&splash.timeline, &QVariantAnimation::finished, &w, [&w, &splash]() {
         splash.close();
         auto *fade = new QPropertyAnimation(&w, "windowOpacity", &w);
         fade->setDuration(300);
@@ -285,6 +295,8 @@ int main(int argc, char *argv[])
         w.activateWindow();
     });
 
+    splash.show();
+    splash.timeline.start();
     const int result = a.exec();
 
 #ifdef Q_OS_WIN

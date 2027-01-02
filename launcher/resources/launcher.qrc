@@ -3,6 +3,7 @@
         <file>translations/launcher.ru_RU.qm</file>
     </qresource>
     <qresource prefix="/images">
+        <file>logo_magistral_wide.png</file>
         <file>images/1_ok.png</file>
         <file>images/2_cancel.png</file>
         <file>images/3_warn.png</file>
