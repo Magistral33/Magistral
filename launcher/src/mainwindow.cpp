@@ -4516,49 +4516,54 @@ void MainWindow::setupStartupAuth()
     authOverlay->setObjectName(QStringLiteral("startupAuthOverlay"));
     authOverlay->setWindowFlags(Qt::Widget | Qt::FramelessWindowHint);
     authOverlay->setAttribute(Qt::WA_StyledBackground, true);
-    authOverlay->setStyleSheet(QStringLiteral(
-        "QWidget#startupAuthOverlay{background:rgba(11,14,20,235);}"
-        "QFrame#authCard{background:#161920;border:1px solid #2A303D;border-radius:14px;}"
-        "QLabel#authCode{color:#F1F5F9;font-size:32px;font-weight:bold;letter-spacing:4px;}"
-        "QPushButton#authVk{color:#FFFFFF;background-color:#E21A1A;border:none;"
-        "border-radius:9px;padding:0 18px;height:46px;min-height:46px;max-height:46px;"
-        "font-size:13px;font-weight:600;}"
-        "QPushButton#authVk:hover{background-color:#F22626;}"
-        "QPushButton#authVk:pressed{background-color:#C41414;}"
-        "QPushButton#authOffline{color:#9AA3B2;background:#12151B;border:1px solid #252A34;"
-        "border-radius:9px;padding:0 18px;height:46px;min-height:46px;max-height:46px;font-size:13px;}"
-        "QPushButton#authOffline:hover{color:#FFFFFF;background:#1A1E26;border:1px solid #3A4252;}"
-        "QPushButton#authCopy{color:#F1F5F9;background:#252B35;border:1px solid #3B4654;}"));
+    authOverlay->setStyleSheet(QStringLiteral(R"(
+        QWidget#startupAuthOverlay { background:rgba(9,10,13,212); }
+        QFrame#authCard { background:#18191D; border:1px solid #26282F; border-radius:16px; }
+        QFrame#authCard QLabel { background:transparent; border:none; padding:0; }
+        QLabel#authHeading { color:#F3F4F6; font-size:18px; font-weight:600; }
+        QLabel#authText { color:#9CA3AF; font-size:13px; }
+        QLabel#authCode { color:#F3F4F6; font-size:30px; font-weight:700; letter-spacing:4px; }
+        QFrame#authCard QPushButton {
+            padding:0; border-radius:10px; font-size:14px;
+            color:#E5E7EB; background:#22252C; border:1px solid #323640;
+            min-height:42px; max-height:42px;
+        }
+        QFrame#authCard QPushButton:hover { background:#2A2E37; }
+        QFrame#authCard QPushButton:pressed { background:#1C1F25; }
+        QFrame#authCard QPushButton#authVk {
+            background:#E21A1A; color:#FFFFFF; font-weight:700;
+            border:none; min-height:44px; max-height:44px;
+        }
+        QFrame#authCard QPushButton#authVk:hover { background:#C81414; }
+        QFrame#authCard QPushButton#authVk:pressed { background:#A61010; }
+    )"));
 
     auto *root = new QVBoxLayout(authOverlay);
     root->setContentsMargins(24, 24, 24, 24);
-    root->setAlignment(Qt::AlignCenter);
     auto *card = new QFrame(authOverlay);
     card->setObjectName(QStringLiteral("authCard"));
-    card->setMinimumWidth(420);
-    card->setFixedHeight(310);
-    card->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+    card->setFixedWidth(456);
     auto *box = new QVBoxLayout(card);
-    box->setContentsMargins(32, 32, 32, 32);
-    box->setSpacing(14);
+    box->setContentsMargins(36, 32, 36, 32);
+    box->setSpacing(10);
+
     auto *logo = new QLabel(card);
     logo->setObjectName(QStringLiteral("authLogo"));
     logo->setAlignment(Qt::AlignCenter);
-    logo->setFixedHeight(68);
-    logo->setMaximumSize(350, 68);
-    const QPixmap logoSource(QStringLiteral(":/images/images/logo_splash.png"));
-    if (!logoSource.isNull())
-        logo->setPixmap(logoSource.scaled(QSize(340, 68), Qt::KeepAspectRatio,
-                                          Qt::SmoothTransformation));
-    authTitle = new QLabel(QStringLiteral("АВТОРИЗАЦИЯ МАШИНИСТА"), card);
+    const QPixmap source(QStringLiteral(":/images/logo_magistral_wide.png"));
+    const qreal ratio = logo->devicePixelRatioF();
+    QPixmap scaled = source.scaledToWidth(qRound(272 * ratio), Qt::SmoothTransformation);
+    scaled.setDevicePixelRatio(ratio);
+    logo->setPixmap(scaled);
+
+    authTitle = new QLabel(tr("Авторизация курсанта"), card);
     authTitle->setObjectName(QStringLiteral("authHeading"));
     authTitle->setAlignment(Qt::AlignCenter);
-    authTitle->hide();
-    authMessage = new QLabel(QStringLiteral("Выберите способ входа в лаунчер"), card);
+    authMessage = new QLabel(tr("Войдите через ВКонтакте для синхронизации званий,\n"
+                                "достижений и разборов рейсов от ИИ-инструктора"), card);
     authMessage->setObjectName(QStringLiteral("authText"));
     authMessage->setWordWrap(true);
     authMessage->setAlignment(Qt::AlignCenter);
-    authMessage->hide();
     authCode = new QLabel(card);
     authCode->setObjectName(QStringLiteral("authCode"));
     authCode->setAlignment(Qt::AlignCenter);
@@ -4572,13 +4577,17 @@ void MainWindow::setupStartupAuth()
     authOfflineButton = new QPushButton(QStringLiteral("Продолжить офлайн (Гостевой режим)"), card);
     authOfflineButton->setObjectName(QStringLiteral("authOffline"));
     authOfflineButton->setCursor(Qt::PointingHandCursor);
+    authCopyButton->setCursor(Qt::PointingHandCursor);
     box->addWidget(logo, 0, Qt::AlignHCenter);
-    box->addSpacing(14);
+    box->addSpacing(12);
+    box->addWidget(authTitle);
+    box->addWidget(authMessage);
+    box->addSpacing(10);
     box->addWidget(authCode);
     box->addWidget(authVkButton);
     box->addWidget(authCopyButton);
     box->addWidget(authOfflineButton);
-    root->addWidget(card);
+    root->addWidget(card, 0, Qt::AlignCenter);
 
     connect(authVkButton, &QPushButton::clicked, this, [this]()
     {
