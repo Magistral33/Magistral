@@ -2494,8 +2494,7 @@ void MainWindow::showTrainsConfigTip()
 
     if (layout == nullptr)
     {
-        layout = new QVBoxLayout(this);
-        ui->frame->setLayout(layout);
+        layout = new QVBoxLayout(ui->frame);
     }
 
     layout->setAlignment(Qt::AlignCenter);
@@ -5823,6 +5822,7 @@ void MainWindow::setupHome()
     info->addWidget(updateButton);
 
     auto *hero = new TrainBanner;
+    hero->setMinimumHeight(340);
     layout->insertWidget(1, hero, 1);
     auto *grid = new QGridLayout(hero);
     grid->setContentsMargins(26,24,26,28);
@@ -5841,13 +5841,13 @@ void MainWindow::setupHome()
         box->setMinimumContentsLength(5);
         box->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Fixed);
         box->setFixedHeight(44);
-        box->setStyleSheet("QComboBox{background:#18191D;color:#F3F4F6;border:1px solid #343741;border-radius:10px;padding:0 12px;}"
+        box->setStyleSheet("QComboBox{min-height:42px;max-height:42px;background:#18191D;color:#F3F4F6;border:1px solid #343741;border-radius:10px;padding:0 12px;}"
                            "QComboBox:hover,QComboBox:focus{border-color:#2563EB;}"
                            "QComboBox::drop-down{border:none;width:28px;}"
                            "QComboBox::down-arrow{image:url(:/images/images/arrow-down.png);width:12px;height:8px;}"
                            "QAbstractItemView{background:#18191D;color:#F3F4F6;selection-background-color:#2563EB;}");
         grid->addWidget(box,3,col);
-        grid->setColumnStretch(col, col==0 ? 9 : col==1 ? 6 : col==2 ? 5 : 4);
+        grid->setColumnStretch(col, col==0 ? 10 : col==1 ? 7 : col==2 ? 8 : 4);
         label->setBuddy(box);
         return box;
     };
@@ -5866,6 +5866,11 @@ void MainWindow::setupHome()
     connect(ui->cbScenario,&QComboBox::currentIndexChanged,scenario,&QComboBox::setCurrentIndex);
     auto *train = field(2,tr("Состав"));
     bind(train,ui->lwTrains);
+    for (auto *box : {route,scenario,train})
+    {
+        box->setToolTip(box->currentText());
+        connect(box, &QComboBox::currentTextChanged, box, &QWidget::setToolTip);
+    }
     departureTime = field(3,tr("Время старта"));
     for (int i=0; i<48; ++i)
     {
@@ -5906,7 +5911,8 @@ void MainWindow::setupHome()
     tripStatus->setStyleSheet("color:#F3F4F6;font-size:16px;font-weight:600;");
     auto status = [this] {
         tripStatus->setText(is_start_button_to_stop_server ? tr("Рейс выполняется") :
-            ui->pbStartServer->isEnabled() ? tr("Тренажёр готов к рейсу") : tr("Выберите параметры рейса"));
+            !ui->pbStartServer->isEnabled() ? tr("Выберите параметры рейса") :
+            start_viewer_allowed ? tr("Тренажёр готов к рейсу") : tr("Графический клиент недоступен"));
     };
     status();
     connect(&simulatorProc,&QProcess::started,tripStatus,status);
@@ -5916,7 +5922,7 @@ void MainWindow::setupHome()
     auto *more = new QPushButton("•••");
     more->setAccessibleName(tr("Действия"));
     more->setFixedSize(44,44);
-    more->setStyleSheet("QPushButton{padding:0;} QPushButton::menu-indicator{image:none;}");
+    more->setStyleSheet("QPushButton{padding:0;min-height:42px;max-height:42px;} QPushButton::menu-indicator{image:none;}");
     auto *menu = new QMenu(more);
     more->setMenu(menu);
     menu->addAction(tr("Параметры рейса"),details,&QDialog::exec);
@@ -5935,8 +5941,10 @@ void MainWindow::setupHome()
     auto *start = ui->pbStartServer;
     start->setText(tr("В путь"));
     start->setFixedSize(200,52);
-    start->setStyleSheet("QPushButton{background:#2563EB;color:white;border:none;border-radius:10px;font-size:17px;font-weight:600;padding:0;}"
+    start->setStyleSheet("QPushButton{min-height:52px;max-height:52px;background:#2563EB;color:white;border:none;border-radius:10px;font-size:17px;font-weight:600;padding:0;}"
                           "QPushButton:hover{background:#1D4ED8;} QPushButton:disabled{background:#252830;color:#9CA3AF;}");
     footer->addWidget(start);
     delete ui->actionLayout;
+    ui->actionLayout = nullptr;
+    ui->actionSpacer = nullptr;
 }

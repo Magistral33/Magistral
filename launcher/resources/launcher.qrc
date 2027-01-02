@@ -9,7 +9,7 @@
         <file>images/MAGISTRAL_logo.png</file>
         <file>images/MAGISTRAL_logo.ico</file>
         <file>images/MAGISTRAL_logo_52.png</file>
-        <file>images/logo_splash.png</file>
+        <file alias="images/logo_splash.png">images/MAGISTRAL_logo.png</file>
         <file>images/magnistral_train.png</file>
         <file>images/check.png</file>
         <file>images/arrow-down.png</file>
