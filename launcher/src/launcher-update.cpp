@@ -946,7 +946,7 @@ void MainWindow::slotCheckUpdates()
                 else
                 {
                     QProcess restart;
-                    configureQuietProcess(restart);
+                    configureGuiProcess(restart);
                     restart.setProgram(QCoreApplication::applicationFilePath());
                     restart.setArguments(QCoreApplication::arguments().mid(1));
                     restart.startDetached();

@@ -45,7 +45,7 @@
         <!-- Заголовок окна -->
         <Name>Russian Railway Simulator (RRS)</Name>
         <!-- Оформление окна: 1 - отображение рамки и заголовка; 0 - режим окна без рамки -->
-        <WindowDecoration>1</WindowDecoration>
+        <WindowDecoration>0</WindowDecoration>
         <!-- Положение окна, пикс. -->
         <posX>50</posX>
         <posY>50</posY>
@@ -59,7 +59,7 @@
         <!-- Номер монитора; 0 для монитора по умолчанию -->
         <ScreenNumber>0</ScreenNumber>
         <!-- Полноэкранный режим: 1 - включен; 0 - оконный режим -->
-        <FullScreen>0</FullScreen>
+        <FullScreen>1</FullScreen>
         <!-- Вертикальная синхронизация: 1 - включена; 0 - отключена -->
         <VSync>1</VSync>
         <!-- Двойная буферизация: 1 - включена; 0 - отключена -->

@@ -62,7 +62,7 @@
 #include    <QSignalBlocker>
 #include    <QSaveFile>
 #include <QDomDocument>
-#include <QMenu>
+#include <QCryptographicHash>
 #include <QDialog>
 #include    <QRandomGenerator>
 #include    <QClipboard>
@@ -942,17 +942,11 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(&instructorProc, &QProcess::finished,
             this, &MainWindow::slotInstructorFinished);
     instructorProc.setProcessChannelMode(QProcess::ForwardedChannels);
-#ifdef Q_OS_WIN
-    // Тихий разбор: без окна консоли python
-    instructorProc.setCreateProcessArgumentsModifier(
-        [](QProcess::CreateProcessArguments *args)
-        {
-            args->flags &= ~CREATE_NEW_CONSOLE;
-            args->flags |= CREATE_NO_WINDOW;
-            args->startupInfo->dwFlags |= STARTF_USESHOWWINDOW;
-            args->startupInfo->wShowWindow = SW_HIDE;
-        });
-#endif
+    configureQuietProcess(simulatorProc);
+    configureQuietProcess(instructorProc);
+    configureQuietProcess(radioProc);
+    configureGuiProcess(viewerProc);
+    configureGuiProcess(mapProc);
 
     // Вкладка «Сетевая игра» убрана из интерфейса: её виджеты
     // (список серверов, адрес, порт, имя, сохранение) больше не существуют
@@ -1194,7 +1188,10 @@ void MainWindow::setGraphicsWidgets()
         saveGraphicsSettingsFromUi();
     });
 
-    connect(settings_ui->cbFullScreenMode, &QCheckBox::stateChanged, this, [this, settings_ui](int){
+    connect(settings_ui->cbFullScreenMode, &QCheckBox::toggled, this, [this, settings_ui](bool full){
+        QSignalBlocker block(settings_ui->cbWindowDecoration);
+        settings_ui->cbWindowDecoration->setChecked(!full && findSetting(WIN_DECOR, fd_list).second.toBool());
+        settings_ui->cbWindowDecoration->setEnabled(!full);
         settings_ui->pbGraphApply->setEnabled(true);
         saveGraphicsSettingsFromUi();
     });
@@ -1521,9 +1518,19 @@ void MainWindow::loadGraphicsSettings(QString file_name)
         cfg.getInt(secName, HEIGHT, height);
         fd_list.append(QPair<QString, QVariant>(HEIGHT, height));
 
-        int fullscreen = 0;
-        cfg.getInt(secName, FULLSCREEN, fullscreen);
-        fd_list.append(QPair<QString, QVariant>(FULLSCREEN, fullscreen));
+        bool fullscreen = true;
+        if (cfg.getBool(secName, FULLSCREEN, fullscreen) && !fullscreen)
+        {
+            // Старые поставки содержали явный ноль. Меняем только нетронутые
+            // шаблоны, сохраняя оконный режим в пользовательских конфигурациях.
+            QFile original(settings_path);
+            if (original.open(QIODevice::ReadOnly | QIODevice::Text)) {
+                const auto digest = QCryptographicHash::hash(original.readAll(), QCryptographicHash::Sha256).toHex();
+                fullscreen = digest == "f8c4d3b238cf3123284e4b2aca44ac353f2c6a0560fb8f9726f50143f7246cb2"
+                          || digest == "ad4feddf822bf8ff9e0201547c8a56977dfac89d04e95ab597ace51c725aabb6";
+            }
+        }
+        fd_list.append(QPair<QString, QVariant>(FULLSCREEN, int(fullscreen)));
 
         double fovY = 0;
         cfg.getDouble(secName, FOV_Y, fovY);
@@ -1541,8 +1548,9 @@ void MainWindow::loadGraphicsSettings(QString file_name)
         cfg.getInt(secName, SCREEN_NUM, screen_num);
         fd_list.append(QPair<QString, QVariant>(SCREEN_NUM, screen_num));
 
-        int win_decor = 1;
-        cfg.getInt(secName, WIN_DECOR, win_decor);
+        bool decoration = true;
+        cfg.getBool(secName, fullscreen ? QStringLiteral("WindowedDecoration") : WIN_DECOR, decoration);
+        const int win_decor = int(decoration);
         fd_list.append(QPair<QString, QVariant>(WIN_DECOR, win_decor));
 
         int double_buff = 1;
@@ -1668,7 +1676,7 @@ void MainWindow::normalizeGraphicsSettings()
     ensure(HEIGHT, height);
 
     ensure(WIN_DECOR, value(WIN_DECOR).isValid() ? (value(WIN_DECOR).toInt() != 0 ? 1 : 0) : 1);
-    ensure(FULLSCREEN, value(FULLSCREEN).isValid() ? (value(FULLSCREEN).toInt() != 0 ? 1 : 0) : 0);
+    ensure(FULLSCREEN, !value(FULLSCREEN).isValid() || value(FULLSCREEN).toBool() ? 1 : 0);
     ensure(SCREEN_NUM, qBound(0, value(SCREEN_NUM).toInt(), 8));
     ensure(START_WITH_ROUTE_MAP, value(START_WITH_ROUTE_MAP).toBool());
     ensure(DOUBLE_BUFF, value(DOUBLE_BUFF).isValid() ? (value(DOUBLE_BUFF).toInt() != 0 ? 1 : 0) : 1);
@@ -1749,15 +1757,16 @@ void MainWindow::normalizeGraphicsSettings()
 // Сохранить текущие значения виджетов вкладки «Настройки» в settings.xml.
 // Во время загрузки виджетов запись подавлена, чтобы не затереть файл.
 //------------------------------------------------------------------------------
-void MainWindow::saveGraphicsSettingsFromUi()
+bool MainWindow::saveGraphicsSettingsFromUi()
 {
     if (graphicsSettingsLoading || settingsWindow == nullptr)
-        return;
+        return false;
 
     Ui::SettingsWidgets *settings_ui = settingsWindow->getUi();
     applyGraphSettings(fd_list, settings_ui);
-    saveGraphSettings(fd_list);
-    settings_ui->pbGraphApply->setEnabled(false);
+    const bool saved = saveGraphSettings(fd_list);
+    settings_ui->pbGraphApply->setEnabled(!saved);
+    return saved;
 }
 
 //------------------------------------------------------------------------------
@@ -1802,13 +1811,10 @@ void MainWindow::updateGraphSettings(FieldsDataList &fd_list, Ui::SettingsWidget
     settings_ui->sbWindowWidth->setValue(findSetting(WIDTH, fd_list).second.toInt());
     settings_ui->sbWindowHeight->setValue(findSetting(HEIGHT, fd_list).second.toInt());
 
-    findSetting(FULLSCREEN, fd_list).second == 1 ?
-        settings_ui->cbFullScreenMode->setCheckState(Qt::CheckState::Checked) :
-        settings_ui->cbFullScreenMode->setCheckState(Qt::CheckState::Unchecked);
-
-    findSetting(WIN_DECOR, fd_list).second == 1 ?
-        settings_ui->cbWindowDecoration->setCheckState(Qt::CheckState::Checked) :
-        settings_ui->cbWindowDecoration->setCheckState(Qt::CheckState::Unchecked);
+    const bool full = findSetting(FULLSCREEN, fd_list).second.toBool();
+    settings_ui->cbFullScreenMode->setChecked(full);
+    settings_ui->cbWindowDecoration->setEnabled(!full);
+    settings_ui->cbWindowDecoration->setChecked(!full && findSetting(WIN_DECOR, fd_list).second.toBool());
 
     // Ключ может отсутствовать в fd_list (например, loadGraphicsSettings()
     // не смог прочитать файл). В этом случае findSetting() возвращает
@@ -1935,14 +1941,10 @@ void MainWindow::applyGraphSettings(FieldsDataList &fd_list,
         fd_list[idx] = QPair<QString, QVariant>(PHYSICAL_DEVICE_DEVICE_ID, static_cast<uint32_t>(gpus_info[gpu_idx].deviceID));
     }
 
-    findSetting(WIN_DECOR, fd_list, idx);
-    if (settings_ui->cbWindowDecoration->checkState() == Qt::CheckState::Checked)
-    {
-        fd_list[idx] = QPair<QString, QVariant>(WIN_DECOR, 1);
-    }
-    else
-    {
-        fd_list[idx] = QPair<QString, QVariant>(WIN_DECOR, 0);
+    // Рамку оконного режима запоминаем независимо от полноэкранного.
+    if (!settings_ui->cbFullScreenMode->isChecked()) {
+        findSetting(WIN_DECOR, fd_list, idx);
+        fd_list[idx].second = int(settings_ui->cbWindowDecoration->isChecked());
     }
 
     {
@@ -1994,26 +1996,43 @@ void MainWindow::applyGraphSettings(FieldsDataList &fd_list,
 //------------------------------------------------------------------------------
 //
 //------------------------------------------------------------------------------
-void MainWindow::saveGraphSettings(FieldsDataList &fd_list)
+bool MainWindow::saveGraphSettings(FieldsDataList &fields)
 {
-    // CfgEditor::editFile() умеет только менять значения уже существующих узлов
-    // и не создаёт новые. Поэтому «Открывать диспетчерскую карту» записываем
-    // отдельно: пишем настройку в файл до editFile, чтобы узел уже был.
-    {
-        CfgEditor start_map_editor;
-        FieldsDataList start_map_fields;
-        start_map_fields.append(QPair<QString, QString>(START_WITH_ROUTE_MAP,
-                                                        findSetting(START_WITH_ROUTE_MAP, fd_list).second.toBool() ? "1" : "0"));
-        start_map_editor.editFile(graphics_settings_path, "Viewer", start_map_fields);
+    // Viewer читает настройки при создании окна. Записываем их одной
+    // операцией, в том числе если в старом XML отсутствуют нужные узлы.
+    QDomDocument doc;
+    QFile file(graphics_settings_path);
+    if (file.exists()) {
+        if (!file.open(QIODevice::ReadOnly) || !doc.setContent(&file)) return false;
+        file.close();
+    } else {
+        doc.appendChild(doc.createElement("Config"));
     }
-
-    CfgEditor editor;
-
-    editor.editFile(graphics_settings_path, "Viewer", fd_list);
+    auto root = doc.documentElement();
+    if (root.tagName() != "Config") return false;
+    auto viewer = root.firstChildElement("Viewer");
+    if (viewer.isNull()) viewer = root.appendChild(doc.createElement("Viewer")).toElement();
+    auto write = [&](const QString &name, const QString &value) {
+        auto node = viewer.firstChildElement(name);
+        if (node.isNull()) node = viewer.appendChild(doc.createElement(name)).toElement();
+        if (node.firstChild().isNull()) node.appendChild(doc.createTextNode(value));
+        else node.firstChild().setNodeValue(value);
+    };
+    const bool full = findSetting(FULLSCREEN, fields).second.toBool();
+    for (const auto &field : fields) {
+        if (field.first == WIN_DECOR) {
+            write("WindowedDecoration", field.second.toString());
+            write(WIN_DECOR, full ? QStringLiteral("0") : field.second.toString());
+        } else if (field.first == FULLSCREEN || !viewer.firstChildElement(field.first).isNull()
+                   || field.first == START_WITH_ROUTE_MAP) {
+            write(field.first, field.second.toString());
+        }
+    }
+    const auto xml = doc.toByteArray(4);
+    QSaveFile out(graphics_settings_path);
+    return out.open(QIODevice::WriteOnly) && out.write(xml) == xml.size() && out.commit();
 }
 
-//------------------------------------------------------------------------------
-//
 //------------------------------------------------------------------------------
 void MainWindow::showSettingsTab()
 {
@@ -2988,24 +3007,6 @@ void MainWindow::startSimulator()
 }
 
 //------------------------------------------------------------------------------
-// Параметры скрытого Python-сервиса ДСП: без окна консоли, свой каталог
-// обмена (deploy\ai), журнал сервиса рядом в deploy\ai\radio.log.
-//------------------------------------------------------------------------------
-void MainWindow::setupRadioProcess()
-{
-#ifdef Q_OS_WIN
-    radioProc.setCreateProcessArgumentsModifier(
-        [](QProcess::CreateProcessArguments *args)
-        {
-            args->flags &= ~CREATE_NEW_CONSOLE;
-            args->flags |= CREATE_NO_WINDOW;
-            args->startupInfo->dwFlags |= STARTF_USESHOWWINDOW;
-            args->startupInfo->wShowWindow = SW_HIDE;
-        });
-#endif
-}
-
-//------------------------------------------------------------------------------
 // Каталог обмена рации: <deploy>\ai рядом с radio_dsp.py. Ищем вверх от
 // каталога exe лаунчера (deploy\bin) и от рабочего каталога, чтобы путь не
 // зависел от того, откуда запущен launcher.exe.
@@ -3105,7 +3106,6 @@ qint64 MainWindow::startRadioService()
     radioProc.setArguments(QStringList() << QStringLiteral("-u") << script);
     radioProc.setWorkingDirectory(radio_dir);
     radioProc.setProcessChannelMode(QProcess::ForwardedChannels);
-    setupRadioProcess();
     radioProc.start();
 
     const qint64 pid = radioProc.processId();
@@ -3194,6 +3194,7 @@ void MainWindow::startViewer(bool local)
         QProcess *proc = new QProcess;
         connect(proc, &QProcess::finished, this, &MainWindow::slotAdditionalProcFinished);
         proc->setWorkingDirectory(QString(fs.getBinaryDir().c_str()));
+        configureGuiProcess(*proc);
         proc->start(QString::fromStdString(fs.getBinaryDir()) + '/' + viewerPath, args);
     }
 }
@@ -3218,7 +3219,6 @@ void MainWindow::startMap(bool local)
     const FileSystem &fs = FileSystem::getInstance();
     QString mapPath = ROUTE_MAP_NAME + EXE_EXP;
 
-    configureQuietProcess(mapProc);
     if (local)
     {
         mapProc.setWorkingDirectory(QString(fs.getBinaryDir().c_str()));
@@ -3227,7 +3227,7 @@ void MainWindow::startMap(bool local)
     else
     {
         QProcess *proc = new QProcess;
-        configureQuietProcess(*proc);
+        configureGuiProcess(*proc);
         connect(proc, &QProcess::finished, this, &MainWindow::slotAdditionalProcFinished);
         proc->setWorkingDirectory(QString(fs.getBinaryDir().c_str()));
         proc->start(QString::fromStdString(fs.getBinaryDir()) + '/' + mapPath, args);
@@ -3544,8 +3544,11 @@ void MainWindow::slotStartServerPressed()
 
     // Перед запуском обязательно фиксируем текущие параметры вкладки
     // «Настройки», чтобы viewer.exe прочитал именно их из settings.xml.
-    saveGraphicsSettingsFromUi();
-
+    if (!saveGraphicsSettingsFromUi()) {
+        QMessageBox::warning(this, tr("МАГИСТРАЛЬ"),
+            tr("Не удалось сохранить параметры экрана. Проверьте файл %1.").arg(graphics_settings_path));
+        return;
+    }
     startSimulator();
 }
 
@@ -5610,7 +5613,6 @@ void MainWindow::startInstructorProcess()
     }
 
     instructorPending = true;
-    configureQuietProcess(instructorProc);
     instructorProc.setProgram(python);
     // --no-llm не передаём: instructor.py сам ограничивает LLM коротким
     // таймаутом (4 с) и работает в фоне, экспертный разбор от LLM не зависит.
@@ -5931,26 +5933,30 @@ void MainWindow::setupHome()
     connect(&simulatorProc,&QProcess::started,tripStatus,status);
     connect(&simulatorProc,&QProcess::finished,tripStatus,status);
     connect(scenario,&QComboBox::currentIndexChanged,tripStatus,status);
-    auto *more = new QPushButton("•••");
-    more->setAccessibleName(tr("Действия"));
-    more->setObjectName("footerMenu");
-    more->setFixedSize(buttonHeight, buttonHeight);
-    more->setStyleSheet("QPushButton{padding:0;border:none;border-radius:10px;min-height:44px;max-height:44px;} QPushButton::menu-indicator{image:none;}");
-    auto *menu = new QMenu(more);
-    more->setMenu(menu);
-    menu->addAction(tr("Параметры рейса"),details,&QDialog::exec);
-    auto *check = menu->addAction(tr("Проверить обновления"),updateButton,&QPushButton::click);
-    connect(menu,&QMenu::aboutToShow,menu,[this,check]{ check->setEnabled(updateButton->isEnabled()); });
-    menu->addAction(tr("Ярлык на рабочий стол"),this,[this] {
+    auto *actions = new QFrame(ui->tab_settings);
+    actions->setProperty("card", true);
+    auto *row = new QHBoxLayout(actions);
+    row->setContentsMargins(12, 12, 12, 12);
+    row->setSpacing(10);
+    auto action = [row](const QString &text) {
+        auto *button = new QPushButton(text);
+        button->setCursor(Qt::PointingHandCursor);
+        row->addWidget(button, 1);
+        return button;
+    };
+    connect(action(tr("Параметры рейса")), &QPushButton::clicked, details, &QDialog::exec);
+    connect(action(tr("Проверить обновления")), &QPushButton::clicked, updateButton, &QPushButton::click);
+    connect(action(tr("Ярлык на рабочий стол")), &QPushButton::clicked, this, [this] {
         QString error;
         if (!createDesktopShortcut(&error) && !error.isEmpty())
-            QMessageBox::warning(this,tr("МАГИСТРАЛЬ"),error);
+            QMessageBox::warning(this, tr("МАГИСТРАЛЬ"), error);
     });
-    menu->addAction(tr("Остановить процессы"),this,[this] {
-        for (auto *proc : {&simulatorProc,&viewerProc,&mapProc})
-            if (proc->state()!=QProcess::NotRunning) terminateProcess(proc);
+    connect(action(tr("Остановить процессы")), &QPushButton::clicked, this, [this] {
+        for (auto *proc : {&simulatorProc, &viewerProc, &mapProc})
+            if (proc->state() != QProcess::NotRunning) terminateProcess(proc);
     });
-    footer->addWidget(more, 0, Qt::AlignmentFlag::AlignVCenter);
+    ui->settingsPageLayout->addWidget(actions);
+
     auto *start = ui->pbStartServer;
     start->setText(tr("В путь"));
     start->setFixedSize(200, buttonHeight);

@@ -153,9 +153,6 @@ private:
     /// Каталог обмена рации - <deploy>\ai рядом с radio_dsp.py
     QString         radioAIDir() const;
 
-    /// Параметры скрытого запуска Python-сервиса ДСП (без окна консоли)
-    void setupRadioProcess();
-
     /// Запустить локальный голосовой сервис дежурного (тихо, в фоне).
     /// Возвращает pid запущенного процесса (0 - не запущен).
     qint64 startRadioService();
@@ -383,7 +380,7 @@ private:
     /// Защищает загрузку/применение виджетов от автоматической записи в XML.
     bool graphicsSettingsLoading = false;
     /// Сохранить текущее состояние вкладки «Настройки» в settings.xml.
-    void saveGraphicsSettingsFromUi();
+    bool saveGraphicsSettingsFromUi();
     /// Привести загруженные/отсутствующие параметры к рабочим значениям.
     void normalizeGraphicsSettings();
 
@@ -651,7 +648,7 @@ private:
     void applyGraphSettings(FieldsDataList &fd_list,
                             Ui::SettingsWidgets *settings_ui);
 
-    void saveGraphSettings(FieldsDataList &fd_list);
+    bool saveGraphSettings(FieldsDataList &fd_list);
 
     void setDefaultSettingsForChangedGPU(int gpu_idx);
 

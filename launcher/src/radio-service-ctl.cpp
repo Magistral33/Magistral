@@ -387,17 +387,7 @@ int run_radio_service_ctl()
         // старта Python не терялись.
         append_log(ui_ctl, QStringLiteral("ctl: start %1 %2").arg(python_program, script));
 
-#ifdef Q_OS_WIN
-        service.setCreateProcessArgumentsModifier(
-            [](QProcess::CreateProcessArguments *arguments)
-            {
-                arguments->flags &= ~CREATE_NEW_CONSOLE;
-                arguments->flags |= CREATE_NO_WINDOW;
-                arguments->startupInfo->dwFlags |= STARTF_USESHOWWINDOW;
-                arguments->startupInfo->wShowWindow = SW_HIDE;
-            });
-#endif
-
+        configureQuietProcess(service);
         service.start();
 
         if (!service.waitForStarted(30000))
