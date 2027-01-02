@@ -17,7 +17,7 @@ $hashes = [ordered]@{
     'platforms/qwindows.dll' = 'fd91be3881fe0da1d80d65b5b59a08b226e19ea95b409ace19dd3971d753e947'
     'styles/qmodernwindowsstyle.dll' = '4cbae437b5cd09fdb1586c69781b97c13bd5da279a59f1802b54a74b87181b38'
     'tls/qschannelbackend.dll' = 'a48e141998a69bf250c513618874c5d0e1838b72f15d0a28efd2dda314b90499'
-    'launcher.exe' = 'c1f31f821609eb09d6edc6067da9871c9dfe697dc27c95a80a9396d4a844e6a4'
+    'launcher.exe' = 'efaa783c8588afda0edfef49a6747ec1306917289e28386ce266d7a268a38f18'
 }
 function FileHash($path) {
     if ([IO.File]::Exists($path)) { return (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash }
@@ -70,6 +70,7 @@ try {
     $backup = Join-Path $bin 'launcher-backup-682'
     $legacy = Join-Path $bin 'launcher.before-dark-ui.bak'
     $manifest = Join-Path $backup 'files.json'
+    $previousLauncher = 'c1f31f821609eb09d6edc6067da9871c9dfe697dc27c95a80a9396d4a844e6a4'
     $original = @{}
     if (Test-Path -LiteralPath $backup) {
         $meta = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
@@ -108,7 +109,8 @@ try {
             if ((FileHash $source[$name]) -ne $want[$name]) { throw "Отсутствует или повреждён $part. Распакуйте весь архив." }
         }
         if ($before[$name] -ne $want[$name]) {
-            if ($original.Count -and $before[$name] -ne '-' -and $before[$name] -ne $hashes[$name] -and $before[$name] -ne $original[$name]) {
+            $knownUpgrade = $name -eq 'launcher.exe' -and $before[$name] -eq $previousLauncher
+            if (!$knownUpgrade -and $original.Count -and $before[$name] -ne '-' -and $before[$name] -ne $hashes[$name] -and $before[$name] -ne $original[$name]) {
                 throw "Файл $name изменился после обновления. Во избежание потери изменений замена отменена."
             }
             $changes += $name
@@ -135,7 +137,7 @@ try {
     }
     # Если ранее заменили только EXE, старые DLL нужно вернуть вместе с исходным EXE.
     $saved = $before.Clone()
-    if (!$Restore -and !$original.Count -and $before['launcher.exe'] -eq $hashes['launcher.exe'] -and [IO.File]::Exists($legacy)) {
+    if (!$Restore -and !$original.Count -and $before['launcher.exe'] -in @($previousLauncher, $hashes['launcher.exe']) -and [IO.File]::Exists($legacy)) {
         $saved['launcher.exe'] = FileHash $legacy
         PutFile $legacy (Join-Path $snapshot 'launcher.exe') $saved['launcher.exe']
         Write-Host 'Для отката сохранён исходный EXE предыдущего обновления.'
