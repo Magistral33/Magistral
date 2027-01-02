@@ -1,11 +1,9 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QButtonGroup>
-#include <QDesktopServices>
 #include <QPainter>
 #include <QPolygon>
 #include <QTabBar>
-#include <QUrl>
 
 namespace {
 QIcon navigationIcon(int page)
@@ -27,17 +25,6 @@ QIcon navigationIcon(int page)
         p.drawArc(3,12,14,10,0,180*16);
         break;
     case 2:
-        p.drawRoundedRect(7,2,6,10,3,3);
-        p.drawArc(4,4,12,11,0,-180*16);
-        p.drawLine(10,15,10,18);
-        break;
-    case 3:
-        p.drawRoundedRect(1,4,18,12,2,2);
-        for (int x=4;x<18;x+=3)
-            for (int y : {7,10}) p.drawPoint(x,y);
-        p.drawLine(7,13,13,13);
-        break;
-    case 4:
         for (int y : {5,10,15})
         {
             int x = y==10 ? 13 : 7;
@@ -107,58 +94,9 @@ void MainWindow::setupNavigation()
     nav->addWidget(brand, 0, Qt::AlignHCenter);
     nav->addSpacing(22);
 
-    auto page = [this](const QString &title) {
-        auto *body = new QWidget;
-        auto *column = new QVBoxLayout(body);
-        column->setContentsMargins(0,0,0,0);
-        column->setSpacing(12);
-        ui->twMain->addTab(body, title);
-        return column;
-    };
-    auto card = [](QVBoxLayout *column, const QString &title, const QString &description) {
-        auto *frame = new QFrame;
-        frame->setProperty("card", true);
-        auto *row = new QHBoxLayout(frame);
-        row->setContentsMargins(24,22,24,22);
-        auto *text = new QVBoxLayout;
-        auto *heading = new QLabel(title);
-        heading->setObjectName("heading");
-        text->addWidget(heading);
-        auto *note = new QLabel(description);
-        note->setWordWrap(true);
-        text->addWidget(note);
-        row->addLayout(text, 1);
-        column->addWidget(frame);
-        return row;
-    };
-    auto *ai = page(tr("ИИ и ВК"));
-    auto *radio = card(ai, tr("ИИ-инструктор и ДСП"),
-        tr("Рация включается при запуске рейса. После остановки инструктор добавит разбор в журнал профиля."));
-    auto *open = new QPushButton(tr("Открыть папку ИИ"));
-    radio->addWidget(open);
-    connect(open, &QPushButton::clicked, this, [this] {
-        QDesktopServices::openUrl(QUrl::fromLocalFile(radioAIDir()));
-    });
-    auto *vk = card(ai, tr("ВКонтакте"), tr("Управление привязкой профиля курсанта к ВК."));
-    auto *link = new QPushButton;
-    vk->addWidget(link);
-    connect(link, &QPushButton::clicked, vkLinkButton, &QPushButton::click);
-    auto sync = [this,link] {
-        link->setText(vkLinkButton->text());
-        link->setEnabled(vkLinkButton->isEnabled());
-    };
-    connect(&vkLinkTimer, &QTimer::timeout, link, sync);
-    sync();
-    ai->addStretch();
-    auto *keys = page(tr("Клавиши"));
-    card(keys, tr("Q    Инструктор"), tr("Удерживайте Q, пока задаёте вопрос. Отпустите для передачи."));
-    card(keys, tr("E    Дежурный по станции"), tr("Удерживайте E для вызова ДСП. После передачи дождитесь разрешения на движение."));
-    keys->addStretch();
-
     ui->twMain->setTabText(0, tr("Главная"));
     auto *group = new QButtonGroup(side);
-    for (auto *tab : {ui->tab_local_server, ui->tab_profile, ai->parentWidget(),
-                      keys->parentWidget(), ui->tab_settings})
+    for (auto *tab : {ui->tab_local_server, ui->tab_profile, ui->tab_settings})
     {
         const int index = ui->twMain->indexOf(tab);
         auto *button = new QPushButton(ui->twMain->tabText(index));
