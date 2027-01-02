@@ -17,7 +17,7 @@ $hashes = [ordered]@{
     'platforms/qwindows.dll' = 'fd91be3881fe0da1d80d65b5b59a08b226e19ea95b409ace19dd3971d753e947'
     'styles/qmodernwindowsstyle.dll' = '4cbae437b5cd09fdb1586c69781b97c13bd5da279a59f1802b54a74b87181b38'
     'tls/qschannelbackend.dll' = 'a48e141998a69bf250c513618874c5d0e1838b72f15d0a28efd2dda314b90499'
-    'launcher.exe' = 'd9454abb1758187fc481d547ecd79fc80b4c05b3d6b5454ebd74ea78c053da93'
+    'launcher.exe' = '8ec762a7e1202dbbbd79b8edc30598bfe505fc94b914d776defc339dd5107da8'
 }
 function FileHash($path) {
     if ([IO.File]::Exists($path)) { return (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash }
@@ -70,7 +70,7 @@ try {
     $backup = Join-Path $bin 'launcher-backup-682'
     $legacy = Join-Path $bin 'launcher.before-dark-ui.bak'
     $manifest = Join-Path $backup 'files.json'
-    $previousLaunchers = @('a0ba48c45dbcb676f752361ac9a4b2a44161ec158204292049a723941d662fad', '8c6ecc7feefb4df9daebd50ad59c8c0e102a9292160fb7eda08819cc545cf890', '8163a9b15fe2c900e47192a66d1ae18068381d834bd154f6ced3078515d6e504', 'efaa783c8588afda0edfef49a6747ec1306917289e28386ce266d7a268a38f18', 'c1f31f821609eb09d6edc6067da9871c9dfe697dc27c95a80a9396d4a844e6a4')
+    $previousLaunchers = @('d9454abb1758187fc481d547ecd79fc80b4c05b3d6b5454ebd74ea78c053da93', 'a0ba48c45dbcb676f752361ac9a4b2a44161ec158204292049a723941d662fad', '8c6ecc7feefb4df9daebd50ad59c8c0e102a9292160fb7eda08819cc545cf890', '8163a9b15fe2c900e47192a66d1ae18068381d834bd154f6ced3078515d6e504', 'efaa783c8588afda0edfef49a6747ec1306917289e28386ce266d7a268a38f18', 'c1f31f821609eb09d6edc6067da9871c9dfe697dc27c95a80a9396d4a844e6a4')
     $original = @{}
     if (Test-Path -LiteralPath $backup) {
         $meta = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
