@@ -239,20 +239,19 @@ private:
     class QComboBox *departureTime = nullptr;
     QLabel *tripStatus = nullptr;
 
-    /// Карточка «В этот день» слева от «Обновить»: дата и событие из
+    /// Карточка «В этот день» на панели запуска: дата и событие из
     /// deploy\bin\rail_events.txt
     QFrame *railEventsCard = nullptr;
     QLabel *railEventsDate = nullptr;
     QLabel *railEventsText = nullptr;
 
-    /// Создать карточку «В этот день» (QFrame той же высоты, что кнопки)
+    /// Создать карточку «В этот день»
     void setupRailEventsCard();
 
     /// Путь к rail_events.txt рядом с launcher.exe (deploy\bin)
     QString railEventsPath() const;
 
-    /// Прочитать rail_events.txt как UTF-8 (BOM отбрасывается); нет файла -
-    /// создать его с примером на текущую дату
+    /// Прочитать rail_events.txt как UTF-8 (BOM отбрасывается)
     QString readRailEventsFile() const;
 
     /// Текст события на текущую дату из содержимого rail_events.txt

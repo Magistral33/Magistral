@@ -39,6 +39,7 @@
 #include    <QJsonDocument>
 #include    <QJsonObject>
 #include    <QLabel>
+#include    <QLocale>
 #include    <QNetworkAccessManager>
 #include    <QNetworkReply>
 #include    <QNetworkRequest>
@@ -383,38 +384,16 @@ void MainWindow::setupUpdateButton()
 //------------------------------------------------------------------------------
 void MainWindow::setupRailEventsCard()
 {
-    QPushButton *anchor = updateButton != nullptr ? updateButton : ui->pbStartServer;
-
-    // Высота карточки точно как у кнопок «Обновить» и «Запуск»
-    const int card_h = anchor->minimumHeight() > 0 ? anchor->minimumHeight() : 46;
-
     railEventsCard = new QFrame(ui->tab_local_server);
-    railEventsCard->setObjectName(QStringLiteral("frmRailEvents"));
-    railEventsCard->setFixedHeight(card_h);
-    railEventsCard->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    railEventsCard->setCursor(Qt::ArrowCursor);
-    railEventsCard->setStyleSheet(QString::fromLatin1(
-        "QFrame#frmRailEvents{"
-        " background-color:#161A20;"
-        " border:1px solid #252A34;"
-        " border-radius:6px;}"
-        "QLabel#lblRailEventsDate{"
-        " color:#E2231A;"
-        " font-size:12px;"
-        " font-weight:bold;"
-        " letter-spacing:0.5px;}"
-        "QLabel#lblRailEventsText{"
-        " color:#E8ECF2;"
-        " font-size:13px;}"));
-
+    railEventsCard->setObjectName("frmRailEvents");
+    railEventsCard->setStyleSheet(QStringLiteral(
+        "QFrame#frmRailEvents {background:transparent; border:none;}"
+        "QLabel#lblRailEventsDate {color:#F3F4F6; font-size:15px; font-weight:700;}"
+        "QLabel#lblRailEventsText {color:#D1D5DB; font-size:14px;}"));
     auto *card_layout = new QHBoxLayout(railEventsCard);
-    card_layout->setContentsMargins(14, 0, 14, 0);
-    card_layout->setSpacing(14);
-
-    const QString date_tag = QDate::currentDate().toString(QStringLiteral("dd.MM"))
-                             + QStringLiteral(" · В ЭТОТ ДЕНЬ");
-
-    railEventsDate = new QLabel(date_tag, railEventsCard);
+    card_layout->setContentsMargins(0, 0, 8, 0);
+    card_layout->setSpacing(10);
+    railEventsDate = new QLabel(railEventsCard);
     railEventsDate->setObjectName(QStringLiteral("lblRailEventsDate"));
     railEventsDate->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
     railEventsDate->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
@@ -424,12 +403,19 @@ void MainWindow::setupRailEventsCard()
     railEventsText->setObjectName(QStringLiteral("lblRailEventsText"));
     railEventsText->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     railEventsText->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    railEventsText->setTextFormat(Qt::PlainText);
     railEventsText->setWordWrap(true);
     card_layout->addWidget(railEventsText, 1);
 
-    railEventsCard->setToolTip(tr("Событие на текущую дату из rail_events.txt"));
-
     refreshRailEventsCard();
+    auto *timer = new QTimer(railEventsCard);
+    connect(timer, &QTimer::timeout, this, [this, date = QDate::currentDate()]() mutable {
+        if (date != QDate::currentDate()) {
+            date = QDate::currentDate();
+            refreshRailEventsCard();
+        }
+    });
+    timer->start(60000);
 }
 
 //------------------------------------------------------------------------------
@@ -442,34 +428,13 @@ QString MainWindow::railEventsPath() const
 }
 
 //------------------------------------------------------------------------------
-// Чтение rail_events.txt (UTF-8, BOM стандартного Блокнота отбрасывается
-// QStringDecoder). Файла нет - создаётся пример на сегодняшнюю дату.
+// Пользовательский календарь не перезаписываем даже при ошибке чтения.
 //------------------------------------------------------------------------------
 QString MainWindow::readRailEventsFile() const
 {
-    const QString path = railEventsPath();
-    QFile f(path);
-
+    QFile f(railEventsPath());
     if (!f.open(QIODevice::ReadOnly))
-    {
-        // Первый запуск: файл-пример с событием на текущую дату
-        QFile example(path);
-        if (example.open(QIODevice::WriteOnly | QIODevice::Truncate))
-        {
-            const QString today = QDate::currentDate().toString(QStringLiteral("dd.MM"));
-            const QString sample =
-                tr("Файл событий «В этот день» для лаунчера MAGISTRAL.\r\n"
-                   "Формат строки: ДД.ММ - Текст события (или ДД.ММ.ГГГГ - Текст события).\r\n"
-                   "Разделитель: -, —, – или :. Строки, начинающиеся с #, не выводятся.\r\n\r\n"
-                   "%1 - В 1924 году в СССР совершил первый испытательный рейс "
-                   "тепловоз Щэл1 конструкции Якова Гаккеля.\r\n")
-                    .arg(today);
-            example.write(sample.toUtf8());
-            example.close();
-        }
-        return QString();
-    }
-
+        return {};
     const QByteArray data = f.readAll();
     f.close();
 
@@ -537,7 +502,7 @@ QString MainWindow::railEventForToday(const QString &text) const
 }
 
 //------------------------------------------------------------------------------
-// Текст карточки по текущей дате: событие из файла или нейтральная запись
+// Сначала календарь пользователя, затем памятные даты и факты с явной датировкой.
 //------------------------------------------------------------------------------
 void MainWindow::refreshRailEventsCard()
 {
@@ -546,10 +511,30 @@ void MainWindow::refreshRailEventsCard()
         return;
     }
 
-    const QString event = railEventForToday(readRailEventsFile());
-    railEventsText->setText(event.isEmpty()
-                                ? tr("Событий на эту дату в rail_events.txt пока не добавлено")
-                                : event);
+    const QDate today = QDate::currentDate();
+    railEventsDate->setText(QLocale(QLocale::Russian).toString(today, "d MMMM") + QStringLiteral("  •"));
+    QString event = railEventForToday(readRailEventsFile());
+    if (event.isEmpty()) {
+        struct Milestone { int day, month; const char *text; };
+        static const Milestone history[] = {
+            {11, 11, "11 ноября 1837 года открылась Царскосельская железная дорога."},
+            {2, 5, "2 мая 1937 года открылась Малая Московская железная дорога в Кратове."},
+            {1, 10, "1 октября 2003 года компания «Российские железные дороги» начала работу."},
+            {18, 12, "18 декабря 2009 года «Сапсан» начал регулярные рейсы между Москвой и Санкт-Петербургом."},
+            {10, 9, "10 сентября 2016 года началось пассажирское движение по Московскому центральному кольцу."}
+        };
+        const int count = sizeof(history) / sizeof(history[0]);
+        int index = (today.dayOfYear() - 1) % count;
+        for (int i = 0; i < count; ++i) {
+            if (history[i].day == today.day() && history[i].month == today.month()) {
+                index = i;
+                break;
+            }
+        }
+        event = QString::fromUtf8(history[index].text);
+    }
+    railEventsText->setText(event);
+    railEventsCard->setToolTip(event);
 }
 
 

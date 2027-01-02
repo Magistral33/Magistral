@@ -5796,7 +5796,6 @@ void MainWindow::setupHome()
     layout->removeItem(ui->topRow);
     auto *body = new QVBoxLayout(details);
     body->addLayout(ui->topRow);
-    body->addWidget(railEventsCard);
     layout->removeItem(ui->actionLayout);
 
     auto makeRow = [layout](int index) {
@@ -5907,22 +5906,26 @@ void MainWindow::setupHome()
         connect(box,&QComboBox::currentIndexChanged,this,save,Qt::QueuedConnection);
 
     auto *footer = makeRow(layout->count());
+    constexpr int buttonHeight = 44;
+    footer->addWidget(railEventsCard, 1);
     tripStatus = new QLabel;
+    info->insertWidget(1, tripStatus);
     tripStatus->setStyleSheet("color:#F3F4F6;font-size:16px;font-weight:600;");
     auto status = [this] {
         tripStatus->setText(is_start_button_to_stop_server ? tr("Рейс выполняется") :
             !ui->pbStartServer->isEnabled() ? tr("Выберите параметры рейса") :
-            start_viewer_allowed ? tr("Тренажёр готов к рейсу") : tr("Графический клиент недоступен"));
+            start_viewer_allowed ? QString() : tr("Графический клиент недоступен"));
+        tripStatus->setVisible(!tripStatus->text().isEmpty());
     };
     status();
     connect(&simulatorProc,&QProcess::started,tripStatus,status);
     connect(&simulatorProc,&QProcess::finished,tripStatus,status);
     connect(scenario,&QComboBox::currentIndexChanged,tripStatus,status);
-    footer->addWidget(tripStatus,1);
     auto *more = new QPushButton("•••");
     more->setAccessibleName(tr("Действия"));
-    more->setFixedSize(44,44);
-    more->setStyleSheet("QPushButton{padding:0;min-height:42px;max-height:42px;} QPushButton::menu-indicator{image:none;}");
+    more->setObjectName("footerMenu");
+    more->setFixedSize(buttonHeight, buttonHeight);
+    more->setStyleSheet("QPushButton{padding:0;border:none;border-radius:10px;min-height:44px;max-height:44px;} QPushButton::menu-indicator{image:none;}");
     auto *menu = new QMenu(more);
     more->setMenu(menu);
     menu->addAction(tr("Параметры рейса"),details,&QDialog::exec);
@@ -5937,13 +5940,21 @@ void MainWindow::setupHome()
         for (auto *proc : {&simulatorProc,&viewerProc,&mapProc})
             if (proc->state()!=QProcess::NotRunning) terminateProcess(proc);
     });
-    footer->addWidget(more);
+    footer->addWidget(more, 0, Qt::AlignmentFlag::AlignVCenter);
     auto *start = ui->pbStartServer;
     start->setText(tr("В путь"));
-    start->setFixedSize(200,52);
-    start->setStyleSheet("QPushButton{min-height:52px;max-height:52px;background:#2563EB;color:white;border:none;border-radius:10px;font-size:17px;font-weight:600;padding:0;}"
-                          "QPushButton:hover{background:#1D4ED8;} QPushButton:disabled{background:#252830;color:#9CA3AF;}");
-    footer->addWidget(start);
+    start->setFixedSize(200, buttonHeight);
+    start->setStyleSheet(QStringLiteral(R"(
+        QPushButton {
+            min-height:44px; max-height:44px; padding:0; border:none; border-radius:10px;
+            background:#E21A1A; color:#FFFFFF; font-size:17px; font-weight:700;
+        }
+        QPushButton[state="stop"] { background:#D94313; }
+        QPushButton:hover { background:#C81414; }
+        QPushButton:pressed { background:#A61010; }
+        QPushButton:disabled { background:#252830; color:#9CA3AF; }
+    )"));
+    footer->addWidget(start, 0, Qt::AlignmentFlag::AlignVCenter);
     delete ui->actionLayout;
     ui->actionLayout = nullptr;
     ui->actionSpacer = nullptr;
