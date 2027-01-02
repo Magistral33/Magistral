@@ -1145,6 +1145,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
         loadUpdateConfig(update_cfg);
     }
     setupUpdateButton();
+    setupNavigation();
     setupStartupAuth();
 
     // Первый запуск после распаковки: однократно и ненавязчиво предложить

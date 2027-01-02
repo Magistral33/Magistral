@@ -234,6 +234,7 @@ private:
     bool saveUpdateConfig(const QJsonObject &cfg);
 
     /// Создать кнопку «Обновить», вставить её слева от «Запуск»
+    void setupNavigation();
     void setupUpdateButton();
 
     /// Привести «Запуск» к тому же объёму, высоте и скруглению, что у
